@@ -51,7 +51,6 @@
             box-shadow: inset 0 0 65px rgba(239, 68, 68, 0.4);
         }
 
-        /* Реалистичная SVG-звезда Telegram */
         .tg-star {
             width: 18px;
             height: 18px;
@@ -71,7 +70,6 @@
             height: 13px;
         }
 
-        /* Верхний HUD */
         .top-hud {
             display: flex;
             justify-content: space-between;
@@ -148,7 +146,6 @@
             box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
         }
 
-        /* Live-лента */
         .live-feed {
             display: flex;
             gap: 8px;
@@ -194,7 +191,6 @@
             to { opacity: 1; transform: translateX(0); }
         }
 
-        /* Колесо апгрейда */
         .wheel-stage {
             position: relative;
             display: flex;
@@ -255,7 +251,6 @@
             color: var(--accent-cyan);
         }
 
-        /* Карточки Ставка -> Цель */
         .slots-grid {
             display: grid;
             grid-template-columns: 1fr 26px 1fr;
@@ -309,7 +304,6 @@
             font-size: 16px;
         }
 
-        /* Панель управления ставкой и иксами */
         .controls-box {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -383,7 +377,6 @@
             box-shadow: 0 0 15px rgba(6, 182, 212, 0.45);
         }
 
-        /* Блок кнопок запуска (Главная + Быстрый спин) */
         .action-group {
             display: flex;
             flex-direction: column;
@@ -422,7 +415,6 @@
             cursor: not-allowed;
         }
 
-        /* Маленькая кнопка быстрого прокрута */
         .turbo-btn {
             width: 56px;
             border-radius: 16px;
@@ -467,7 +459,6 @@
 </head>
 <body>
 
-    <!-- Скрытый шаблон реалистичной 3D-звезды Telegram -->
     <svg width="0" height="0" style="position:absolute;">
         <defs>
             <linearGradient id="tgStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -486,7 +477,6 @@
         </defs>
     </svg>
 
-    <!-- Верхний HUD -->
     <div class="top-hud">
         <div class="brand">
             <div class="brand-logo">
@@ -506,21 +496,18 @@
         </div>
     </div>
 
-    <!-- Live-лента дропов -->
     <div class="live-feed" id="liveFeed"></div>
 
-    <!-- Колесо апгрейда -->
     <div class="wheel-stage">
         <div class="wheel-glow"></div>
         <canvas id="wheelCanvas" width="250" height="250"></canvas>
         <div class="wheel-center-info">
-            <div class="chance-value" id="chanceText">50.0%</div>
+            <div class="chance-value" id="chanceText">47.5%</div>
             <div class="chance-label">Шанс успеха</div>
             <div class="status-badge" id="statusBadge">ГОТОВ К АПГРЕЙДУ</div>
         </div>
     </div>
 
-    <!-- Карточки Ставка -> Цель -->
     <div class="slots-grid">
         <div class="slot-card">
             <div class="slot-tag">Твоя ставка</div>
@@ -539,7 +526,6 @@
         </div>
     </div>
 
-    <!-- Панель выбора ставки и коэффициента -->
     <div class="controls-box">
         <div class="control-row-header">
             <span>Сумма ставки</span>
@@ -566,7 +552,6 @@
         </div>
     </div>
 
-    <!-- Кнопка запуска + Кнопка быстрого прокрута -->
     <div class="action-group">
         <div class="spin-row">
             <button class="upgrade-btn" id="spinBtn" onclick="startUpgrade()">АПГРЕЙДИТЬ</button>
@@ -588,9 +573,8 @@
         let currentMult = 2;
         let isFastSpin = false;
 
-        // 1.00 = точный математический шанс (100 / x2 = 50.0%).
-        // Если захочешь поставить свою комиссию 5%, просто замени 1.00 на 0.95
-        const HOUSE_RTP = 1.00;
+        // 0.95 = 95% RTP (на x2 шанс 47.5%, 5% выгода рулетки)
+        const HOUSE_RTP = 0.95;
 
         let currentAngle = 0;
         let isSpinning = false;
@@ -600,7 +584,7 @@
         const ctx = canvas.getContext('2d');
 
         function getChance() {
-            return Math.min(90, +( (HOUSE_RTP / currentMult) * 100 ).toFixed(1));
+            return Math.min(85, +( (HOUSE_RTP / currentMult) * 100 ).toFixed(1));
         }
 
         function updateUI() {
@@ -680,7 +664,6 @@
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Внешняя шкала с насечками
             ctx.save();
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
             ctx.lineWidth = 2;
@@ -693,14 +676,12 @@
             }
             ctx.restore();
 
-            // Фоновый трек кольца
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.strokeStyle = '#1b2232';
             ctx.lineWidth = lineWidth;
             ctx.stroke();
 
-            // Сектор шанса победы
             const chanceFrac = getChance() / 100;
             const startAngle = -Math.PI / 2;
             const endAngle = startAngle + (Math.PI * 2 * chanceFrac);
@@ -716,7 +697,6 @@
             ctx.lineCap = 'butt';
             ctx.stroke();
 
-            // Внутренний круг
             ctx.beginPath();
             ctx.arc(cx, cy, radius - 16, 0, Math.PI * 2);
             ctx.fillStyle = '#0e121c';
@@ -725,7 +705,6 @@
             ctx.strokeStyle = 'rgba(255,255,255,0.07)';
             ctx.stroke();
 
-            // Указатель-стрелка
             const pointerAngle = startAngle + currentAngle;
             const px = cx + Math.cos(pointerAngle) * (radius + 2);
             const py = cy + Math.sin(pointerAngle) * (radius + 2);
@@ -778,7 +757,6 @@
                 targetSectorAngle = winArc + (0.06 + Math.random() * 0.88) * loseArc;
             }
 
-            // В быстром режиме меньше оборотов и длительность 0.45 сек вместо 3.4 сек
             const fullSpins = isFastSpin ? (2 * Math.PI * 2) : ((5 + Math.floor(Math.random() * 3)) * Math.PI * 2);
             const duration = isFastSpin ? 450 : 3400;
 
@@ -824,19 +802,45 @@
                 badge.style.color = '#10b981';
                 document.body.classList.add('win-flash');
                 haptic('success');
-                addLiveDrop('Вы', winPrize, currentMult, true);
+                addLiveDrop('You', winPrize, currentMult, true);
             } else {
                 badge.innerText = 'НЕ ПОВЕЗЛО';
                 badge.style.color = '#ef4444';
                 document.body.classList.add('lose-flash');
                 haptic('error');
-                addLiveDrop('Вы', currentBet, currentMult, false);
+                addLiveDrop('You', currentBet, currentMult, false);
             }
 
             updateUI();
         }
 
-        const fakeNames = ['Alex_77', 'Kira', 'Danya', 'Vento', 'Misha_GG', 'Temka', 'Sanya', 'Nika'];
+        // Большая база разнообразных англоязычных никнеймов для Live-ленты
+        const fakeNames = [
+            'Alex_77', 'ShadowFox', 'Kira_V', 'xX_Vento_Xx', 'CryptoWolf',
+            'NightRider', 'Liam_99', 'Ghosty', 'NovaStar', 'ZeroCool',
+            'Misha_GG', 'Darkness', 'PixelKing', 'Ethan_Pro', 'LunaSky',
+            'Blaze_01', 'VortexX', 'Sanya_UA', 'Kairo', 'Rexon',
+            'FrostBite', 'Tyler_X', 'Aiden777', 'Maverick', 'Zed_CS',
+            'CyberPunk', 'Nika_Love', 'Hunter99', 'Orion_Star', 'Danya_VIP',
+            'Skyler', 'Jaxon_GG', 'PhantomX', 'RyzenPro', 'KillaBee',
+            'Stormy', 'NeoMatrix', 'Lucas_24', 'Venom_X', 'AresGod',
+            'Leo_King', 'MaxPower', 's1mple_fan', 'ApexPredator', 'Zorro_7',
+            'Kobe_24', 'Flash_GG', 'Drake_X', 'SnipeR_007', 'CobraKai',
+            'Tornado', 'IceCube', 'Buster_X', 'Jocker777', 'AlphaMale',
+            'Omega_Pro', 'Titan_X', 'Striker', 'Raptor_99', 'FalconEye',
+            'Dexter_V', 'HypeBeast', 'LuckyStar', 'GoldenBoy', 'RichKid'
+        ];
+
+        let lastFakeName = '';
+        function getRandomFakeName() {
+            let name;
+            do {
+                name = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+            } while (name === lastFakeName);
+            lastFakeName = name;
+            return name;
+        }
+
         function addLiveDrop(user, amount, mult, isWin) {
             const feed = document.getElementById('liveFeed');
             const el = document.createElement('div');
@@ -849,25 +853,32 @@
                 <span class="live-mult">x${mult}</span>
             `;
             feed.prepend(el);
-            if (feed.children.length > 8) feed.lastChild.remove();
+            if (feed.children.length > 10) feed.lastChild.remove();
         }
 
-        for (let i = 0; i < 4; i++) {
-            const name = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+        // Стартовое заполнение ленты 5 разными игроками
+        for (let i = 0; i < 5; i++) {
+            const name = getRandomFakeName();
             const mults = [1.5, 2, 3, 5];
             const m = mults[Math.floor(Math.random() * mults.length)];
-            addLiveDrop(name, Math.floor((10 + Math.random() * 40) * m), m, Math.random() > 0.35);
+            const bets = [10, 25, 50, 100];
+            const b = bets[Math.floor(Math.random() * bets.length)];
+            const win = Math.random() > 0.38;
+            addLiveDrop(name, win ? Math.floor(b * m) : b, m, win);
         }
 
+        // Новые дропы каждые 3.2 секунды от разных игроков
         setInterval(() => {
             if (isSpinning) return;
-            const name = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+            const name = getRandomFakeName();
             const mults = [1.5, 2, 3, 5, 10];
             const m = mults[Math.floor(Math.random() * mults.length)];
-            const win = Math.random() > 0.4;
-            const val = win ? Math.floor((10 + Math.random() * 30) * m) : (10 + Math.floor(Math.random() * 25));
+            const bets = [10, 25, 50, 100, 250];
+            const b = bets[Math.floor(Math.random() * bets.length)];
+            const win = Math.random() > 0.42;
+            const val = win ? Math.floor(b * m) : b;
             addLiveDrop(name, val, m, win);
-        }, 4500);
+        }, 3200);
 
         function syncAndClose() {
             tg.sendData(JSON.stringify({
