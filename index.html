@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stars Upgrader Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg: #0f1117;
+            --card: #181b24;
+            --border: #262b38;
+            --accent: #00e676;
+            --accent-glow: rgba(0, 230, 118, 0.35);
+            --gold: #ffd54f;
+            --danger: #ff5252;
+            --text: #ffffff;
+            --muted: #8b949e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Верхняя панель */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 16px;
+        }
+
+        .title {
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .balance-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 213, 79, 0.12);
+            border: 1px solid rgba(255, 213, 79, 0.3);
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 15px;
+        }
+
+        .add-btn {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Колесо рулетки */
+        .wheel-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Центральный круг */
+        .center-info {
+            position: absolute;
+            width: 146px;
+            height: 146px;
+            background: var(--bg);
+            border: 4px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 2;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        .chance-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .chance-label {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .potential-win {
+            margin-top: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* Статус результата */
+        .status-banner {
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 700;
+            min-height: 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .status-win { color: var(--accent); }
+        .status-lose { color: var(--danger); }
+
+        /* Панель настроек ставки */
+        .controls-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .section-label {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .chip-btn {
+            background: #222734;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 4px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .chip-btn.active {
+            background: rgba(0, 230, 118, 0.15);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Главная кнопка крутки */
+        .spin-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #00e676, #00b248);
+            color: #051b0e;
+            font-size: 16px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px var(--accent-glow);
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .spin-btn:active {
+            transform: scale(0.98);
+        }
+
+        .spin-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .sync-btn {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="title">⚡️ STARS UPGRADER</div>
+        <div class="balance-box">
+            <span id="balanceDisplay">100</span> ⭐️
+            <button class="add-btn" onclick="addDemoStars()" title="Добавить демо звёзды">+</button>
+        </div>
+    </div>
+
+    <div class="wheel-card">
+        <div class="wheel-wrapper">
+            <canvas id="wheelCanvas" width="500" height="500"></canvas>
+            <div class="center-info">
+                <div class="chance-value" id="chanceDisplay">46.0%</div>
+                <div class="chance-label">Шанс победы</div>
+                <div class="potential-win" id="winDisplay">+20 ⭐️</div>
+            </div>
+        </div>
+        <div class="status-banner" id="statusText">Выбери ставку и множитель</div>
+    </div>
+
+    <div class="controls-card">
+        <div>
+            <div class="section-label">
+                <span>Ставка (Stars)</span>
+                <span id="betLabel">10 ⭐️</span>
+            </div>
+            <div class="btn-grid" id="betButtons">
+                <button class="chip-btn active" onclick="setBet(10, this)">10 ⭐️</button>
+                <button class="chip-btn" onclick="setBet(25, this)">25 ⭐️</button>
+                <button class="chip-btn" onclick="setBet(50, this)">50 ⭐️</button>
+                <button class="chip-btn" onclick="setBet(100, this)">100 ⭐️</button>
+                <button class="chip-btn" onclick="setBet(250, this)">250 ⭐️</button>
+            </div>
+        </div>
+
+        <div>
+            <div class="section-label">
+                <span>Множитель</span>
+                <span id="multLabel">x2.0</span>
+            </div>
+            <div class="btn-grid" id="multButtons">
+                <button class="chip-btn" onclick="setMult(1.5, this)">x1.5</button>
+                <button class="chip-btn active" onclick="setMult(2.0, this)">x2.0</button>
+                <button class="chip-btn" onclick="setMult(3.0, this)">x3.0</button>
+                <button class="chip-btn" onclick="setMult(5.0, this)">x5.0</button>
+                <button class="chip-btn" onclick="setMult(10.0, this)">x10</button>
+            </div>
+        </div>
+
+        <button class="spin-btn" id="spinBtn" onclick="spinWheel()">Крутить рулетку</button>
+        <button class="sync-btn" onclick="sendResultToBot()">📤 Отправить результат в чат бота</button>
+    </div>
+</div>
+
+<script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+        tg.ready();
+        tg.expand();
+    }
+
+    const HOUSE_EDGE = 0.92;
+    let balance = 100;
+    let currentBet = 10;
+    let currentMult = 2.0;
+    let pointerAngle = 0; // В радианах, 0 = верх (12 часов)
+    let isSpinning = false;
+
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function getWinChance() {
+        return (1 / currentMult) * HOUSE_EDGE; // от 0 до 1
+    }
+
+    function updateUI() {
+        document.getElementById('balanceDisplay').innerText = balance;
+        const chancePct = (getWinChance() * 100).toFixed(1);
+        document.getElementById('chanceDisplay').innerText = chancePct + '%';
+        document.getElementById('winDisplay').innerText = '+' + Math.round(currentBet * currentMult) + ' ⭐️';
+        document.getElementById('betLabel').innerText = currentBet + ' ⭐️';
+        document.getElementById('multLabel').innerText = 'x' + currentMult.toFixed(1);
+        drawWheel();
+    }
+
+    function setBet(val, el) {
+        if (isSpinning) return;
+        currentBet = val;
+        document.querySelectorAll('#betButtons .chip-btn').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+        updateUI();
+    }
+
+    function setMult(val, el) {
+        if (isSpinning) return;
+        currentMult = val;
+        document.querySelectorAll('#multButtons .chip-btn').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+        updateUI();
+    }
+
+    function addDemoStars() {
+        if (isSpinning) return;
+        balance += 100;
+        setStatus('Начислено +100 демо ⭐️', 'status-win');
+        updateUI();
+    }
+
+    function setStatus(text, className = '') {
+        const el = document.getElementById('statusText');
+        el.innerText = text;
+        el.className = 'status-banner ' + className;
+    }
+
+    function drawWheel() {
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const radius = 230;
+        const startAngle = -Math.PI / 2; // Верхняя точка (12 часов)
+        const winAngle = getWinChance() * Math.PI * 2;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Фон проигрышного сектора
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#222734';
+        ctx.fill();
+
+        // Зелёный сектор победы
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, startAngle + winAngle);
+        ctx.fillStyle = '#00e676';
+        ctx.fill();
+
+        // Внешнее кольцо
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#2f3646';
+        ctx.stroke();
+
+        // Отрисовка стрелки-указателя на ободе
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(pointerAngle);
+
+        ctx.beginPath();
+        ctx.moveTo(0, -radius + 12);
+        ctx.lineTo(-14, -radius - 16);
+        ctx.lineTo(14, -radius - 16);
+        ctx.closePath();
+        ctx.fillStyle = '#ffd54f';
+        ctx.shadowColor = 'rgba(0,0,0,0.8)';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function spinWheel() {
+        if (isSpinning) return;
+        if (balance < currentBet) {
+            setStatus('Недостаточно звёзд! Нажми + возле баланса', 'status-lose');
+            return;
+        }
+
+        isSpinning = true;
+        document.getElementById('spinBtn').disabled = true;
+        balance -= currentBet;
+        updateUI();
+        setStatus('Крутим сектор...', '');
+
+        // Случайный угол остановки (от 0 до 2*PI)
+        const targetOffset = Math.random() * Math.PI * 2;
+        const extraSpins = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+        const startRotation = pointerAngle % (Math.PI * 2);
+        const totalRotation = extraSpins + targetOffset - startRotation;
+
+        const duration = 3200; // 3.2 секунды
+        const startTime = performance.now();
+
+        function animate(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Плавное замедление (easeOutQuart)
+            const ease = 1 - Math.pow(1 - progress, 4);
+
+            pointerAngle = startRotation + totalRotation * ease;
+            drawWheel();
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                finishSpin();
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    function finishSpin() {
+        isSpinning = false;
+        document.getElementById('spinBtn').disabled = false;
+
+        const normalizedAngle = ((pointerAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const winAngle = getWinChance() * Math.PI * 2;
+
+        if (normalizedAngle <= winAngle) {
+            const prize = Math.round(currentBet * currentMult);
+            balance += prize;
+            setStatus(`🎉 ПОБЕДА! Выигрыш +${prize} ⭐️`, 'status-win');
+            if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        } else {
+            setStatus(`💥 Не повезло! Ставка ${currentBet} ⭐️ сгорела`, 'status-lose');
+            if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+        }
+        updateUI();
+    }
+
+    function sendResultToBot() {
+        if (tg) {
+            tg.sendData(JSON.stringify({ action: "sync_balance", balance: balance }));
+        } else {
+            alert("Открой это приложение через кнопку в Telegram-боте, чтобы передать баланс в чат!");
+        }
+    }
+
+    updateUI();
+</script>
+
+</body>
+</html>
