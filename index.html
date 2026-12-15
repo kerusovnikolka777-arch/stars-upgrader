@@ -1,303 +1,1907 @@
-import asyncio
-import json
-import os
-import sqlite3
-from aiohttp import web
-from aiogram import Bot, Dispatcher, F, types
-from aiogram.filters import CommandStart, CommandObject
-from aiogram.types import (
-    FSInputFile,
-    InlineKeyboardMarkup,
-    InlineKeyboardButton,
-    WebAppInfo,
-    LabeledPrice,
-    PreCheckoutQuery,
-)
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stars Upgrader — New Year Edition</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #080a10;
+            --bg-card: #121622;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-gold: #fbbf24;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --text-main: #ffffff;
+            --text-muted: #8b95a5;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
 
-BOT_TOKEN = "9165226760:AAHC9jg8KZpgIQCyllH63PXikS-eKbiPUcw"
-WEBAPP_URL = "https://kerusovnikolka777-arch.github.io/stars-upgrader/"
-ADMIN_ID = 1359010873  # Твой Telegram ID для уведомлений о выводе подарков
-API_PORT = 8080
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
 
-bot = Bot(token=BOT_TOKEN)
-dp = Dispatcher()
+        body {
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.16) 0%, transparent 50%),
+                radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.09) 0%, transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 12px 12px 78px 12px;
+            overflow-x: hidden;
+            transition: box-shadow 0.35s ease;
+        }
 
+        body.win-flash { box-shadow: inset 0 0 65px rgba(16, 185, 129, 0.5); }
+        body.lose-flash { box-shadow: inset 0 0 65px rgba(239, 68, 68, 0.4); }
 
-# --- БАЗА ДАННЫХ SQLITE ---
-def init_db():
-    conn = sqlite3.connect("users.db")
-    cur = conn.cursor()
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            user_id INTEGER PRIMARY KEY,
-            username TEXT,
-            balance INTEGER DEFAULT 100,
-            turnover INTEGER DEFAULT 0,
-            deposited INTEGER DEFAULT 0,
-            spins INTEGER DEFAULT 0,
-            referrer_id INTEGER DEFAULT NULL,
-            ref_count INTEGER DEFAULT 0,
-            ref_earned INTEGER DEFAULT 0
-        )
-    """)
-    conn.commit()
-    conn.close()
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.75;
+            transition: opacity 0.3s ease;
+        }
+        #snowCanvas.hidden { opacity: 0; }
 
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 30%, #131c36 0%, #07090f 100%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #splashScreen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .splash-badge {
+            background: rgba(59, 130, 246, 0.18);
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            color: #93c5fd;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        .splash-star {
+            width: 76px;
+            height: 76px;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 0 25px rgba(251, 191, 36, 0.75));
+            animation: pulseStar 1.6s infinite ease-in-out;
+        }
+        @keyframes pulseStar {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .splash-title {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #fff, #60a5fa, #fde68a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+        .splash-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        .splash-bar-wrap {
+            width: 200px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .splash-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4, #fbbf24);
+            border-radius: 10px;
+            animation: loadProgress 1.3s ease-out forwards;
+        }
+        @keyframes loadProgress {
+            to { width: 100%; }
+        }
 
-def get_or_create_user(user_id: int, username: str = "", ref_id: int = None):
-    conn = sqlite3.connect("users.db")
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
-    cur.execute("SELECT * FROM users WHERE user_id = ?", (user_id,))
-    row = cur.fetchone()
+        .tg-star {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            vertical-align: middle;
+            filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.65));
+            flex-shrink: 0;
+        }
+        .tg-star.lg { width: 22px; height: 22px; }
+        .tg-star.sm { width: 13px; height: 13px; }
 
-    if not row:
-        valid_ref = None
-        if ref_id and ref_id != user_id:
-            cur.execute("SELECT user_id FROM users WHERE user_id = ?", (ref_id,))
-            if cur.fetchone():
-                valid_ref = ref_id
-                cur.execute(
-                    "UPDATE users SET ref_count = ref_count + 1 WHERE user_id = ?",
-                    (valid_ref,),
-                )
-        cur.execute(
-            "INSERT INTO users (user_id, username, balance, referrer_id) VALUES (?, ?, 100, ?)",
-            (user_id, username, valid_ref),
-        )
-        conn.commit()
-        cur.execute("SELECT * FROM users WHERE user_id = ?", (user_id,))
-        row = cur.fetchone()
-    elif username and row["username"] != username:
-        cur.execute("UPDATE users SET username = ? WHERE user_id = ?", (username, user_id))
-        conn.commit()
+        .top-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+            position: relative;
+            z-index: 10;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .brand-title { font-size: 13px; font-weight: 900; letter-spacing: 0.4px; }
+        .brand-sub { font-size: 10px; color: #38bdf8; font-weight: 700; }
 
-    data = dict(row)
-    conn.close()
-    return data
+        .balance-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(245, 158, 11, 0.08));
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 6px 10px 6px 12px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 15px;
+            color: #fde68a;
+            cursor: pointer;
+        }
+        .balance-val-wrap { display: flex; align-items: center; gap: 5px; }
+        .plus-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            width: 24px;
+            height: 24px;
+            font-weight: 900;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.45);
+        }
 
+        .view-section { display: none; flex-direction: column; flex: 1; position: relative; z-index: 10; }
+        .view-section.active { display: flex; }
 
-# --- КОМАНДА /START (КАРТИНКА + ОДНА КНОПКА) ---
-@dp.message(CommandStart())
-async def cmd_start(message: types.Message, command: CommandObject):
-    ref_id = None
-    if command.args and command.args.startswith("ref_"):
-        try:
-            ref_id = int(command.args.replace("ref_", ""))
-        except ValueError:
-            pass
+        .live-feed {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .live-feed::-webkit-scrollbar { display: none; }
+        .live-item {
+            flex: 0 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-green);
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .live-item.lose { border-left-color: var(--accent-red); opacity: 0.65; }
+        .live-mult {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            padding: 2px 5px;
+            border-radius: 5px;
+            font-weight: 800;
+            font-size: 10px;
+        }
+        .live-item.lose .live-mult { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
 
-    user = get_or_create_user(
-        message.from_user.id,
-        message.from_user.username or message.from_user.first_name,
-        ref_id,
-    )
+        .lobby-header {
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .game-tile {
+            aspect-ratio: 1 / 1.05;
+            border-radius: 20px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .game-tile:active { transform: scale(0.97); }
+        .game-tile.tile-upgrade {
+            background: linear-gradient(145deg, #172554 0%, #0f172a 100%);
+            border-color: rgba(59, 130, 246, 0.45);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+        }
+        .game-tile.tile-rocket {
+            background: linear-gradient(145deg, #3b0764 0%, #111322 100%);
+            border-color: rgba(168, 85, 247, 0.45);
+            box-shadow: 0 8px 24px rgba(147, 51, 234, 0.25);
+        }
+        .game-tile.tile-plane {
+            grid-column: span 2;
+            aspect-ratio: auto;
+            min-height: 128px;
+            background: linear-gradient(135deg, #064e3b 0%, #0c4a6e 50%, #0f172a 100%);
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.22);
+        }
+        .tile-tag {
+            align-self: flex-start;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+        .tile-icon {
+            font-size: 38px;
+            margin: 6px 0;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+        }
+        .tile-name {
+            font-size: 16px;
+            font-weight: 900;
+            color: #fff;
+        }
+        .tile-desc {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.72);
+            font-weight: 600;
+            margin-top: 2px;
+        }
 
-    caption = (
-        f"🎄 <b>STARS UPGRADER — NEW YEAR EDITION</b> ❄️\n\n"
-        f"Привет, <b>{message.from_user.first_name}</b>!\n"
-        f"Испытай удачу в новогодних режимах:\n"
-        f"⚡️ <b>Апгрейд</b> — умножай Stars до x10\n"
-        f"🚀 <b>Ракетка</b> — забирай иксы до взрыва\n"
-        f"✈️ <b>Самолётик</b> — собирай бонусы над океаном\n\n"
-        f"💰 Твой баланс: <b>{user['balance']} ⭐️</b>\n"
-        f"<i>Пополнение и вывод подарков доступны прямо внутри приложения!</i>"
-    )
+        .game-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .back-lobby-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
 
-    kb = InlineKeyboardMarkup(
-        inline_keyboard=[
-            [
-                InlineKeyboardButton(
-                    text="🎰 Открыть рулетку",
-                    web_app=WebAppInfo(url=WEBAPP_URL),
-                )
-            ]
-        ]
-    )
+        .wheel-stage {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2px 0 10px 0;
+        }
+        .wheel-glow {
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        canvas#wheelCanvas { position: relative; z-index: 2; }
+        .wheel-center-info {
+            position: absolute;
+            z-index: 3;
+            text-align: center;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .chance-value { font-size: 28px; font-weight: 900; line-height: 1; }
+        .chance-label { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
+        .status-badge {
+            margin-top: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--accent-cyan);
+        }
 
-    if os.path.exists("welcome.png"):
-        photo = FSInputFile("welcome.png")
-        await message.answer_photo(
-            photo=photo, caption=caption, reply_markup=kb, parse_mode="HTML"
-        )
-    else:
-        await message.answer(caption, reply_markup=kb, parse_mode="HTML")
+        .slots-grid {
+            display: grid;
+            grid-template-columns: 1fr 24px 1fr;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .slot-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 10px;
+            text-align: center;
+        }
+        .slot-card.target {
+            border-color: rgba(59, 130, 246, 0.45);
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.14) 0%, var(--bg-card) 100%);
+        }
+        .slot-tag { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+        .slot-amount {
+            font-size: 19px;
+            font-weight: 900;
+            color: #fde68a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .slot-card.target .slot-amount { color: #60a5fa; }
 
+        .controls-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .control-row-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+        .bet-buttons, .mult-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+        .bet-buttons { margin-bottom: 11px; }
+        .chip-btn, .mult-btn {
+            background: #1a2030;
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 8px 0;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+        .chip-btn.active {
+            background: rgba(251, 191, 36, 0.18);
+            border-color: var(--accent-gold);
+            color: #fde68a;
+        }
+        .mult-btn { color: var(--text-muted); }
+        .mult-btn.active {
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            border-color: #38bdf8;
+            color: #fff;
+        }
 
-# --- ОПЛАТА TELEGRAM STARS (ИНВОЙСЫ ИЗ MINI APP) ---
-@dp.pre_checkout_query()
-async def on_pre_checkout(query: PreCheckoutQuery):
-    await query.answer(ok=True)
+        .spin-row { display: flex; gap: 8px; margin-top: auto; }
+        .primary-action-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(90deg, #2563eb 0%, #06b6d4 100%);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(37, 99, 235, 0.45);
+        }
+        .primary-action-btn.cashout {
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
+        }
+        .primary-action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
+        .turbo-btn {
+            width: 56px;
+            border-radius: 16px;
+            background: #161b28;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-muted);
+            font-size: 19px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .turbo-btn span { font-size: 8px; font-weight: 800; margin-top: 2px; }
+        .turbo-btn.active {
+            background: rgba(251, 191, 36, 0.22);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
 
-@dp.message(F.successful_payment)
-async def on_successful_payment(message: types.Message):
-    amount = message.successful_payment.total_amount
-    user_id = message.from_user.id
+        .crash-history {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin-bottom: 8px;
+            scrollbar-width: none;
+        }
+        .crash-history::-webkit-scrollbar { display: none; }
+        .crash-pill {
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            background: rgba(239, 68, 68, 0.16);
+            color: #f87171;
+        }
+        .crash-pill.high {
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+        }
+        .arena-box {
+            background: linear-gradient(180deg, #0d1222 0%, #141b30 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .rocket-mult-overlay {
+            position: absolute;
+            top: 22px;
+            font-size: 38px;
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+            z-index: 4;
+        }
+        .rocket-status-sub {
+            position: absolute;
+            top: 68px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            z-index: 4;
+        }
+        .auto-cashout-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1a2030;
+            padding: 8px 12px;
+            border-radius: 12px;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .auto-cashout-row input {
+            width: 72px;
+            background: #0d111a;
+            border: 1px solid var(--border-color);
+            color: #fbbf24;
+            font-weight: 900;
+            padding: 5px 8px;
+            border-radius: 8px;
+            text-align: center;
+        }
 
-    conn = sqlite3.connect("users.db")
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
-    cur.execute(
-        "UPDATE users SET balance = balance + ?, deposited = deposited + ? WHERE user_id = ?",
-        (amount, amount, user_id),
-    )
+        .plane-hud-bar {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 5;
+            font-size: 12px;
+            font-weight: 900;
+        }
+        .plane-bank-pill {
+            background: rgba(16, 185, 129, 0.22);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #6ee7b7;
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
 
-    # Начисляем 5% рефереру
-    cur.execute("SELECT referrer_id FROM users WHERE user_id = ?", (user_id,))
-    row = cur.fetchone()
-    if row and row["referrer_id"]:
-        bonus = max(1, int(amount * 0.05))
-        ref_id = row["referrer_id"]
-        cur.execute(
-            "UPDATE users SET balance = balance + ?, ref_earned = ref_earned + ? WHERE user_id = ?",
-            (bonus, bonus, ref_id),
-        )
-        try:
-            await bot.send_message(
-                ref_id,
-                f"🤝 Реферальный бонус! Ваш друг пополнил баланс на <b>{amount} ⭐️</b>.\n"
-                f"Вам начислено <b>+{bonus} ⭐️</b> (5%)!",
-                parse_mode="HTML",
-            )
-        except Exception:
-            pass
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .avatar-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px;
+        }
+        .stat-title { font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
+        .stat-val { font-size: 18px; font-weight: 900; display: flex; align-items: center; gap: 5px; }
 
-    conn.commit()
-    conn.close()
+        .setting-row {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .toggle-switch {
+            width: 46px;
+            height: 26px;
+            background: #232a3d;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.25s ease;
+        }
+        .toggle-switch.on { background: #10b981; }
+        .toggle-knob {
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.25s ease;
+        }
+        .toggle-switch.on .toggle-knob { transform: translateX(20px); }
 
-    await message.answer(
-        f"✅ Баланс успешно пополнен на <b>+{amount} ⭐️</b>!", parse_mode="HTML"
-    )
+        .ref-card {
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, var(--bg-card) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+        .ref-link-box {
+            background: #0b0e16;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 9px;
+            font-size: 11px;
+            color: #60a5fa;
+            font-weight: 700;
+            word-break: break-all;
+            margin: 8px 0;
+        }
+        .copy-ref-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #10b981, #059669);
+            color: #fff;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+        }
 
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .gift-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px 6px;
+            text-align: center;
+        }
+        .gift-emoji { font-size: 28px; margin-bottom: 4px; }
+        .gift-name { font-size: 11px; font-weight: 800; margin-bottom: 6px; }
+        .gift-buy-btn {
+            width: 100%;
+            padding: 6px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(251, 191, 36, 0.18);
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 900;
+            cursor: pointer;
+        }
 
-# --- ВСТРОЕННЫЙ HTTP API ДЛЯ MINI APP ---
-def cors_headers():
-    return {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type",
-    }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-sheet {
+            width: 100%;
+            max-width: 480px;
+            background: #131826;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px 24px 0 0;
+            padding: 20px 16px 28px 16px;
+            animation: slideUp 0.25s ease;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .topup-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .topup-option {
+            background: #1b2234;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-radius: 14px;
+            padding: 12px 6px;
+            text-align: center;
+            color: #fde68a;
+            font-weight: 900;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .demo-topup-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 14px;
+            border: 1px dashed rgba(56, 189, 248, 0.5);
+            background: rgba(56, 189, 248, 0.12);
+            color: #7dd3fc;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+        }
 
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(13, 17, 27, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 8px 12px;
+            gap: 10px;
+            z-index: 50;
+        }
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 9px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .nav-btn.active {
+            background: rgba(59, 130, 246, 0.18);
+            color: #60a5fa;
+        }
+    </style>
+</head>
+<body>
 
-async def handle_options(request):
-    return web.Response(status=200, headers=cors_headers())
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <linearGradient id="tgStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF3A1"/>
+                <stop offset="45%" stop-color="#FBBF24"/>
+                <stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+            <linearGradient id="tgStarHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+            </linearGradient>
+            <symbol id="icon-tg-star" viewBox="0 0 24 24">
+                <path fill="url(#tgStarGrad)" d="M12 1.8c.5 0 .95.28 1.18.73l2.68 5.36 5.93.88c.5.07.91.42 1.06.9.15.48.02 1-.34 1.35l-4.28 4.2 1 5.91c.09.5-.12 1-.53 1.3-.41.3-.95.34-1.4.1L12 19.76l-5.3 2.77c-.45.24-.99.2-1.4-.1-.41-.3-.62-.8-.53-1.3l1-5.91-4.28-4.2a1.32 1.32 0 0 1-.34-1.35c.15-.48.56-.83 1.06-.9l5.93-.88 2.68-5.36c.23-.45.68-.73 1.18-.73z"/>
+                <path fill="url(#tgStarHighlight)" d="M12 2.4l2.45 4.9 5.4.8-3.9 3.82.45 2.65C14.3 12.1 11.4 10.6 7.5 11.4l-2.9-2.85 5.4-.8L12 2.4z"/>
+            </symbol>
+        </defs>
+    </svg>
 
+    <canvas id="snowCanvas"></canvas>
 
-async def api_get_user(request):
-    user_id = int(request.query.get("user_id", 0))
-    username = request.query.get("username", "")
-    if not user_id:
-        return web.json_response({"error": "no user_id"}, status=400, headers=cors_headers())
-    data = get_or_create_user(user_id, username)
-    return web.json_response(data, headers=cors_headers())
+    <div id="splashScreen">
+        <div class="splash-badge">❄️ NEW YEAR EDITION 2027 🎄</div>
+        <svg class="splash-star"><use href="#icon-tg-star"/></svg>
+        <div class="splash-title">STARS UPGRADER</div>
+        <div class="splash-sub">Загружаем праздничные режимы...</div>
+        <div class="splash-bar-wrap">
+            <div class="splash-bar"></div>
+        </div>
+    </div>
 
+    <div class="top-hud">
+        <div class="brand" onclick="openLobby()" style="cursor:pointer;">
+            <div class="brand-logo">
+                <svg class="tg-star lg"><use href="#icon-tg-star"/></svg>
+            </div>
+            <div>
+                <div class="brand-title">STARS UPGRADE</div>
+                <div class="brand-sub">❄️ NEW YEAR</div>
+            </div>
+        </div>
+        <div class="balance-pill" onclick="openTopupModal()">
+            <div class="balance-val-wrap">
+                <svg class="tg-star"><use href="#icon-tg-star"/></svg>
+                <span id="balanceDisplay">100</span>
+            </div>
+            <button class="plus-btn" title="Пополнить баланс">+</button>
+        </div>
+    </div>
 
-async def api_sync_state(request):
-    body = await request.json()
-    user_id = int(body.get("user_id", 0))
-    if not user_id:
-        return web.json_response({"error": "no user_id"}, status=400, headers=cors_headers())
+    <div id="view-lobby" class="view-section active">
+        <div class="live-feed" id="liveFeed"></div>
 
-    balance = int(body.get("balance", 0))
-    turnover = int(body.get("turnover", 0))
-    deposited = int(body.get("deposited", 0))
-    spins = int(body.get("spins", 0))
+        <div class="lobby-header">
+            <span>🎮 Выбери режим игры</span>
+            <span style="font-size:11px; color:#10b981;">● 3 ИГРЫ</span>
+        </div>
 
-    conn = sqlite3.connect("users.db")
-    cur = conn.cursor()
-    cur.execute(
-        """
-        UPDATE users
-        SET balance = ?, turnover = ?, deposited = ?, spins = ?
-        WHERE user_id = ?
-        """,
-        (balance, turnover, deposited, spins, user_id),
-    )
-    conn.commit()
-    conn.close()
-    return web.json_response({"ok": True}, headers=cors_headers())
+        <div class="games-grid">
+            <div class="game-tile tile-upgrade" onclick="openGame('upgrade')">
+                <div class="tile-tag">ДО x10</div>
+                <div class="tile-icon">⚡</div>
+                <div>
+                    <div class="tile-name">Апгрейд</div>
+                    <div class="tile-desc">Классическое колесо шанса</div>
+                </div>
+            </div>
 
+            <div class="game-tile tile-rocket" onclick="openGame('rocket')">
+                <div class="tile-tag">CRASH</div>
+                <div class="tile-icon">🚀</div>
+                <div>
+                    <div class="tile-name">Ракетка</div>
+                    <div class="tile-desc">Успей забрать до взрыва</div>
+                </div>
+            </div>
 
-async def api_create_invoice(request):
-    body = await request.json()
-    amount = int(body.get("amount", 10))
-    if amount < 1:
-        amount = 10
+            <div class="game-tile tile-plane" onclick="openGame('plane')">
+                <div class="tile-tag">AVIA MASTERS</div>
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <div>
+                        <div class="tile-name">Самолётик</div>
+                        <div class="tile-desc">Лови x2 / +⭐️ в небе, облетай мины и садись на авианосец</div>
+                    </div>
+                    <div class="tile-icon" style="font-size:44px; margin:0;">✈️</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    link = await bot.create_invoice_link(
-        title=f"Пополнение {amount} Stars",
-        description=f"Зачисление {amount} ⭐️ на игровой баланс Stars Upgrader",
-        payload=f"topup_{amount}",
-        currency="XTR",
-        prices=[LabeledPrice(label=f"{amount} Stars", amount=amount)],
-    )
-    return web.json_response({"invoice_link": link}, headers=cors_headers())
+    <div id="view-upgrade" class="view-section">
+        <div class="game-topbar">
+            <button class="back-lobby-btn" onclick="openLobby()">← Все игры</button>
+            <span style="font-size:12px; font-weight:900; color:#60a5fa;">⚡ АПГРЕЙД</span>
+        </div>
 
+        <div class="wheel-stage">
+            <div class="wheel-glow"></div>
+            <canvas id="wheelCanvas" width="240" height="240"></canvas>
+            <div class="wheel-center-info">
+                <div class="chance-value" id="chanceText">47.5%</div>
+                <div class="chance-label">Шанс успеха</div>
+                <div class="status-badge" id="statusBadge">ГОТОВ К АПГРЕЙДУ</div>
+            </div>
+        </div>
 
-async def api_withdraw_gift(request):
-    body = await request.json()
-    user_id = int(body.get("user_id", 0))
-    username = body.get("username", f"ID {user_id}")
-    gift_name = body.get("gift_name", "Подарок")
-    price = int(body.get("price", 0))
+        <div class="slots-grid">
+            <div class="slot-card">
+                <div class="slot-tag">Твоя ставка</div>
+                <div class="slot-amount">
+                    <svg class="tg-star lg"><use href="#icon-tg-star"/></svg>
+                    <span id="betCardVal">100</span>
+                </div>
+            </div>
+            <div style="text-align:center; color:var(--text-muted); font-weight:900;">➔</div>
+            <div class="slot-card target">
+                <div class="slot-tag">Выигрыш (<span id="multTag">x2</span>)</div>
+                <div class="slot-amount">
+                    <svg class="tg-star lg"><use href="#icon-tg-star"/></svg>
+                    <span id="winCardVal">200</span>
+                </div>
+            </div>
+        </div>
 
-    conn = sqlite3.connect("users.db")
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
-    cur.execute("SELECT balance FROM users WHERE user_id = ?", (user_id,))
-    row = cur.fetchone()
+        <div class="controls-box">
+            <div class="control-row-header">
+                <span>Сумма ставки</span>
+                <span style="color: var(--accent-gold); cursor: pointer;" onclick="setAllIn()">ALL-IN</span>
+            </div>
+            <div class="bet-buttons">
+                <button class="chip-btn" onclick="selectBet(10, this)">10 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectBet(25, this)">25 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectBet(50, this)">50 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn active" onclick="selectBet(100, this)">100 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectBet(250, this)">250 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+            </div>
 
-    if not row or row["balance"] < price:
-        conn.close()
-        return web.json_response(
-            {"ok": False, "error": "Недостаточно звёзд"}, headers=cors_headers()
-        )
+            <div class="control-row-header">
+                <span>Множитель</span>
+                <span id="modeInfo" style="color: var(--accent-cyan);">ОБЫЧНЫЙ СПИН</span>
+            </div>
+            <div class="mult-buttons">
+                <button class="mult-btn" onclick="selectMult(1.5, this)">x1.5</button>
+                <button class="mult-btn active" onclick="selectMult(2, this)">x2</button>
+                <button class="mult-btn" onclick="selectMult(3, this)">x3</button>
+                <button class="mult-btn" onclick="selectMult(5, this)">x5</button>
+                <button class="mult-btn" onclick="selectMult(10, this)">x10</button>
+            </div>
+        </div>
 
-    new_balance = row["balance"] - price
-    cur.execute("UPDATE users SET balance = ? WHERE user_id = ?", (new_balance, user_id))
-    conn.commit()
-    conn.close()
+        <div class="spin-row">
+            <button class="primary-action-btn" id="spinBtn" onclick="startUpgrade()">АПГРЕЙДИТЬ</button>
+            <button class="turbo-btn" id="turboBtn" onclick="toggleTurbo()">⚡<span>FAST</span></button>
+        </div>
+    </div>
 
-    try:
-        await bot.send_message(
-            ADMIN_ID,
-            f"🎁 <b>НОВАЯ ЗАЯВКА НА ВЫВОД ПОДАРКА!</b>\n\n"
-            f"👤 Игрок: {username} (<code>{user_id}</code>)\n"
-            f"🎀 Подарок: <b>{gift_name}</b>\n"
-            f"💰 Списано: <b>{price} ⭐️</b>",
-            parse_mode="HTML",
-        )
-    except Exception:
-        pass
+    <div id="view-rocket" class="view-section">
+        <div class="game-topbar">
+            <button class="back-lobby-btn" onclick="openLobby()">← Все игры</button>
+            <span style="font-size:12px; font-weight:900; color:#c084fc;">🚀 РАКЕТКА CRASH</span>
+        </div>
 
-    return web.json_response(
-        {"ok": True, "new_balance": new_balance}, headers=cors_headers()
-    )
+        <div class="crash-history" id="crashHistory"></div>
 
+        <div class="arena-box" style="height: 215px;">
+            <div class="rocket-mult-overlay" id="rocketMultText">1.00x</div>
+            <div class="rocket-status-sub" id="rocketStatusText">ГОТОВА К ЗАПУСКУ</div>
+            <canvas id="rocketCanvas" width="340" height="215"></canvas>
+        </div>
 
-async def start_api_server():
-    app = web.Application()
-    app.router.add_route("OPTIONS", "/{tail:.*}", handle_options)
-    app.router.add_get("/api/user", api_get_user)
-    app.router.add_post("/api/sync", api_sync_state)
-    app.router.add_post("/api/invoice", api_create_invoice)
-    app.router.add_post("/api/withdraw", api_withdraw_gift)
+        <div class="controls-box">
+            <div class="control-row-header">
+                <span>Ставка на полёт</span>
+                <span>Выигрыш: <b id="rocketPotential" style="color:#10b981;">10 ⭐️</b></span>
+            </div>
+            <div class="bet-buttons" id="rocketBetBtns">
+                <button class="chip-btn active" onclick="selectRocketBet(10, this)">10 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectRocketBet(25, this)">25 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectRocketBet(50, this)">50 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectRocketBet(100, this)">100 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectRocketBet(250, this)">250 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+            </div>
+            <div class="auto-cashout-row">
+                <span>Авто-вывод на иксе (0 = выкл):</span>
+                <input type="number" id="autoCashoutInput" value="2.0" step="0.1" min="0">
+            </div>
+        </div>
 
-    runner = web.AppRunner(app)
-    await runner.setup()
-    site = web.TCPSite(runner, "0.0.0.0", API_PORT)
-    await site.start()
-    print(f"API сервер запущен на порту {API_PORT}")
+        <div class="spin-row">
+            <button class="primary-action-btn" id="rocketBtn" onclick="handleRocketAction()">🚀 ЗАПУСТИТЬ РАКЕТУ</button>
+        </div>
+    </div>
 
+    <div id="view-plane" class="view-section">
+        <div class="game-topbar">
+            <button class="back-lobby-btn" onclick="openLobby()">← Все игры</button>
+            <span style="font-size:12px; font-weight:900; color:#22d3ee;">✈️ AVIA MASTERS</span>
+        </div>
 
-async def main():
-    init_db()
-    await bot.delete_webhook(drop_pending_updates=True)
-    await start_api_server()
-    print("Бот Stars Upgrader запущен!")
-    await dp.start_polling(bot)
+        <div class="arena-box" style="height: 245px;">
+            <div class="plane-hud-bar">
+                <span id="planeStatusText" style="color:#93c5fd;">ПАЛУБА АВИАНОСЦА</span>
+                <span class="plane-bank-pill">Банк полёта: <span id="planeBankVal">0</span> ⭐️</span>
+            </div>
+            <canvas id="planeCanvas" width="350" height="245"></canvas>
+        </div>
 
+        <div class="controls-box">
+            <div class="control-row-header">
+                <span>Ставка на вылет</span>
+                <span style="color:#38bdf8;">Лови x2 / +⭐️, садись на корабль!</span>
+            </div>
+            <div class="bet-buttons" id="planeBetBtns">
+                <button class="chip-btn active" onclick="selectPlaneBet(10, this)">10 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectPlaneBet(25, this)">25 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectPlaneBet(50, this)">50 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectPlaneBet(100, this)">100 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+                <button class="chip-btn" onclick="selectPlaneBet(250, this)">250 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
+            </div>
+        </div>
 
-if __name__ == "__main__":
-    asyncio.run(main())
+        <div class="spin-row">
+            <button class="primary-action-btn" id="planeBtn" onclick="startPlaneFlight()">✈️ ВЗЛЁТ</button>
+        </div>
+    </div>
+
+    <div id="view-profile" class="view-section">
+        <div class="profile-card">
+            <div class="avatar-circle" id="userAvatar">U</div>
+            <div>
+                <div style="font-size:16px; font-weight:900;" id="userName">Player</div>
+                <div style="font-size:12px; color:var(--text-muted);" id="userUsername">ID: 000000</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-title">ОБЩИЙ ОБОРОТ</div>
+                <div class="stat-val"><svg class="tg-star"><use href="#icon-tg-star"/></svg><span id="statTurnover">0</span></div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-title">ВСЕГО ЗАКИНУТО</div>
+                <div class="stat-val"><svg class="tg-star"><use href="#icon-tg-star"/></svg><span id="statDeposited">0</span></div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-title">ВСЕГО ИГР</div>
+                <div class="stat-val" id="statSpins">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-title">ПРИГЛАШЕНО ДРУЗЕЙ</div>
+                <div class="stat-val" id="statRefs">0</div>
+            </div>
+        </div>
+
+        <div class="setting-row">
+            <span>❄️ Мини-снег на фоне</span>
+            <div class="toggle-switch on" id="snowToggle" onclick="toggleSnow()">
+                <div class="toggle-knob"></div>
+            </div>
+        </div>
+
+        <div class="ref-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:13px; font-weight:900;">🤝 Партнёрская программа</span>
+                <span style="background:rgba(16,185,129,0.2); color:#10b981; padding:3px 8px; border-radius:8px; font-size:10px; font-weight:900;">+5% С ДЕПОЗИТОВ</span>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">
+                Зови друзей и получай <b>5% в Stars</b> с каждого их пополнения!
+            </div>
+            <div class="ref-link-box" id="refLinkText">https://t.me/my_stars_upgrader_bot?start=ref_0</div>
+            <button class="copy-ref-btn" id="copyRefBtn" onclick="copyRefLink()">📋 Скопировать реферальную ссылку</button>
+        </div>
+
+        <div style="font-size:12px; font-weight:900; text-transform:uppercase; margin: 4px 0 8px 0;">🎁 Вывод Telegram-подарков</div>
+        <div class="gifts-grid">
+            <div class="gift-card">
+                <div class="gift-emoji">🧸</div>
+                <div class="gift-name">Мишка</div>
+                <button class="gift-buy-btn" onclick="withdrawGift('Мишка 🧸', 15)">15 ⭐️</button>
+            </div>
+            <div class="gift-card">
+                <div class="gift-emoji">💝</div>
+                <div class="gift-name">Сердце</div>
+                <button class="gift-buy-btn" onclick="withdrawGift('Сердце 💝', 15)">15 ⭐️</button>
+            </div>
+            <div class="gift-card">
+                <div class="gift-emoji">🌹</div>
+                <div class="gift-name">Роза</div>
+                <button class="gift-buy-btn" onclick="withdrawGift('Роза 🌹', 25)">25 ⭐️</button>
+            </div>
+            <div class="gift-card">
+                <div class="gift-emoji">🎂</div>
+                <div class="gift-name">Торт</div>
+                <button class="gift-buy-btn" onclick="withdrawGift('Торт 🎂', 50)">50 ⭐️</button>
+            </div>
+            <div class="gift-card">
+                <div class="gift-emoji">🚀</div>
+                <div class="gift-name">Ракета</div>
+                <button class="gift-buy-btn" onclick="withdrawGift('Ракета 🚀', 50)">50 ⭐️</button>
+            </div>
+            <div class="gift-card">
+                <div class="gift-emoji">💎</div>
+                <div class="gift-name">Алмаз</div>
+                <button class="gift-buy-btn" onclick="withdrawGift('Алмаз 💎', 100)">100 ⭐️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="topupModal" onclick="closeTopupModal(event)">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+            <div class="modal-top">
+                <span style="font-size:16px; font-weight:900;">💰 Пополнение баланса</span>
+                <button onclick="forceCloseTopup()" style="background:none; border:none; color:#8b95a5; font-size:20px; cursor:pointer;">✕</button>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+                Выбери сумму для мгновенного пополнения через <b>Telegram Stars</b>:
+            </div>
+            <div class="topup-grid">
+                <button class="topup-option" onclick="buyRealStars(10)">10 ⭐️</button>
+                <button class="topup-option" onclick="buyRealStars(25)">25 ⭐️</button>
+                <button class="topup-option" onclick="buyRealStars(50)">50 ⭐️</button>
+                <button class="topup-option" onclick="buyRealStars(100)">100 ⭐️</button>
+                <button class="topup-option" onclick="buyRealStars(250)">250 ⭐️</button>
+                <button class="topup-option" onclick="buyRealStars(500)">500 ⭐️</button>
+            </div>
+            <button class="demo-topup-btn" onclick="addDemoBalance()">🎁 Тестовое пополнение (+100 демо ⭐️)</button>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="nav-btn active" id="nav-games" onclick="openLobby()">🎮 Игры</button>
+        <button class="nav-btn" id="nav-profile" onclick="openProfile()">👤 Профиль</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+
+        const API_URL = "https://chronicle-logistics-totals-eminem.trycloudflare.com";
+        const BOT_USERNAME = "my_stars_upgrader_bot";
+
+        const tgUser = tg.initDataUnsafe?.user || {};
+        const userId = tgUser.id || 1359010873;
+        const displayName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || 'Player';
+        const userHandle = tgUser.username ? `@${tgUser.username}` : `ID: ${userId}`;
+
+        document.getElementById('userName').innerText = displayName;
+        document.getElementById('userUsername').innerText = userHandle;
+        if (tgUser.photo_url) {
+            document.getElementById('userAvatar').innerHTML = `<img src="${tgUser.photo_url}">`;
+        } else {
+            document.getElementById('userAvatar').innerText = displayName.charAt(0).toUpperCase();
+        }
+        document.getElementById('refLinkText').innerText = `https://t.me/${BOT_USERNAME}?start=ref_${userId}`;
+
+        setTimeout(() => {
+            document.getElementById('splashScreen').classList.add('fade-out');
+        }, 1400);
+
+        let snowEnabled = localStorage.getItem('snow_enabled') !== 'false';
+        const snowCanvas = document.getElementById('snowCanvas');
+        const sCtx = snowCanvas.getContext('2d');
+        let flakes = [];
+
+        function resizeSnow() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeSnow);
+        resizeSnow();
+
+        for (let i = 0; i < 42; i++) {
+            flakes.push({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: 1 + Math.random() * 2.2,
+                speed: 0.4 + Math.random() * 0.9,
+                drift: (Math.random() - 0.5) * 0.4
+            });
+        }
+
+        function animateSnow() {
+            sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            if (snowEnabled) {
+                sCtx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+                sCtx.beginPath();
+                for (let f of flakes) {
+                    sCtx.moveTo(f.x, f.y);
+                    sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    f.y += f.speed;
+                    f.x += f.drift;
+                    if (f.y > snowCanvas.height) {
+                        f.y = -5;
+                        f.x = Math.random() * snowCanvas.width;
+                    }
+                }
+                sCtx.fill();
+            }
+            requestAnimationFrame(animateSnow);
+        }
+        animateSnow();
+
+        function applySnowUI() {
+            const toggle = document.getElementById('snowToggle');
+            if (snowEnabled) {
+                toggle.classList.add('on');
+                snowCanvas.classList.remove('hidden');
+            } else {
+                toggle.classList.remove('on');
+                snowCanvas.classList.add('hidden');
+            }
+        }
+        function toggleSnow() {
+            snowEnabled = !snowEnabled;
+            localStorage.setItem('snow_enabled', snowEnabled);
+            applySnowUI();
+            haptic('light');
+        }
+        applySnowUI();
+
+        let balance = parseInt(localStorage.getItem('stars_balance')) || 100;
+        let totalTurnover = parseInt(localStorage.getItem('stars_turnover')) || 0;
+        let totalDeposited = parseInt(localStorage.getItem('stars_deposited')) || 0;
+        let totalSpins = parseInt(localStorage.getItem('stars_spins')) || 0;
+        let refCount = 0;
+
+        async function loadUserFromServer() {
+            if (!API_URL) return;
+            try {
+                const res = await fetch(`${API_URL}/api/user?user_id=${userId}&username=${encodeURIComponent(userHandle)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    balance = data.balance;
+                    totalTurnover = data.turnover;
+                    totalDeposited = data.deposited;
+                    totalSpins = data.spins;
+                    refCount = data.ref_count || 0;
+                    document.getElementById('statRefs').innerText = refCount;
+                    updateUI(false);
+                }
+            } catch (e) {}
+        }
+
+        async function syncUserToServer() {
+            if (!API_URL) return;
+            try {
+                await fetch(`${API_URL}/api/sync`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        balance,
+                        turnover: totalTurnover,
+                        deposited: totalDeposited,
+                        spins: totalSpins
+                    })
+                });
+            } catch (e) {}
+        }
+
+        function haptic(type) {
+            if (!tg.HapticFeedback) return;
+            if (type === 'success' || type === 'error') tg.HapticFeedback.notificationOccurred(type);
+            else tg.HapticFeedback.impactOccurred(type);
+        }
+
+        function hideAllViews() {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+        }
+        function openLobby() {
+            hideAllViews();
+            document.getElementById('view-lobby').classList.add('active');
+            document.getElementById('nav-games').classList.add('active');
+            document.getElementById('nav-profile').classList.remove('active');
+            haptic('light');
+        }
+        function openProfile() {
+            hideAllViews();
+            document.getElementById('view-profile').classList.add('active');
+            document.getElementById('nav-profile').classList.add('active');
+            document.getElementById('nav-games').classList.remove('active');
+            loadUserFromServer();
+            haptic('light');
+        }
+        function openGame(name) {
+            hideAllViews();
+            document.getElementById('view-' + name).classList.add('active');
+            document.getElementById('nav-games').classList.add('active');
+            document.getElementById('nav-profile').classList.remove('active');
+            haptic('medium');
+            if (name === 'upgrade') drawWheel();
+            if (name === 'rocket') drawRocketIdle();
+            if (name === 'plane') drawPlaneIdle();
+        }
+
+        function openTopupModal() {
+            document.getElementById('topupModal').classList.add('open');
+            haptic('light');
+        }
+        function forceCloseTopup() {
+            document.getElementById('topupModal').classList.remove('open');
+        }
+        function closeTopupModal(e) {
+            if (e.target.id === 'topupModal') forceCloseTopup();
+        }
+        function addDemoBalance() {
+            balance += 100;
+            totalDeposited += 100;
+            updateUI(true);
+            forceCloseTopup();
+            haptic('success');
+        }
+        async function buyRealStars(amount) {
+            if (!API_URL) {
+                tg.showAlert("Чтобы принимать реальные Stars внутри окна, запусти бот и туннель (API_URL). Пока можно нажать кнопку «Тестовое пополнение» ниже!");
+                return;
+            }
+            try {
+                const res = await fetch(`${API_URL}/api/invoice`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount })
+                });
+                const data = await res.json();
+                if (data.invoice_link) {
+                    tg.openInvoice(data.invoice_link, (status) => {
+                        if (status === 'paid') {
+                            forceCloseTopup();
+                            setTimeout(loadUserFromServer, 800);
+                            haptic('success');
+                        }
+                    });
+                }
+            } catch (e) {
+                tg.showAlert("Ошибка связи с сервером оплаты.");
+            }
+        }
+
+        function copyRefLink() {
+            navigator.clipboard.writeText(document.getElementById('refLinkText').innerText).then(() => {
+                const btn = document.getElementById('copyRefBtn');
+                btn.innerText = '✅ Ссылка скопирована!';
+                haptic('success');
+                setTimeout(() => btn.innerText = '📋 Скопировать реферальную ссылку', 2000);
+            });
+        }
+
+        async function withdrawGift(giftName, price) {
+            if (balance < price) {
+                haptic('error');
+                tg.showAlert(`Не хватает звёзд для вывода «${giftName}» (нужно ${price} ⭐️)`);
+                return;
+            }
+            balance -= price;
+            updateUI(true);
+            haptic('success');
+            if (API_URL) {
+                await fetch(`${API_URL}/api/withdraw`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: userId, username: userHandle, gift_name: giftName, price })
+                });
+            }
+            tg.showAlert(`🎁 Заявка на вывод «${giftName}» принята! Подарок скоро придёт в Telegram.`);
+        }
+
+        let currentBet = 100;
+        let currentMult = 2;
+        let isFastSpin = false;
+        const HOUSE_RTP = 0.95;
+        let currentAngle = 0;
+        let isSpinning = false;
+        let lastTickSector = -1;
+
+        const wCanvas = document.getElementById('wheelCanvas');
+        const wCtx = wCanvas.getContext('2d');
+
+        function getChance() {
+            return Math.min(85, +((HOUSE_RTP / currentMult) * 100).toFixed(1));
+        }
+
+        function updateUI(shouldSync = true) {
+            document.getElementById('balanceDisplay').innerText = balance;
+            document.getElementById('betCardVal').innerText = currentBet;
+            document.getElementById('multTag').innerText = 'x' + currentMult;
+            document.getElementById('winCardVal').innerText = Math.floor(currentBet * currentMult);
+            document.getElementById('chanceText').innerText = getChance().toFixed(1) + '%';
+
+            document.getElementById('statTurnover').innerText = totalTurnover;
+            document.getElementById('statDeposited').innerText = totalDeposited;
+            document.getElementById('statSpins').innerText = totalSpins;
+
+            localStorage.setItem('stars_balance', balance);
+            localStorage.setItem('stars_turnover', totalTurnover);
+            localStorage.setItem('stars_deposited', totalDeposited);
+            localStorage.setItem('stars_spins', totalSpins);
+
+            drawWheel();
+            if (shouldSync) syncUserToServer();
+        }
+
+        function toggleTurbo() {
+            isFastSpin = !isFastSpin;
+            const btn = document.getElementById('turboBtn');
+            const info = document.getElementById('modeInfo');
+            btn.classList.toggle('active', isFastSpin);
+            info.innerText = isFastSpin ? '⚡ БЫСТРЫЙ СПИН' : 'ОБЫЧНЫЙ СПИН';
+            info.style.color = isFastSpin ? '#fbbf24' : '#06b6d4';
+            haptic('light');
+        }
+
+        function selectBet(amount, btn) {
+            if (isSpinning) return;
+            currentBet = amount;
+            btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            haptic('light');
+            updateUI(false);
+        }
+
+        function setAllIn() {
+            if (isSpinning || balance <= 0) return;
+            currentBet = balance;
+            haptic('medium');
+            updateUI(false);
+        }
+
+        function selectMult(mult, btn) {
+            if (isSpinning) return;
+            currentMult = mult;
+            btn.parentElement.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            haptic('light');
+            updateUI(false);
+        }
+
+        function drawWheel() {
+            const cx = wCanvas.width / 2;
+            const cy = wCanvas.height / 2;
+            const radius = 98;
+            const lineWidth = 17;
+
+            wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+
+            wCtx.beginPath();
+            wCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+            wCtx.strokeStyle = '#1b2232';
+            wCtx.lineWidth = lineWidth;
+            wCtx.stroke();
+
+            const chanceFrac = getChance() / 100;
+            const winArc = Math.PI * 2 * chanceFrac;
+            const bottomCenter = Math.PI / 2;
+            const startAngle = bottomCenter - (winArc / 2);
+            const endAngle = bottomCenter + (winArc / 2);
+
+            const grad = wCtx.createLinearGradient(0, wCanvas.height, wCanvas.width, wCanvas.height);
+            grad.addColorStop(0, '#3b82f6');
+            grad.addColorStop(1, '#06b6d4');
+
+            wCtx.beginPath();
+            wCtx.arc(cx, cy, radius, startAngle, endAngle);
+            wCtx.strokeStyle = grad;
+            wCtx.lineWidth = lineWidth;
+            wCtx.stroke();
+
+            wCtx.beginPath();
+            wCtx.arc(cx, cy, radius - 15, 0, Math.PI * 2);
+            wCtx.fillStyle = '#0e121c';
+            wCtx.fill();
+
+            const pointerAngle = startAngle + currentAngle;
+            const px = cx + Math.cos(pointerAngle) * (radius + 2);
+            const py = cy + Math.sin(pointerAngle) * (radius + 2);
+
+            wCtx.save();
+            wCtx.translate(px, py);
+            wCtx.rotate(pointerAngle + Math.PI / 2);
+            wCtx.shadowColor = '#fbbf24';
+            wCtx.shadowBlur = 12;
+            wCtx.beginPath();
+            wCtx.moveTo(0, 10);
+            wCtx.lineTo(-7, -9);
+            wCtx.lineTo(7, -9);
+            wCtx.closePath();
+            wCtx.fillStyle = '#fbbf24';
+            wCtx.fill();
+            wCtx.restore();
+        }
+
+        function startUpgrade() {
+            if (isSpinning) return;
+            if (balance < currentBet) {
+                haptic('error');
+                document.getElementById('statusBadge').innerText = 'НЕ ХВАТАЕТ ЗВЁЗД';
+                document.getElementById('statusBadge').style.color = '#ef4444';
+                return;
+            }
+            isSpinning = true;
+            balance -= currentBet;
+            totalTurnover += currentBet;
+            totalSpins += 1;
+            updateUI(false);
+
+            const spinBtn = document.getElementById('spinBtn');
+            const badge = document.getElementById('statusBadge');
+            spinBtn.disabled = true;
+            badge.innerText = isFastSpin ? '⚡ БЫСТРЫЙ СПИН...' : 'КРУТИМ...';
+            badge.style.color = '#fbbf24';
+            document.body.classList.remove('win-flash', 'lose-flash');
+
+            const chanceFrac = getChance() / 100;
+            const isWin = Math.random() < chanceFrac;
+            const winArc = Math.PI * 2 * chanceFrac;
+            const targetSectorAngle = isWin
+                ? (0.08 + Math.random() * 0.84) * winArc
+                : winArc + (0.06 + Math.random() * 0.88) * ((Math.PI * 2) - winArc);
+
+            const fullSpins = isFastSpin ? (2 * Math.PI * 2) : (6 * Math.PI * 2);
+            const duration = isFastSpin ? 450 : 3200;
+            const startRot = currentAngle % (Math.PI * 2);
+            const finalRot = fullSpins + targetSectorAngle;
+            const startTime = performance.now();
+
+            function animate(now) {
+                const progress = Math.min(1, (now - startTime) / duration);
+                const ease = 1 - Math.pow(1 - progress, 4);
+                currentAngle = startRot + (finalRot - startRot) * ease;
+                drawWheel();
+
+                if (!isFastSpin) {
+                    const tick = Math.floor((currentAngle / (Math.PI * 2)) * 24);
+                    if (tick !== lastTickSector) { lastTickSector = tick; haptic('light'); }
+                }
+                if (progress < 1) requestAnimationFrame(animate);
+                else {
+                    isSpinning = false;
+                    spinBtn.disabled = false;
+                    const winPrize = Math.floor(currentBet * currentMult);
+                    if (isWin) {
+                        balance += winPrize;
+                        badge.innerText = `ПОБЕДА +${winPrize}`;
+                        badge.style.color = '#10b981';
+                        document.body.classList.add('win-flash');
+                        haptic('success');
+                        addLiveDrop(tgUser.first_name || 'You', winPrize, currentMult, true);
+                    } else {
+                        badge.innerText = 'НЕ ПОВЕЗЛО';
+                        badge.style.color = '#ef4444';
+                        document.body.classList.add('lose-flash');
+                        haptic('error');
+                        addLiveDrop(tgUser.first_name || 'You', currentBet, currentMult, false);
+                    }
+                    updateUI(true);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        let rocketBet = 10;
+        let rocketRunning = false;
+        let rocketMult = 1.00;
+        let crashPoint = 1.00;
+        let rocketAnimId = null;
+        const rCanvas = document.getElementById('rocketCanvas');
+        const rCtx = rCanvas.getContext('2d');
+        let crashHistoryArr = [1.08, 2.45, 1.14, 4.80, 1.02, 1.75, 11.20, 1.31];
+
+        function renderCrashHistory() {
+            const box = document.getElementById('crashHistory');
+            box.innerHTML = crashHistoryArr.map(v =>
+                `<span class="crash-pill ${v >= 2 ? 'high' : ''}">${v.toFixed(2)}x</span>`
+            ).join('');
+        }
+        renderCrashHistory();
+
+        function selectRocketBet(amount, btn) {
+            if (rocketRunning) return;
+            rocketBet = amount;
+            btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('rocketPotential').innerText = amount + ' ⭐️';
+            haptic('light');
+        }
+
+        function generateCrashPoint() {
+            const r = Math.random();
+            if (r < 0.09) return +(1.00 + Math.random() * 0.08).toFixed(2);
+            if (r < 0.52) return +(1.10 + Math.random() * 0.55).toFixed(2);
+            if (r < 0.85) return +(1.65 + Math.random() * 1.85).toFixed(2);
+            return +(3.50 + Math.random() * 18.0).toFixed(2);
+        }
+
+        function drawRocketScene(mult, crashed) {
+            rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
+            const progress = Math.min(1, (mult - 1) / 4);
+            const rx = 45 + progress * 220;
+            const ry = 185 - Math.pow(progress, 0.85) * 135;
+
+            rCtx.beginPath();
+            rCtx.moveTo(20, 195);
+            rCtx.quadraticCurveTo(rx * 0.55, 195, rx, ry);
+            rCtx.strokeStyle = crashed ? '#ef4444' : '#a855f7';
+            rCtx.lineWidth = 4;
+            rCtx.stroke();
+
+            rCtx.font = '30px Arial';
+            rCtx.fillText(crashed ? '💥' : '🚀', rx - 15, ry + 10);
+        }
+        function drawRocketIdle() { drawRocketScene(1.00, false); }
+
+        function handleRocketAction() {
+            if (!rocketRunning) {
+                if (balance < rocketBet) {
+                    haptic('error');
+                    document.getElementById('rocketStatusText').innerText = 'НЕ ХВАТАЕТ ЗВЁЗД';
+                    return;
+                }
+                balance -= rocketBet;
+                totalTurnover += rocketBet;
+                totalSpins += 1;
+                updateUI(false);
+
+                rocketRunning = true;
+                rocketMult = 1.00;
+                crashPoint = generateCrashPoint();
+                document.body.classList.remove('win-flash', 'lose-flash');
+
+                const btn = document.getElementById('rocketBtn');
+                btn.classList.add('cashout');
+                document.getElementById('rocketStatusText').innerText = 'РАКЕТА В ПОЛЁТЕ...';
+                document.getElementById('rocketMultText').style.color = '#fff';
+
+                const startTime = performance.now();
+                function step(now) {
+                    if (!rocketRunning) return;
+                    const sec = (now - startTime) / 1000;
+                    rocketMult = +(Math.pow(Math.E, 0.24 * sec)).toFixed(2);
+                    const winNow = Math.floor(rocketBet * rocketMult);
+
+                    document.getElementById('rocketMultText').innerText = rocketMult.toFixed(2) + 'x';
+                    document.getElementById('rocketPotential').innerText = winNow + ' ⭐️';
+                    btn.innerText = `💰 ЗАБРАТЬ ${winNow} ⭐️`;
+                    drawRocketScene(rocketMult, false);
+
+                    const autoVal = parseFloat(document.getElementById('autoCashoutInput').value) || 0;
+                    if (autoVal >= 1.05 && rocketMult >= autoVal && rocketMult < crashPoint) {
+                        cashoutRocket();
+                        return;
+                    }
+
+                    if (rocketMult >= crashPoint) {
+                        rocketRunning = false;
+                        btn.classList.remove('cashout');
+                        btn.innerText = '🚀 ЗАПУСТИТЬ РАКЕТУ';
+                        document.getElementById('rocketMultText').innerText = crashPoint.toFixed(2) + 'x';
+                        document.getElementById('rocketMultText').style.color = '#ef4444';
+                        document.getElementById('rocketStatusText').innerText = '💥 УПАЛА! СТАВКА СГОРЕЛА';
+                        document.body.classList.add('lose-flash');
+                        drawRocketScene(crashPoint, true);
+                        crashHistoryArr.unshift(crashPoint);
+                        if (crashHistoryArr.length > 10) crashHistoryArr.pop();
+                        renderCrashHistory();
+                        haptic('error');
+                        updateUI(true);
+                        return;
+                    }
+                    rocketAnimId = requestAnimationFrame(step);
+                }
+                rocketAnimId = requestAnimationFrame(step);
+            } else {
+                cashoutRocket();
+            }
+        }
+
+        function cashoutRocket() {
+            if (!rocketRunning) return;
+            rocketRunning = false;
+            cancelAnimationFrame(rocketAnimId);
+            const winAmount = Math.floor(rocketBet * rocketMult);
+            balance += winAmount;
+
+            const btn = document.getElementById('rocketBtn');
+            btn.classList.remove('cashout');
+            btn.innerText = '🚀 ЗАПУСТИТЬ РАКЕТУ';
+            document.getElementById('rocketMultText').style.color = '#10b981';
+            document.getElementById('rocketStatusText').innerText = `✅ УСПЕЛ ЗАБРАТЬ +${winAmount} ⭐️!`;
+            document.body.classList.add('win-flash');
+
+            crashHistoryArr.unshift(crashPoint);
+            if (crashHistoryArr.length > 10) crashHistoryArr.pop();
+            renderCrashHistory();
+            addLiveDrop(tgUser.first_name || 'You', winAmount, rocketMult, true);
+            haptic('success');
+            updateUI(true);
+        }
+
+        let planeBet = 10;
+        let planeFlying = false;
+        const pCanvas = document.getElementById('planeCanvas');
+        const pCtx = pCanvas.getContext('2d');
+
+        function selectPlaneBet(amount, btn) {
+            if (planeFlying) return;
+            planeBet = amount;
+            btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            haptic('light');
+        }
+
+        function drawOceanAndCarrier(planeX, planeY, items, hitPopups) {
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+
+            pCtx.fillStyle = '#0284c7';
+            pCtx.fillRect(0, 210, pCanvas.width, 35);
+
+            pCtx.fillStyle = '#334155';
+            pCtx.fillRect(10, 196, 65, 16);
+
+            pCtx.fillStyle = '#475569';
+            pCtx.fillRect(245, 194, 92, 18);
+            pCtx.fillStyle = '#fbbf24';
+            pCtx.fillRect(250, 194, 82, 3);
+
+            pCtx.font = 'bold 13px Montserrat';
+            for (let it of items) {
+                if (it.collected) continue;
+                pCtx.fillStyle = it.type === 'mine' ? 'rgba(239,68,68,0.25)' : 'rgba(16,185,129,0.25)';
+                pCtx.beginPath();
+                pCtx.arc(it.x, it.y, 16, 0, Math.PI * 2);
+                pCtx.fill();
+
+                pCtx.fillStyle = it.type === 'mine' ? '#f87171' : '#fde68a';
+                pCtx.textAlign = 'center';
+                pCtx.fillText(it.label, it.x, it.y + 4);
+            }
+
+            for (let pop of hitPopups) {
+                pCtx.fillStyle = pop.color;
+                pCtx.font = '900 14px Montserrat';
+                pCtx.fillText(pop.text, pop.x, pop.y);
+            }
+
+            pCtx.font = '26px Arial';
+            pCtx.textAlign = 'center';
+            pCtx.fillText('✈️', planeX, planeY);
+        }
+
+        function drawPlaneIdle() {
+            drawOceanAndCarrier(42, 190, [], []);
+        }
+
+        function startPlaneFlight() {
+            if (planeFlying) return;
+            if (balance < planeBet) {
+                haptic('error');
+                document.getElementById('planeStatusText').innerText = 'НЕ ХВАТАЕТ ЗВЁЗД';
+                return;
+            }
+
+            balance -= planeBet;
+            totalTurnover += planeBet;
+            totalSpins += 1;
+            updateUI(false);
+
+            planeFlying = true;
+            let roundBank = planeBet;
+            document.getElementById('planeBankVal').innerText = roundBank;
+            document.getElementById('planeStatusText').innerText = 'В ПОЛЁТЕ...';
+            document.body.classList.remove('win-flash', 'lose-flash');
+
+            const btn = document.getElementById('planeBtn');
+            btn.disabled = true;
+
+            const pool = [
+                { type: 'mult', label: 'x2', mult: 2, boost: -34 },
+                { type: 'plus', label: '+15', add: 15, boost: -22 },
+                { type: 'plus', label: '+25', add: 25, boost: -24 },
+                { type: 'mine', label: '💣-50%', cut: 0.5, boost: 36 },
+                { type: 'mine', label: '⚡-10', sub: 10, boost: 28 },
+                { type: 'mult', label: 'x3', mult: 3, boost: -38 }
+            ];
+
+            let items = [];
+            for (let i = 0; i < 5; i++) {
+                const tpl = pool[Math.floor(Math.random() * pool.length)];
+                items.push({
+                    ...tpl,
+                    x: 95 + i * 44,
+                    y: 75 + Math.random() * 95,
+                    collected: false
+                });
+            }
+
+            let px = 42;
+            let py = 185;
+            let vy = -(2.3 + Math.random() * 1.1);
+            const vx = 1.65;
+            const gravity = 0.036;
+            let popups = [];
+
+            function flightStep() {
+                px += vx;
+                vy += gravity;
+                py += vy;
+                if (py < 35) { py = 35; vy = 0.5; }
+
+                for (let it of items) {
+                    if (!it.collected && Math.hypot(px - it.x, py - it.y) < 24) {
+                        it.collected = true;
+                        vy = it.boost * 0.08;
+
+                        if (it.type === 'mult') {
+                            roundBank = Math.floor(roundBank * it.mult);
+                            popups.push({ x: it.x, y: it.y - 10, text: it.label, color: '#34d399' });
+                            haptic('medium');
+                        } else if (it.type === 'plus') {
+                            roundBank += it.add;
+                            popups.push({ x: it.x, y: it.y - 10, text: it.label + '⭐️', color: '#fde68a' });
+                            haptic('light');
+                        } else if (it.type === 'mine') {
+                            roundBank = it.cut ? Math.floor(roundBank * it.cut) : Math.max(0, roundBank - it.sub);
+                            popups.push({ x: it.x, y: it.y - 10, text: it.label, color: '#f87171' });
+                            haptic('error');
+                        }
+                        document.getElementById('planeBankVal').innerText = roundBank;
+                    }
+                }
+
+                drawOceanAndCarrier(px, py, items, popups);
+
+                if (py >= 190 && px >= 245 && px <= 338) {
+                    planeFlying = false;
+                    btn.disabled = false;
+                    balance += roundBank;
+                    document.getElementById('planeStatusText').innerText = `🛬 ПОСАДКА! +${roundBank} ⭐️`;
+                    document.body.classList.add('win-flash');
+                    addLiveDrop(tgUser.first_name || 'You', roundBank, +(roundBank / planeBet).toFixed(1), true);
+                    haptic('success');
+                    updateUI(true);
+                    return;
+                }
+
+                if (py >= 208 || px > 348) {
+                    planeFlying = false;
+                    btn.disabled = false;
+                    document.getElementById('planeStatusText').innerText = '🌊 УПАЛ В ВОДУ! СТАВКА СГОРЕЛА';
+                    document.body.classList.add('lose-flash');
+                    haptic('error');
+                    updateUI(true);
+                    return;
+                }
+
+                requestAnimationFrame(flightStep);
+            }
+
+            requestAnimationFrame(flightStep);
+        }
+
+        const fakeNames = [
+            'Alex_77', 'ShadowFox', 'Kira_V', 'xX_Vento_Xx', 'CryptoWolf',
+            'NightRider', 'Liam_99', 'Ghosty', 'NovaStar', 'ZeroCool',
+            'Misha_GG', 'Darkness', 'PixelKing', 'Ethan_Pro', 'LunaSky',
+            'Blaze_01', 'VortexX', 'Sanya_UA', 'Kairo', 'Rexon',
+            'FrostBite', 'Tyler_X', 'Aiden777', 'Maverick', 'Zed_CS',
+            'CyberPunk', 'Nika_Love', 'Hunter99', 'Orion_Star', 'Danya_VIP',
+            'Skyler', 'Jaxon_GG', 'PhantomX', 'RyzenPro', 'KillaBee',
+            'Stormy', 'NeoMatrix', 'Lucas_24', 'Venom_X', 'AresGod',
+            'Leo_King', 'MaxPower', 's1mple_fan', 'ApexPredator', 'Zorro_7',
+            'Kobe_24', 'Flash_GG', 'Drake_X', 'SnipeR_007', 'CobraKai',
+            'Tornado', 'IceCube', 'Buster_X', 'Jocker777', 'AlphaMale',
+            'Omega_Pro', 'Titan_X', 'Striker', 'Raptor_99', 'FalconEye',
+            'Dexter_V', 'HypeBeast', 'LuckyStar', 'GoldenBoy', 'RichKid'
+        ];
+        let lastFake = '';
+        function getRandomFakeName() {
+            let n;
+            do { n = fakeNames[Math.floor(Math.random() * fakeNames.length)]; } while (n === lastFake);
+            lastFake = n;
+            return n;
+        }
+        function addLiveDrop(user, amount, mult, isWin) {
+            const feed = document.getElementById('liveFeed');
+            const el = document.createElement('div');
+            el.className = 'live-item' + (isWin ? '' : ' lose');
+            el.innerHTML = `
+                <span style="font-weight:700;">${user}</span>
+                <span style="color:#fde68a;font-weight:800;display:inline-flex;align-items:center;gap:2px;">
+                    ${amount}<svg class="tg-star sm"><use href="#icon-tg-star"/></svg>
+                </span>
+                <span class="live-mult">x${mult}</span>
+            `;
+            feed.prepend(el);
+            if (feed.children.length > 10) feed.lastChild.remove();
+        }
+        for (let i = 0; i < 5; i++) {
+            const m = [1.5, 2, 3, 5][Math.floor(Math.random() * 4)];
+            const b = [10, 25, 50, 100][Math.floor(Math.random() * 4)];
+            const w = Math.random() > 0.38;
+            addLiveDrop(getRandomFakeName(), w ? Math.floor(b * m) : b, m, w);
+        }
+        setInterval(() => {
+            const m = [1.5, 2, 3, 5, 10][Math.floor(Math.random() * 5)];
+            const b = [10, 25, 50, 100, 250][Math.floor(Math.random() * 5)];
+            const w = Math.random() > 0.42;
+            addLiveDrop(getRandomFakeName(), w ? Math.floor(b * m) : b, m, w);
+        }, 3200);
+
+        loadUserFromServer();
+        updateUI(false);
+    </script>
+</body>
+</html>
