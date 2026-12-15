@@ -1,0 +1,96 @@
+.pc-fs-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 12px;
+    border: 1px solid rgba(34, 211, 238, 0.42);
+    background: rgba(15, 23, 42, 0.72);
+    color: #67e8f9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pc-fs-btn:hover {
+    background: rgba(34, 211, 238, 0.16);
+    border-color: rgba(103, 232, 249, 0.75);
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.25);
+}
+
+.pc-fs-btn:active {
+    transform: scale(0.95);
+}
+
+.pc-fs-btn.is-active {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.32), rgba(34, 211, 238, 0.22));
+    border-color: #c084fc;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.38);
+}
+
+/* Полноэкранный режим на ПК */
+html.pc-fullscreen-mode body,
+:fullscreen body,
+:-webkit-full-screen body {
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 18px 28px 92px 28px;
+}
+
+@media (min-width: 900px) {
+    html.pc-fullscreen-mode .top-hud,
+    :fullscreen .top-hud,
+    :-webkit-full-screen .top-hud,
+    body.pc-wide-layout .top-hud {
+        max-width: 1180px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    html.pc-fullscreen-mode .view-section.active,
+    :fullscreen .view-section.active,
+    :-webkit-full-screen .view-section.active,
+    body.pc-wide-layout .view-section.active {
+        max-width: 1180px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    html.pc-fullscreen-mode .games-grid,
+    :fullscreen .games-grid,
+    :-webkit-full-screen .games-grid,
+    body.pc-wide-layout .games-grid {
+        grid-template-columns: repeat(2, minmax(260px, 1fr));
+        gap: 18px;
+    }
+
+    html.pc-fullscreen-mode .game-tile,
+    :fullscreen .game-tile,
+    :-webkit-full-screen .game-tile,
+    body.pc-wide-layout .game-tile {
+        aspect-ratio: 16 / 10;
+        min-height: 210px;
+    }
+
+    html.pc-fullscreen-mode .arena-box,
+    :fullscreen .arena-box,
+    :-webkit-full-screen .arena-box,
+    body.pc-wide-layout .arena-box {
+        height: 320px;
+    }
+
+    html.pc-fullscreen-mode .bottom-nav,
+    :fullscreen .bottom-nav,
+    :-webkit-full-screen .bottom-nav,
+    body.pc-wide-layout .bottom-nav {
+        max-width: 640px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 18px 18px 0 0;
+    }
+}
