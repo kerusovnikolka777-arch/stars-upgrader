@@ -1,12 +1,17 @@
 (function () {
-    function isFullscreenNow() {
-        return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    function getFullscreenElement() {
+        return (
+            document.fullscreenElement ||
+            document.webkitFullscreenElement ||
+            document.mozFullScreenElement ||
+            document.msFullscreenElement ||
+            null
+        );
     }
 
-    function updateLayoutState() {
-        const active = isFullscreenNow();
-        document.documentElement.classList.toggle('pc-fullscreen-mode', active);
-        document.body.classList.toggle('pc-wide-layout', active || window.innerWidth >= 900);
+    function syncState() {
+        const active = Boolean(getFullscreenElement());
+        document.documentElement.classList.toggle('is-real-fullscreen', active);
 
         const btn = document.getElementById('pcFullscreenBtn');
         const icon = document.getElementById('pcFsIcon');
@@ -16,35 +21,56 @@
         btn.classList.toggle('is-active', active);
         icon.textContent = active ? '🗗' : '⛶';
         text.textContent = active ? 'EXIT' : 'FULL';
-        btn.title = active ? 'Выйти из полного экрана (F / Esc)' : 'На весь экран (F)';
+        btn.title = active ? 'Выйти из полного экрана (F / Esc)' : 'Открыть на весь экран (F)';
     }
 
-    async function togglePcFullscreen() {
-        try {
-            if (!isFullscreenNow()) {
-                const root = document.documentElement;
-                if (root.requestFullscreen) {
-                    await root.requestFullscreen();
-                } else if (root.webkitRequestFullscreen) {
-                    root.webkitRequestFullscreen();
-                } else if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.requestFullscreen === 'function') {
-                    window.Telegram.WebApp.requestFullscreen();
-                }
-            } else {
-                if (document.exitFullscreen) {
-                    await document.exitFullscreen();
-                } else if (document.webkitExitFullscreen) {
-                    document.webkitExitFullscreen();
-                } else if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.exitFullscreen === 'function') {
-                    window.Telegram.WebApp.exitFullscreen();
-                }
-            }
-        } catch (err) {
-            updateLayoutState();
+    function enterFullscreen(el) {
+        if (!el) return Promise.reject(new Error('No target'));
+        const req =
+            el.requestFullscreen ||
+            el.webkitRequestFullscreen ||
+            el.mozRequestFullScreen ||
+            el.msRequestFullscreen;
+        if (!req) return Promise.reject(new Error('Fullscreen API unsupported'));
+        return Promise.resolve(req.call(el));
+    }
+
+    function exitFullscreen() {
+        const exit =
+            document.exitFullscreen ||
+            document.webkitExitFullscreen ||
+            document.mozCancelFullScreen ||
+            document.msExitFullscreen;
+        if (!exit) return Promise.resolve();
+        return Promise.resolve(exit.call(document));
+    }
+
+    function toggleFullscreen() {
+        if (getFullscreenElement()) {
+            exitFullscreen().catch(() => syncState());
+            return;
         }
+
+        const targets = [document.documentElement, document.body];
+        let chain = Promise.reject();
+        targets.forEach((target) => {
+            chain = chain.catch(() => enterFullscreen(target));
+        });
+        chain.catch(() => {
+            if (
+                window.Telegram &&
+                window.Telegram.WebApp &&
+                typeof window.Telegram.WebApp.requestFullscreen === 'function'
+            ) {
+                try {
+                    window.Telegram.WebApp.requestFullscreen();
+                } catch (_) {}
+            }
+            syncState();
+        });
     }
 
-    function mountFullscreenButton() {
+    function mountButton() {
         if (document.getElementById('pcFullscreenBtn')) return;
         const hud = document.querySelector('.top-hud');
         if (!hud) return;
@@ -54,7 +80,7 @@
         btn.id = 'pcFullscreenBtn';
         btn.className = 'pc-fs-btn';
         btn.innerHTML = '<span id="pcFsIcon">⛶</span><span id="pcFsText">FULL</span>';
-        btn.addEventListener('click', togglePcFullscreen);
+        btn.addEventListener('click', toggleFullscreen);
 
         const balanceBox = hud.querySelector('.balance-box');
         if (balanceBox) {
@@ -65,20 +91,20 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        mountFullscreenButton();
-        updateLayoutState();
+        mountButton();
+        syncState();
     });
 
-    window.addEventListener('resize', updateLayoutState);
-    document.addEventListener('fullscreenchange', updateLayoutState);
-    document.addEventListener('webkitfullscreenchange', updateLayoutState);
+    ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(
+        (evt) => document.addEventListener(evt, syncState)
+    );
 
     document.addEventListener('keydown', (e) => {
         const tag = document.activeElement && document.activeElement.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') {
             e.preventDefault();
-            togglePcFullscreen();
+            toggleFullscreen();
         }
     });
 })();
