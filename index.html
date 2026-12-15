@@ -6,7 +6,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Stars Upgrader — v3.3</title>
+    <title>Stars Upgrader — v3.4</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -274,7 +274,7 @@
         .rp-user { display: flex; align-items: center; gap: 8px; }
         .rp-ava { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: #fff; }
 
-        /* --- САМОЛЁТИК AVIA MASTERS --- */
+        /* САМОЛЁТИК AVIA MASTERS */
         .avia-arena {
             background: linear-gradient(180deg, #142b6f 0%, #1d4ed8 65%, #2563eb 100%);
             border: 1px solid rgba(96, 165, 250, 0.4);
@@ -432,7 +432,7 @@
             </div>
 
             <div class="game-tile tile-plane" onclick="openGame('plane')">
-                <div class="tile-tag">AVIA MASTERS • v3.3</div>
+                <div class="tile-tag">AVIA MASTERS • v3.4</div>
                 <div style="display:flex; align-items:center; justify-content:space-between;">
                     <div>
                         <div class="tile-name">Самолётик</div>
@@ -579,13 +579,11 @@
         </div>
     </div>
 
-    <!-- ============================================================ -->
-    <!-- ИГРА 3: САМОЛЁТИК AVIA MASTERS                               -->
-    <!-- ============================================================ -->
+    <!-- ИГРА 3: САМОЛЁТИК AVIA MASTERS -->
     <div id="view-plane" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Все игры</button>
-            <span style="font-size:12px; font-weight:900; color:#38bdf8;">✈️ AVIA MASTERS v3.3</span>
+            <span style="font-size:12px; font-weight:900; color:#38bdf8;">✈️ AVIA MASTERS v3.4</span>
         </div>
 
         <div class="avia-arena" style="height: 310px;">
@@ -1348,7 +1346,7 @@
         }
 
         // ============================================================
-        // ИГРА 3: САМОЛЁТИК AVIA MASTERS v3.3 (100% видимые синие + и золотые × без багов градиента)
+        // ИГРА 3: САМОЛЁТИК AVIA MASTERS v3.4 (Рандом вразнобой, без стартовой бомбы)
         // ============================================================
         let planeBet = 10;
         let planeFlying = false;
@@ -1428,29 +1426,25 @@
             ctx.restore();
         }
 
-        // 100% надёжная отрисовка синей сферы +5 / +10 без багов градиента
         function drawGlowingOrb(ctx, x, y, value, pulse) {
             ctx.save();
             ctx.translate(x, y);
-            const r = 15 + Math.sin(pulse) * 1.5;
+            const r = 16 + Math.sin(pulse) * 1.5;
 
-            // Внешнее мягкое кольцо
             ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
             ctx.beginPath();
             ctx.arc(0, 0, r + 5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Яркий синий шар
             ctx.fillStyle = '#0284c7';
             ctx.beginPath();
             ctx.arc(0, 0, r, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.strokeStyle = '#e0f2fe';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2.2;
             ctx.stroke();
 
-            // Чёткий текст +5
             ctx.font = '900 13px Montserrat, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -1463,20 +1457,17 @@
             ctx.restore();
         }
 
-        // 100% надёжная отрисовка золотого множителя ×2 / ×3 / ×10
         function drawAviaMultiplier(ctx, x, y, label, pulse) {
             ctx.save();
             ctx.translate(x, y);
             const isBig = label === '×10';
             const r = (isBig ? 18 : 16) + Math.sin(pulse) * 1.5;
 
-            // Внешнее золотое свечение
             ctx.fillStyle = isBig ? 'rgba(249, 115, 22, 0.4)' : 'rgba(250, 204, 21, 0.35)';
             ctx.beginPath();
             ctx.arc(0, 0, r + 5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Яркий золотой / оранжевый круг
             ctx.fillStyle = isBig ? '#ea580c' : '#eab308';
             ctx.beginPath();
             ctx.arc(0, 0, r, 0, Math.PI * 2);
@@ -1486,8 +1477,7 @@
             ctx.lineWidth = 2.2;
             ctx.stroke();
 
-            // Жирный контрастный текст ×2 / ×10
-            ctx.font = isBig ? '900 14px Montserrat, sans-serif' : '900 14px Montserrat, sans-serif';
+            ctx.font = '900 14px Montserrat, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.strokeStyle = '#422006';
@@ -1499,7 +1489,6 @@
             ctx.restore();
         }
 
-        // Бомбочка /2
         function drawBombMissile(ctx, x, y, pulse) {
             ctx.save();
             ctx.translate(x, y);
@@ -1602,36 +1591,66 @@
             let scrollPx = 0;
             let planeScreenX = 82;
             let planeY = deckY - 10;
-            let vy = -2.85;
-            const gravity = 0.036;
+            let vy = -2.7;
+            const gravity = 0.032;
             let tick = 0;
 
-            // СТАРТОВАЯ КУЧКА БОНУСОВ В 3 ЭТАЖА СРАЗУ ПЕРЕД САМОЛЁТОМ (wx = 155..460px)
-            let objects = [
-                { kind: 'orb',  wx: 155, y: 155, val: 2,  hit: false },
-                { kind: 'mult', wx: 185, y: 118, val: 2,  hit: false },
-                { kind: 'orb',  wx: 215, y: 82,  val: 5,  hit: false },
-                { kind: 'mult', wx: 245, y: 145, val: 3,  hit: false },
-                { kind: 'bomb', wx: 280, y: 112, hit: false, extraShift: 0 },
-                { kind: 'orb',  wx: 315, y: 155, val: 10, hit: false },
-                { kind: 'mult', wx: 345, y: 80,  val: 10, hit: false },
-                { kind: 'orb',  wx: 380, y: 122, val: 5,  hit: false },
-                { kind: 'mult', wx: 415, y: 152, val: 2,  hit: false },
-                { kind: 'orb',  wx: 450, y: 95,  val: 15, hit: false }
-            ];
-
-            // ДАЛЬНЕЙШАЯ ТРАССА (wx = 510..1520px)
             const orbVals = [2, 5, 10, 15, 25];
             const multVals = [2, 3, 5, 10];
-            for (let wx = 510; wx <= 1520; wx += 60) {
+            let objects = [];
+
+            let curX = 145;
+            while (curX <= 1520) {
+                const isEarlyZone = curX < 360;
                 const roll = Math.random();
-                if (roll < 0.48) {
-                    objects.push({ kind: 'orb', wx: wx, y: 65 + Math.random() * 98, val: orbVals[Math.floor(Math.random() * orbVals.length)], hit: false });
-                } else if (roll < 0.78) {
-                    objects.push({ kind: 'mult', wx: wx, y: 62 + Math.random() * 92, val: multVals[Math.floor(Math.random() * multVals.length)], hit: false });
+
+                if (isEarlyZone) {
+                    if (roll < 0.55) {
+                        objects.push({
+                            kind: 'orb',
+                            wx: curX,
+                            y: 62 + Math.random() * 98,
+                            val: orbVals[Math.floor(Math.random() * orbVals.length)],
+                            hit: false
+                        });
+                    } else {
+                        objects.push({
+                            kind: 'mult',
+                            wx: curX,
+                            y: 62 + Math.random() * 96,
+                            val: multVals[Math.floor(Math.random() * multVals.length)],
+                            hit: false
+                        });
+                    }
                 } else {
-                    objects.push({ kind: 'bomb', wx: wx, y: 72 + Math.random() * 90, hit: false, extraShift: 0 });
+                    if (roll < 0.48) {
+                        objects.push({
+                            kind: 'orb',
+                            wx: curX,
+                            y: 60 + Math.random() * 102,
+                            val: orbVals[Math.floor(Math.random() * orbVals.length)],
+                            hit: false
+                        });
+                    } else if (roll < 0.78) {
+                        objects.push({
+                            kind: 'mult',
+                            wx: curX,
+                            y: 60 + Math.random() * 98,
+                            val: multVals[Math.floor(Math.random() * multVals.length)],
+                            hit: false
+                        });
+                    } else {
+                        objects.push({
+                            kind: 'bomb',
+                            wx: curX,
+                            y: 68 + Math.random() * 92,
+                            hit: false,
+                            extraShift: 0
+                        });
+                    }
                 }
+
+                curX += 52 + Math.floor(Math.random() * 44);
             }
 
             let floatTexts = [];
@@ -1656,12 +1675,12 @@
 
                 drawAviaEnvironment(scrollPx, waterY, startShipX, targetShipX, targetShipW);
 
-                if (isDamaged && tick % 3 === 0) {
-                    smokeParticles.push({ x: planeScreenX - 24, y: planeY, r: 5, alpha: 0.75 });
+                if (isDamaged && tick % 4 === 0) {
+                    smokeParticles.push({ x: planeScreenX - 24, y: planeY, r: 5, alpha: 0.7 });
                 }
                 for (let i = smokeParticles.length - 1; i >= 0; i--) {
                     let sm = smokeParticles[i];
-                    sm.x -= 1.8 * aviaSpeedFactor; sm.y -= 0.4; sm.r += 0.25; sm.alpha -= 0.025;
+                    sm.x -= 1.8 * aviaSpeedFactor; sm.y -= 0.4; sm.r += 0.22; sm.alpha -= 0.025;
                     if (sm.alpha <= 0) { smokeParticles.splice(i, 1); continue; }
                     pCtx.fillStyle = `rgba(15, 23, 42, ${sm.alpha})`;
                     pCtx.beginPath(); pCtx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2); pCtx.fill();
@@ -1669,7 +1688,7 @@
 
                 for (let obj of objects) {
                     if (obj.hit) continue;
-                    if (obj.kind === 'bomb') obj.extraShift += 0.95 * aviaSpeedFactor;
+                    if (obj.kind === 'bomb') obj.extraShift += 0.55 * aviaSpeedFactor;
                     const ox = obj.wx - scrollPx - obj.extraShift;
                     if (ox < -40 || ox > pCanvas.width + 50) continue;
 
@@ -1677,26 +1696,26 @@
                     else if (obj.kind === 'mult') drawAviaMultiplier(pCtx, ox, obj.y, `×${obj.val}`, tick * 0.16);
                     else if (obj.kind === 'bomb') drawBombMissile(pCtx, ox, obj.y, tick * 0.18);
 
-                    const hitRadius = obj.kind === 'bomb' ? 21 : 32;
+                    const hitRadius = obj.kind === 'bomb' ? 20 : 34;
                     if (Math.hypot(planeScreenX - ox, planeY - obj.y) < hitRadius) {
                         obj.hit = true;
                         if (obj.kind === 'orb') {
                             roundBank += obj.val;
-                            vy = -2.35;
+                            vy = -2.25;
                             document.getElementById('aviaHudBet').innerText = roundBank;
                             floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `+${obj.val} ⭐️`, color: '#4ade80', alpha: 1 });
                             haptic('light');
                         } else if (obj.kind === 'mult') {
                             roundBank = Math.floor(roundBank * obj.val);
                             totalMult = +(totalMult * obj.val).toFixed(1);
-                            vy = -2.65;
+                            vy = -2.55;
                             document.getElementById('aviaHudBet').innerText = roundBank;
                             floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `×${obj.val}`, color: '#fde047', alpha: 1 });
                             haptic('medium');
                         } else if (obj.kind === 'bomb') {
                             roundBank = Math.max(1, Math.floor(roundBank / 2));
                             isDamaged = true;
-                            vy = 1.95;
+                            vy = 0.85;
                             explosionFlash = 14;
                             document.getElementById('aviaHudBet').innerText = roundBank;
                             floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `💣 /2`, color: '#f87171', alpha: 1 });
