@@ -2,8 +2,11 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Stars Upgrader — New Year Edition</title>
+    <title>Stars Upgrader — v3.2</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -15,7 +18,6 @@
             --accent-gold: #fbbf24;
             --accent-green: #10b981;
             --accent-red: #ef4444;
-            --accent-purple: #8b5cf6;
             --text-main: #ffffff;
             --text-muted: #8b95a5;
             --border-color: rgba(255, 255, 255, 0.08);
@@ -72,10 +74,7 @@
             text-align: center;
             transition: opacity 0.45s ease, visibility 0.45s ease;
         }
-        #splashScreen.fade-out {
-            opacity: 0;
-            visibility: hidden;
-        }
+        #splashScreen.fade-out { opacity: 0; visibility: hidden; }
         .splash-badge {
             background: rgba(59, 130, 246, 0.18);
             border: 1px solid rgba(96, 165, 250, 0.4);
@@ -107,38 +106,12 @@
             -webkit-text-fill-color: transparent;
             margin-bottom: 6px;
         }
-        .splash-sub {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 24px;
-        }
-        .splash-bar-wrap {
-            width: 200px;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .splash-bar {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #3b82f6, #06b6d4, #fbbf24);
-            border-radius: 10px;
-            animation: loadProgress 1.3s ease-out forwards;
-        }
-        @keyframes loadProgress {
-            to { width: 100%; }
-        }
+        .splash-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 24px; }
+        .splash-bar-wrap { width: 200px; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; }
+        .splash-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #06b6d4, #fbbf24); border-radius: 10px; animation: loadProgress 1.1s ease-out forwards; }
+        @keyframes loadProgress { to { width: 100%; } }
 
-        .tg-star {
-            width: 18px;
-            height: 18px;
-            display: inline-block;
-            vertical-align: middle;
-            filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.65));
-            flex-shrink: 0;
-        }
+        .tg-star { width: 18px; height: 18px; display: inline-block; vertical-align: middle; filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.65)); flex-shrink: 0; }
         .tg-star.lg { width: 22px; height: 22px; }
         .tg-star.sm { width: 13px; height: 13px; }
 
@@ -155,535 +128,151 @@
             position: relative;
             z-index: 10;
         }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
+        .brand { display: flex; align-items: center; gap: 9px; }
         .brand-logo {
-            width: 34px;
-            height: 34px;
+            width: 34px; height: 34px;
             background: linear-gradient(135deg, #2563eb, #06b6d4);
             border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
         }
         .brand-title { font-size: 13px; font-weight: 900; letter-spacing: 0.4px; }
         .brand-sub { font-size: 10px; color: #38bdf8; font-weight: 700; }
 
         .balance-pill {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            display: flex; align-items: center; gap: 8px;
             background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(245, 158, 11, 0.08));
             border: 1px solid rgba(251, 191, 36, 0.35);
             padding: 6px 10px 6px 12px;
             border-radius: 12px;
-            font-weight: 800;
-            font-size: 15px;
-            color: #fde68a;
+            font-weight: 800; font-size: 15px; color: #fde68a;
             cursor: pointer;
         }
         .balance-val-wrap { display: flex; align-items: center; gap: 5px; }
         .plus-btn {
             background: linear-gradient(135deg, #10b981, #059669);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            width: 24px;
-            height: 24px;
-            font-weight: 900;
-            font-size: 16px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.45);
+            color: #fff; border: none; border-radius: 8px;
+            width: 24px; height: 24px; font-weight: 900; font-size: 16px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
         }
 
         .view-section { display: none; flex-direction: column; flex: 1; position: relative; z-index: 10; }
         .view-section.active { display: flex; }
 
-        .live-feed {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            margin-bottom: 10px;
-            scrollbar-width: none;
-        }
+        .live-feed { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
         .live-feed::-webkit-scrollbar { display: none; }
         .live-item {
-            flex: 0 0 auto;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-left: 3px solid var(--accent-green);
-            border-radius: 10px;
-            padding: 6px 10px;
-            font-size: 11px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+            flex: 0 0 auto; background: var(--bg-card); border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-green); border-radius: 10px;
+            padding: 6px 10px; font-size: 11px; display: flex; align-items: center; gap: 5px;
         }
         .live-item.lose { border-left-color: var(--accent-red); opacity: 0.65; }
-        .live-mult {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--accent-green);
-            padding: 2px 5px;
-            border-radius: 5px;
-            font-weight: 800;
-            font-size: 10px;
-        }
+        .live-mult { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); padding: 2px 5px; border-radius: 5px; font-weight: 800; font-size: 10px; }
         .live-item.lose .live-mult { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
 
-        .lobby-header {
-            font-size: 14px;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .games-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
+        .lobby-header { font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
         .game-tile {
-            aspect-ratio: 1 / 1.05;
-            border-radius: 20px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            cursor: pointer;
-            transition: transform 0.15s ease;
+            aspect-ratio: 1 / 1.05; border-radius: 20px; padding: 14px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12);
+            cursor: pointer; transition: transform 0.15s ease;
         }
         .game-tile:active { transform: scale(0.97); }
-        .game-tile.tile-upgrade {
-            background: linear-gradient(145deg, #172554 0%, #0f172a 100%);
-            border-color: rgba(59, 130, 246, 0.45);
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
-        }
-        .game-tile.tile-rocket {
-            background: linear-gradient(145deg, #1e1b4b 0%, #0f172a 100%);
-            border-color: rgba(99, 102, 241, 0.5);
-            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.28);
-        }
+        .game-tile.tile-upgrade { background: linear-gradient(145deg, #172554 0%, #0f172a 100%); border-color: rgba(59, 130, 246, 0.45); box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25); }
+        .game-tile.tile-rocket { background: linear-gradient(145deg, #1e1b4b 0%, #0f172a 100%); border-color: rgba(99, 102, 241, 0.5); box-shadow: 0 8px 24px rgba(79, 70, 229, 0.28); }
         .game-tile.tile-plane {
-            grid-column: span 2;
-            aspect-ratio: auto;
-            min-height: 128px;
+            grid-column: span 2; aspect-ratio: auto; min-height: 128px;
             background: linear-gradient(135deg, #0c2461 0%, #1e3799 55%, #0f172a 100%);
-            border-color: rgba(56, 189, 248, 0.5);
-            box-shadow: 0 8px 24px rgba(30, 55, 153, 0.35);
+            border-color: rgba(56, 189, 248, 0.5); box-shadow: 0 8px 24px rgba(30, 55, 153, 0.35);
         }
-        .tile-tag {
-            align-self: flex-start;
-            font-size: 10px;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            color: #fff;
-        }
-        .tile-icon {
-            font-size: 38px;
-            margin: 6px 0;
-            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
-        }
-        .tile-name {
-            font-size: 16px;
-            font-weight: 900;
-            color: #fff;
-        }
-        .tile-desc {
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.72);
-            font-weight: 600;
-            margin-top: 2px;
-        }
+        .tile-tag { align-self: flex-start; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.12); color: #fff; }
+        .tile-icon { font-size: 38px; margin: 6px 0; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4)); }
+        .tile-name { font-size: 16px; font-weight: 900; color: #fff; }
+        .tile-desc { font-size: 11px; color: rgba(255, 255, 255, 0.72); font-weight: 600; margin-top: 2px; }
 
-        .game-topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-        .back-lobby-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-color);
-            color: #fff;
-            padding: 6px 12px;
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-        }
+        .game-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .back-lobby-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-color); color: #fff; padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
         /* АПГРЕЙД */
-        .wheel-stage {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 2px 0 10px 0;
-        }
-        .wheel-glow {
-            position: absolute;
-            width: 210px;
-            height: 210px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, transparent 70%);
-            pointer-events: none;
-        }
+        .wheel-stage { position: relative; display: flex; justify-content: center; align-items: center; margin: 2px 0 10px 0; }
+        .wheel-glow { position: absolute; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, transparent 70%); pointer-events: none; }
         canvas#wheelCanvas { position: relative; z-index: 2; }
-        .wheel-center-info {
-            position: absolute;
-            z-index: 3;
-            text-align: center;
-            pointer-events: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+        .wheel-center-info { position: absolute; z-index: 3; text-align: center; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
         .chance-value { font-size: 28px; font-weight: 900; line-height: 1; }
         .chance-label { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
-        .status-badge {
-            margin-top: 6px;
-            font-size: 10px;
-            font-weight: 800;
-            padding: 3px 9px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--accent-cyan);
-        }
+        .status-badge { margin-top: 6px; font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); color: var(--accent-cyan); }
 
-        .slots-grid {
-            display: grid;
-            grid-template-columns: 1fr 24px 1fr;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .slot-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 10px;
-            text-align: center;
-        }
-        .slot-card.target {
-            border-color: rgba(59, 130, 246, 0.45);
-            background: linear-gradient(180deg, rgba(59, 130, 246, 0.14) 0%, var(--bg-card) 100%);
-        }
+        .slots-grid { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .slot-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 10px; text-align: center; }
+        .slot-card.target { border-color: rgba(59, 130, 246, 0.45); background: linear-gradient(180deg, rgba(59, 130, 246, 0.14) 0%, var(--bg-card) 100%); }
         .slot-tag { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
-        .slot-amount {
-            font-size: 19px;
-            font-weight: 900;
-            color: #fde68a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
+        .slot-amount { font-size: 19px; font-weight: 900; color: #fde68a; display: flex; align-items: center; justify-content: center; gap: 5px; }
         .slot-card.target .slot-amount { color: #60a5fa; }
 
-        .controls-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 12px;
-            margin-bottom: 10px;
-        }
-        .control-row-header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 7px;
-            text-transform: uppercase;
-        }
-        .bet-buttons, .mult-buttons {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 6px;
-        }
+        .controls-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 12px; margin-bottom: 10px; }
+        .control-row-header { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 7px; text-transform: uppercase; }
+        .bet-buttons, .mult-buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
         .bet-buttons { margin-bottom: 11px; }
         .chip-btn, .mult-btn {
-            background: #1a2030;
-            border: 1px solid var(--border-color);
-            color: #fff;
-            padding: 8px 0;
-            border-radius: 10px;
-            font-weight: 800;
-            font-size: 12px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
+            background: #1a2030; border: 1px solid var(--border-color); color: #fff;
+            padding: 8px 0; border-radius: 10px; font-weight: 800; font-size: 12px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px;
         }
-        .chip-btn.active {
-            background: rgba(251, 191, 36, 0.18);
-            border-color: var(--accent-gold);
-            color: #fde68a;
-        }
+        .chip-btn.active { background: rgba(251, 191, 36, 0.18); border-color: var(--accent-gold); color: #fde68a; }
         .mult-btn { color: var(--text-muted); }
-        .mult-btn.active {
-            background: linear-gradient(135deg, #2563eb, #06b6d4);
-            border-color: #38bdf8;
-            color: #fff;
-        }
+        .mult-btn.active { background: linear-gradient(135deg, #2563eb, #06b6d4); border-color: #38bdf8; color: #fff; }
 
         .spin-row { display: flex; gap: 8px; margin-top: auto; }
         .primary-action-btn {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            border-radius: 16px;
+            flex: 1; padding: 15px; border: none; border-radius: 16px;
             background: linear-gradient(90deg, #2563eb 0%, #06b6d4 100%);
-            color: #fff;
-            font-size: 15px;
-            font-weight: 900;
-            text-transform: uppercase;
-            cursor: pointer;
-            box-shadow: 0 6px 25px rgba(37, 99, 235, 0.45);
+            color: #fff; font-size: 15px; font-weight: 900; text-transform: uppercase;
+            cursor: pointer; box-shadow: 0 6px 25px rgba(37, 99, 235, 0.45);
         }
-        .primary-action-btn.cashout {
-            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
-            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
-        }
-        .primary-action-btn.queued {
-            background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
-            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.4);
-        }
+        .primary-action-btn.cashout { background: linear-gradient(90deg, #10b981 0%, #059669 100%); box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5); }
+        .primary-action-btn.queued { background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); box-shadow: 0 6px 25px rgba(245, 158, 11, 0.4); }
         .primary-action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
         .turbo-btn {
-            width: 56px;
-            border-radius: 16px;
-            background: #161b28;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--text-muted);
-            font-size: 19px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            width: 56px; border-radius: 16px; background: #161b28; border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-muted); font-size: 19px; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
         }
         .turbo-btn span { font-size: 8px; font-weight: 800; margin-top: 2px; }
-        .turbo-btn.active {
-            background: rgba(251, 191, 36, 0.22);
-            border-color: var(--accent-gold);
-            color: var(--accent-gold);
-        }
+        .turbo-btn.active { background: rgba(251, 191, 36, 0.22); border-color: var(--accent-gold); color: var(--accent-gold); }
 
         /* РАКЕТКА RUNUP */
-        .crash-history {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            margin-bottom: 8px;
-            scrollbar-width: none;
-        }
+        .crash-history { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px; scrollbar-width: none; }
         .crash-history::-webkit-scrollbar { display: none; }
-        .crash-pill {
-            flex: 0 0 auto;
-            padding: 5px 10px;
-            border-radius: 9px;
-            font-size: 11px;
-            font-weight: 800;
-            background: rgba(59, 130, 246, 0.16);
-            border: 1px solid rgba(59, 130, 246, 0.28);
-            color: #93c5fd;
-        }
-        .crash-pill.high {
-            background: rgba(16, 185, 129, 0.2);
-            border-color: rgba(16, 185, 129, 0.4);
-            color: #34d399;
-        }
-        .crash-pill.low {
-            background: rgba(239, 68, 68, 0.16);
-            border-color: rgba(239, 68, 68, 0.3);
-            color: #f87171;
-        }
-        .arena-box {
-            background: radial-gradient(circle at 50% 35%, #172347 0%, #0b1021 100%);
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .rocket-mult-overlay {
-            position: absolute;
-            top: 26px;
-            font-size: 42px;
-            font-weight: 900;
-            letter-spacing: -0.5px;
-            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
-            z-index: 4;
-            pointer-events: none;
-        }
-        .rocket-status-sub {
-            position: absolute;
-            top: 76px;
-            font-size: 11px;
-            font-weight: 800;
-            color: #93c5fd;
-            z-index: 4;
-            pointer-events: none;
-        }
+        .crash-pill { flex: 0 0 auto; padding: 5px 10px; border-radius: 9px; font-size: 11px; font-weight: 800; background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.28); color: #93c5fd; }
+        .crash-pill.high { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
+        .crash-pill.low { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.3); color: #f87171; }
+        .arena-box { background: radial-gradient(circle at 50% 35%, #172347 0%, #0b1021 100%); border: 1px solid rgba(99, 102, 241, 0.25); border-radius: 20px; position: relative; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
+        .rocket-mult-overlay { position: absolute; top: 26px; font-size: 42px; font-weight: 900; letter-spacing: -0.5px; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7); z-index: 4; pointer-events: none; }
+        .rocket-status-sub { position: absolute; top: 76px; font-size: 11px; font-weight: 800; color: #93c5fd; z-index: 4; pointer-events: none; }
 
-        .runup-bet-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #1a2030;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 7px 10px;
-            margin-bottom: 8px;
-        }
-        .runup-bet-left {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 16px;
-            font-weight: 900;
-            color: #fff;
-        }
-        .runup-bet-left input {
-            width: 68px;
-            background: transparent;
-            border: none;
-            color: #fff;
-            font-size: 16px;
-            font-weight: 900;
-            outline: none;
-        }
-        .runup-mod-btns {
-            display: flex;
-            gap: 5px;
-        }
-        .mod-mini-btn {
-            background: #252e44;
-            border: none;
-            color: #cbd5e1;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 6px 9px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        .mod-mini-btn.max {
-            background: rgba(59, 130, 246, 0.25);
-            color: #60a5fa;
-        }
+        .runup-bet-bar { display: flex; align-items: center; justify-content: space-between; background: #1a2030; border: 1px solid var(--border-color); border-radius: 12px; padding: 7px 10px; margin-bottom: 8px; }
+        .runup-bet-left { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 900; color: #fff; }
+        .runup-bet-left input { width: 68px; background: transparent; border: none; color: #fff; font-size: 16px; font-weight: 900; outline: none; }
+        .runup-mod-btns { display: flex; gap: 5px; }
+        .mod-mini-btn { background: #252e44; border: none; color: #cbd5e1; font-size: 11px; font-weight: 800; padding: 6px 9px; border-radius: 8px; cursor: pointer; }
+        .mod-mini-btn.max { background: rgba(59, 130, 246, 0.25); color: #60a5fa; }
 
-        .auto-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 8px 0 6px 0;
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-muted);
-        }
-        .mini-switch {
-            width: 38px;
-            height: 20px;
-            background: #252e44;
-            border-radius: 20px;
-            position: relative;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
+        .auto-header-row { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 6px 0; font-size: 11px; font-weight: 800; color: var(--text-muted); }
+        .mini-switch { width: 38px; height: 20px; background: #252e44; border-radius: 20px; position: relative; cursor: pointer; transition: background 0.2s; }
         .mini-switch.on { background: #3b82f6; }
-        .mini-switch::after {
-            content: '';
-            width: 14px;
-            height: 14px;
-            background: #fff;
-            border-radius: 50%;
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            transition: transform 0.2s;
-        }
+        .mini-switch::after { content: ''; width: 14px; height: 14px; background: #fff; border-radius: 50%; position: absolute; top: 3px; left: 3px; transition: transform 0.2s; }
         .mini-switch.on::after { transform: translateX(18px); }
 
-        .round-players-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 10px 12px;
-            margin-top: 10px;
-        }
-        .rp-header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-        .rp-list {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            max-height: 165px;
-            overflow-y: auto;
-        }
-        .rp-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #171d2c;
-            padding: 7px 10px;
-            border-radius: 11px;
-            font-size: 11px;
-            border-left: 3px solid transparent;
-        }
-        .rp-row.cashed {
-            background: rgba(16, 185, 129, 0.14);
-            border-left-color: #10b981;
-        }
-        .rp-row.burned {
-            background: rgba(239, 68, 68, 0.12);
-            border-left-color: #ef4444;
-            opacity: 0.7;
-        }
-        .rp-user {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .rp-ava {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 11px;
-            color: #fff;
-        }
+        .round-players-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 10px 12px; margin-top: 10px; }
+        .rp-header { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 8px; }
+        .rp-list { display: flex; flex-direction: column; gap: 6px; max-height: 165px; overflow-y: auto; }
+        .rp-row { display: flex; align-items: center; justify-content: space-between; background: #171d2c; padding: 7px 10px; border-radius: 11px; font-size: 11px; border-left: 3px solid transparent; }
+        .rp-row.cashed { background: rgba(16, 185, 129, 0.14); border-left-color: #10b981; }
+        .rp-row.burned { background: rgba(239, 68, 68, 0.12); border-left-color: #ef4444; opacity: 0.7; }
+        .rp-user { display: flex; align-items: center; gap: 8px; }
+        .rp-ava { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: #fff; }
 
         /* --- САМОЛЁТИК AVIA MASTERS --- */
         .avia-arena {
@@ -696,305 +285,71 @@
             box-shadow: 0 10px 30px rgba(20, 43, 111, 0.45);
         }
         .avia-top-overlay {
-            position: absolute;
-            top: 10px;
-            left: 12px;
-            right: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 6;
-            pointer-events: none;
+            position: absolute; top: 10px; left: 12px; right: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 6; pointer-events: none;
         }
-        .avia-status-pill {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(6px);
-            padding: 5px 10px;
-            border-radius: 10px;
-            font-size: 11px;
-            font-weight: 800;
-            color: #e0f2fe;
-        }
+        .avia-status-pill { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px); padding: 5px 10px; border-radius: 10px; font-size: 11px; font-weight: 800; color: #e0f2fe; }
         .avia-speed-bar {
-            position: absolute;
-            bottom: 62px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 8px;
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(8px);
-            padding: 5px 10px;
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            z-index: 6;
+            position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 8px; background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(8px); padding: 5px 10px; border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.14); z-index: 6;
         }
         .speed-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: none;
-            background: transparent;
-            color: rgba(255, 255, 255, 0.65);
-            font-size: 17px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 34px; height: 34px; border-radius: 50%; border: none;
+            background: transparent; color: rgba(255, 255, 255, 0.65);
+            font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;
             transition: all 0.15s ease;
         }
-        .speed-btn.active {
-            background: #ffffff;
-            color: #0f172a;
-            transform: scale(1.08);
-            box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
-        }
+        .speed-btn.active { background: #ffffff; color: #0f172a; transform: scale(1.08); box-shadow: 0 0 12px rgba(255, 255, 255, 0.6); }
         .avia-telemetry {
-            position: absolute;
-            bottom: 8px;
-            left: 10px;
-            right: 10px;
-            background: rgba(10, 17, 40, 0.78);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 14px;
-            padding: 7px 10px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            text-align: center;
-            z-index: 6;
-            pointer-events: none;
+            position: absolute; bottom: 8px; left: 10px; right: 10px;
+            background: rgba(10, 17, 40, 0.78); backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px;
+            padding: 7px 10px; display: grid; grid-template-columns: repeat(3, 1fr);
+            text-align: center; z-index: 6; pointer-events: none;
         }
-        .tele-label {
-            font-size: 9px;
-            font-weight: 800;
-            color: #93c5fd;
-            letter-spacing: 0.5px;
-        }
-        .tele-val {
-            font-size: 13px;
-            font-weight: 900;
-            color: #ffffff;
-            margin-top: 1px;
-        }
+        .tele-label { font-size: 9px; font-weight: 800; color: #93c5fd; letter-spacing: 0.5px; }
+        .tele-val { font-size: 13px; font-weight: 900; color: #ffffff; margin-top: 1px; }
 
         /* ПРОФИЛЬ */
-        .profile-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 14px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-        .avatar-circle {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #06b6d4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 900;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
+        .profile-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .avatar-circle { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; overflow: hidden; flex-shrink: 0; }
         .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .stat-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px;
-        }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .stat-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; }
         .stat-title { font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
         .stat-val { font-size: 18px; font-weight: 900; display: flex; align-items: center; gap: 5px; }
 
-        .setting-row {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            font-size: 13px;
-            font-weight: 800;
-        }
-        .toggle-switch {
-            width: 46px;
-            height: 26px;
-            background: #232a3d;
-            border-radius: 20px;
-            position: relative;
-            cursor: pointer;
-            transition: background 0.25s ease;
-        }
+        .setting-row { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 800; }
+        .toggle-switch { width: 46px; height: 26px; background: #232a3d; border-radius: 20px; position: relative; cursor: pointer; transition: background 0.25s ease; }
         .toggle-switch.on { background: #10b981; }
-        .toggle-knob {
-            width: 20px;
-            height: 20px;
-            background: #fff;
-            border-radius: 50%;
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            transition: transform 0.25s ease;
-        }
+        .toggle-knob { width: 20px; height: 20px; background: #fff; border-radius: 50%; position: absolute; top: 3px; left: 3px; transition: transform 0.25s ease; }
         .toggle-switch.on .toggle-knob { transform: translateX(20px); }
 
-        .ref-card {
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, var(--bg-card) 100%);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 10px;
-        }
-        .ref-link-box {
-            background: #0b0e16;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 9px;
-            font-size: 11px;
-            color: #60a5fa;
-            font-weight: 700;
-            word-break: break-all;
-            margin: 8px 0;
-        }
-        .copy-ref-btn {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(90deg, #10b981, #059669);
-            color: #fff;
-            font-weight: 800;
-            font-size: 12px;
-            cursor: pointer;
-        }
+        .ref-card { background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, var(--bg-card) 100%); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+        .ref-link-box { background: #0b0e16; border: 1px solid var(--border-color); border-radius: 10px; padding: 9px; font-size: 11px; color: #60a5fa; font-weight: 700; word-break: break-all; margin: 8px 0; }
+        .copy-ref-btn { width: 100%; padding: 12px; border: none; border-radius: 12px; background: linear-gradient(90deg, #10b981, #059669); color: #fff; font-weight: 800; font-size: 12px; cursor: pointer; }
 
-        .gifts-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-        .gift-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 10px 6px;
-            text-align: center;
-        }
+        .gifts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .gift-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px 6px; text-align: center; }
         .gift-emoji { font-size: 28px; margin-bottom: 4px; }
         .gift-name { font-size: 11px; font-weight: 800; margin-bottom: 6px; }
-        .gift-buy-btn {
-            width: 100%;
-            padding: 6px 0;
-            border: none;
-            border-radius: 8px;
-            background: rgba(251, 191, 36, 0.18);
-            color: #fde68a;
-            font-size: 11px;
-            font-weight: 900;
-            cursor: pointer;
-        }
+        .gift-buy-btn { width: 100%; padding: 6px 0; border: none; border-radius: 8px; background: rgba(251, 191, 36, 0.18); color: #fde68a; font-size: 11px; font-weight: 900; cursor: pointer; }
 
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.78);
-            backdrop-filter: blur(6px);
-            z-index: 100;
-            display: none;
-            align-items: flex-end;
-            justify-content: center;
-        }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
         .modal-backdrop.open { display: flex; }
-        .modal-sheet {
-            width: 100%;
-            max-width: 480px;
-            background: #131826;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 24px 24px 0 0;
-            padding: 20px 16px 28px 16px;
-            animation: slideUp 0.25s ease;
-        }
-        @keyframes slideUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
-        }
-        .modal-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-        }
-        .topup-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-        .topup-option {
-            background: #1b2234;
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            border-radius: 14px;
-            padding: 12px 6px;
-            text-align: center;
-            color: #fde68a;
-            font-weight: 900;
-            font-size: 15px;
-            cursor: pointer;
-        }
-        .demo-topup-btn {
-            width: 100%;
-            padding: 13px;
-            border-radius: 14px;
-            border: 1px dashed rgba(56, 189, 248, 0.5);
-            background: rgba(56, 189, 248, 0.12);
-            color: #7dd3fc;
-            font-weight: 800;
-            font-size: 13px;
-            cursor: pointer;
-        }
+        .modal-sheet { width: 100%; max-width: 480px; background: #131826; border-top: 1px solid rgba(255, 255, 255, 0.15); border-radius: 24px 24px 0 0; padding: 20px 16px 28px 16px; animation: slideUp 0.25s ease; }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .topup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+        .topup-option { background: #1b2234; border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 14px; padding: 12px 6px; text-align: center; color: #fde68a; font-weight: 900; font-size: 15px; cursor: pointer; }
+        .demo-topup-btn { width: 100%; padding: 13px; border-radius: 14px; border: 1px dashed rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.12); color: #7dd3fc; font-weight: 800; font-size: 13px; cursor: pointer; }
 
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(13, 17, 27, 0.96);
-            backdrop-filter: blur(12px);
-            border-top: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            padding: 8px 12px;
-            gap: 10px;
-            z-index: 50;
-        }
-        .nav-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 9px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-        .nav-btn.active {
-            background: rgba(59, 130, 246, 0.18);
-            color: #60a5fa;
-        }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13, 17, 27, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border-color); display: grid; grid-template-columns: 1fr 1fr; padding: 8px 12px; gap: 10px; z-index: 50; }
+        .nav-btn { background: transparent; border: none; color: var(--text-muted); padding: 9px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
+        .nav-btn.active { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
     </style>
 </head>
 <body>
@@ -1077,11 +432,11 @@
             </div>
 
             <div class="game-tile tile-plane" onclick="openGame('plane')">
-                <div class="tile-tag">AVIA MASTERS</div>
+                <div class="tile-tag">AVIA MASTERS • v3.2</div>
                 <div style="display:flex; align-items:center; justify-content:space-between;">
                     <div>
                         <div class="tile-name">Самолётик</div>
-                        <div class="tile-desc">Лови +⭐️ и ×2..×5, облетай ракеты и садись на корабль</div>
+                        <div class="tile-desc">Лови +⭐️ и ×2..×10, облетай бомбы и садись на корабль</div>
                     </div>
                     <div class="tile-icon" style="font-size:44px; margin:0;">✈️</div>
                 </div>
@@ -1230,7 +585,7 @@
     <div id="view-plane" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Все игры</button>
-            <span style="font-size:12px; font-weight:900; color:#38bdf8;">✈️ AVIA MASTERS</span>
+            <span style="font-size:12px; font-weight:900; color:#38bdf8;">✈️ AVIA MASTERS v3.2</span>
         </div>
 
         <div class="avia-arena" style="height: 310px;">
@@ -1267,7 +622,7 @@
         <div class="controls-box">
             <div class="control-row-header">
                 <span>Ставка на полёт</span>
-                <span style="color:#38bdf8;">Лови +⭐️ и ×2..×5, садись на корабль!</span>
+                <span style="color:#38bdf8;">Лови +⭐️ и ×2..×10, облетай бомбы!</span>
             </div>
             <div class="bet-buttons" id="planeBetBtns" style="margin-bottom:0;">
                 <button class="chip-btn active" onclick="selectPlaneBet(10, this)">10 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
@@ -1418,7 +773,7 @@
 
         setTimeout(() => {
             document.getElementById('splashScreen').classList.add('fade-out');
-        }, 1400);
+        }, 1200);
 
         // --- МИНИ-СНЕГ ---
         let snowEnabled = localStorage.getItem('snow_enabled') !== 'false';
@@ -1453,10 +808,7 @@
                     sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
                     f.y += f.speed;
                     f.x += f.drift;
-                    if (f.y > snowCanvas.height) {
-                        f.y = -5;
-                        f.x = Math.random() * snowCanvas.width;
-                    }
+                    if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
                 }
                 sCtx.fill();
             }
@@ -1466,13 +818,8 @@
 
         function applySnowUI() {
             const toggle = document.getElementById('snowToggle');
-            if (snowEnabled) {
-                toggle.classList.add('on');
-                snowCanvas.classList.remove('hidden');
-            } else {
-                toggle.classList.remove('on');
-                snowCanvas.classList.add('hidden');
-            }
+            if (snowEnabled) { toggle.classList.add('on'); snowCanvas.classList.remove('hidden'); }
+            else { toggle.classList.remove('on'); snowCanvas.classList.add('hidden'); }
         }
         function toggleSnow() {
             snowEnabled = !snowEnabled;
@@ -1512,13 +859,7 @@
                 await fetch(`${API_URL}/api/sync`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        user_id: userId,
-                        balance,
-                        turnover: totalTurnover,
-                        deposited: totalDeposited,
-                        spins: totalSpins
-                    })
+                    body: JSON.stringify({ user_id: userId, balance, turnover: totalTurnover, deposited: totalDeposited, spins: totalSpins })
                 });
             } catch (e) {}
         }
@@ -1529,9 +870,7 @@
             else tg.HapticFeedback.impactOccurred(type);
         }
 
-        function hideAllViews() {
-            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
-        }
+        function hideAllViews() { document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active')); }
         function openLobby() {
             hideAllViews();
             document.getElementById('view-lobby').classList.add('active');
@@ -1558,47 +897,27 @@
             if (name === 'plane') drawAviaIdle();
         }
 
-        function openTopupModal() {
-            document.getElementById('topupModal').classList.add('open');
-            haptic('light');
-        }
-        function forceCloseTopup() {
-            document.getElementById('topupModal').classList.remove('open');
-        }
-        function closeTopupModal(e) {
-            if (e.target.id === 'topupModal') forceCloseTopup();
-        }
+        function openTopupModal() { document.getElementById('topupModal').classList.add('open'); haptic('light'); }
+        function forceCloseTopup() { document.getElementById('topupModal').classList.remove('open'); }
+        function closeTopupModal(e) { if (e.target.id === 'topupModal') forceCloseTopup(); }
         function addDemoBalance() {
-            balance += 100;
-            totalDeposited += 100;
-            updateUI(true);
-            forceCloseTopup();
-            haptic('success');
+            balance += 100; totalDeposited += 100;
+            updateUI(true); forceCloseTopup(); haptic('success');
         }
         async function buyRealStars(amount) {
-            if (!API_URL) {
-                tg.showAlert("Чтобы принимать реальные Stars внутри окна, запусти бот и туннель (API_URL). Пока можно нажать кнопку «Тестовое пополнение» ниже!");
-                return;
-            }
+            if (!API_URL) { tg.showAlert("Запусти бот и туннель (API_URL) для оплаты Stars."); return; }
             try {
                 const res = await fetch(`${API_URL}/api/invoice`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ amount })
                 });
                 const data = await res.json();
                 if (data.invoice_link) {
                     tg.openInvoice(data.invoice_link, (status) => {
-                        if (status === 'paid') {
-                            forceCloseTopup();
-                            setTimeout(loadUserFromServer, 800);
-                            haptic('success');
-                        }
+                        if (status === 'paid') { forceCloseTopup(); setTimeout(loadUserFromServer, 800); haptic('success'); }
                     });
                 }
-            } catch (e) {
-                tg.showAlert("Ошибка связи с сервером оплаты.");
-            }
+            } catch (e) { tg.showAlert("Ошибка связи с сервером оплаты."); }
         }
 
         function copyRefLink() {
@@ -1611,18 +930,11 @@
         }
 
         async function withdrawGift(giftName, price) {
-            if (balance < price) {
-                haptic('error');
-                tg.showAlert(`Не хватает звёзд для вывода «${giftName}» (нужно ${price} ⭐️)`);
-                return;
-            }
-            balance -= price;
-            updateUI(true);
-            haptic('success');
+            if (balance < price) { haptic('error'); tg.showAlert(`Не хватает звёзд для вывода «${giftName}» (нужно ${price} ⭐️)`); return; }
+            balance -= price; updateUI(true); haptic('success');
             if (API_URL) {
                 await fetch(`${API_URL}/api/withdraw`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ user_id: userId, username: userHandle, gift_name: giftName, price })
                 });
             }
@@ -1643,9 +955,7 @@
         const wCanvas = document.getElementById('wheelCanvas');
         const wCtx = wCanvas.getContext('2d');
 
-        function getChance() {
-            return Math.min(85, +((HOUSE_RTP / currentMult) * 100).toFixed(1));
-        }
+        function getChance() { return Math.min(85, +((HOUSE_RTP / currentMult) * 100).toFixed(1)); }
 
         function updateUI(shouldSync = true) {
             document.getElementById('balanceDisplay').innerText = balance;
@@ -1682,15 +992,12 @@
             currentBet = amount;
             btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            haptic('light');
-            updateUI(false);
+            haptic('light'); updateUI(false);
         }
 
         function setAllIn() {
             if (isSpinning || balance <= 0) return;
-            currentBet = balance;
-            haptic('medium');
-            updateUI(false);
+            currentBet = balance; haptic('medium'); updateUI(false);
         }
 
         function selectMult(mult, btn) {
@@ -1698,23 +1005,15 @@
             currentMult = mult;
             btn.parentElement.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            haptic('light');
-            updateUI(false);
+            haptic('light'); updateUI(false);
         }
 
         function drawWheel() {
-            const cx = wCanvas.width / 2;
-            const cy = wCanvas.height / 2;
-            const radius = 98;
-            const lineWidth = 17;
-
+            const cx = wCanvas.width / 2, cy = wCanvas.height / 2, radius = 98, lineWidth = 17;
             wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
 
-            wCtx.beginPath();
-            wCtx.arc(cx, cy, radius, 0, Math.PI * 2);
-            wCtx.strokeStyle = '#1b2232';
-            wCtx.lineWidth = lineWidth;
-            wCtx.stroke();
+            wCtx.beginPath(); wCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+            wCtx.strokeStyle = '#1b2232'; wCtx.lineWidth = lineWidth; wCtx.stroke();
 
             const chanceFrac = getChance() / 100;
             const winArc = Math.PI * 2 * chanceFrac;
@@ -1723,37 +1022,22 @@
             const endAngle = bottomCenter + (winArc / 2);
 
             const grad = wCtx.createLinearGradient(0, wCanvas.height, wCanvas.width, wCanvas.height);
-            grad.addColorStop(0, '#3b82f6');
-            grad.addColorStop(1, '#06b6d4');
+            grad.addColorStop(0, '#3b82f6'); grad.addColorStop(1, '#06b6d4');
 
-            wCtx.beginPath();
-            wCtx.arc(cx, cy, radius, startAngle, endAngle);
-            wCtx.strokeStyle = grad;
-            wCtx.lineWidth = lineWidth;
-            wCtx.stroke();
+            wCtx.beginPath(); wCtx.arc(cx, cy, radius, startAngle, endAngle);
+            wCtx.strokeStyle = grad; wCtx.lineWidth = lineWidth; wCtx.stroke();
 
-            wCtx.beginPath();
-            wCtx.arc(cx, cy, radius - 15, 0, Math.PI * 2);
-            wCtx.fillStyle = '#0e121c';
-            wCtx.fill();
+            wCtx.beginPath(); wCtx.arc(cx, cy, radius - 15, 0, Math.PI * 2);
+            wCtx.fillStyle = '#0e121c'; wCtx.fill();
 
             const pointerAngle = startAngle + currentAngle;
             const px = cx + Math.cos(pointerAngle) * (radius + 2);
             const py = cy + Math.sin(pointerAngle) * (radius + 2);
 
-            wCtx.save();
-            wCtx.translate(px, py);
-            wCtx.rotate(pointerAngle + Math.PI / 2);
-            wCtx.shadowColor = '#fbbf24';
-            wCtx.shadowBlur = 12;
-            wCtx.beginPath();
-            wCtx.moveTo(0, 10);
-            wCtx.lineTo(-7, -9);
-            wCtx.lineTo(7, -9);
-            wCtx.closePath();
-            wCtx.fillStyle = '#fbbf24';
-            wCtx.fill();
-            wCtx.restore();
+            wCtx.save(); wCtx.translate(px, py); wCtx.rotate(pointerAngle + Math.PI / 2);
+            wCtx.shadowColor = '#fbbf24'; wCtx.shadowBlur = 12;
+            wCtx.beginPath(); wCtx.moveTo(0, 10); wCtx.lineTo(-7, -9); wCtx.lineTo(7, -9); wCtx.closePath();
+            wCtx.fillStyle = '#fbbf24'; wCtx.fill(); wCtx.restore();
         }
 
         function startUpgrade() {
@@ -1764,11 +1048,7 @@
                 document.getElementById('statusBadge').style.color = '#ef4444';
                 return;
             }
-            isSpinning = true;
-            balance -= currentBet;
-            totalTurnover += currentBet;
-            totalSpins += 1;
-            updateUI(false);
+            isSpinning = true; balance -= currentBet; totalTurnover += currentBet; totalSpins += 1; updateUI(false);
 
             const spinBtn = document.getElementById('spinBtn');
             const badge = document.getElementById('statusBadge');
@@ -1802,21 +1082,16 @@
                 }
                 if (progress < 1) requestAnimationFrame(animate);
                 else {
-                    isSpinning = false;
-                    spinBtn.disabled = false;
+                    isSpinning = false; spinBtn.disabled = false;
                     const winPrize = Math.floor(currentBet * currentMult);
                     if (isWin) {
                         balance += winPrize;
-                        badge.innerText = `ПОБЕДА +${winPrize}`;
-                        badge.style.color = '#10b981';
-                        document.body.classList.add('win-flash');
-                        haptic('success');
+                        badge.innerText = `ПОБЕДА +${winPrize}`; badge.style.color = '#10b981';
+                        document.body.classList.add('win-flash'); haptic('success');
                         addLiveDrop(tgUser.first_name || 'You', winPrize, currentMult, true);
                     } else {
-                        badge.innerText = 'НЕ ПОВЕЗЛО';
-                        badge.style.color = '#ef4444';
-                        document.body.classList.add('lose-flash');
-                        haptic('error');
+                        badge.innerText = 'НЕ ПОВЕЗЛО'; badge.style.color = '#ef4444';
+                        document.body.classList.add('lose-flash'); haptic('error');
                         addLiveDrop(tgUser.first_name || 'You', currentBet, currentMult, false);
                     }
                     updateUI(true);
@@ -1831,42 +1106,19 @@
         const rCanvas = document.getElementById('rocketCanvas');
         const rCtx = rCanvas.getContext('2d');
 
-        let rocketBet = 10;
-        let autoCashEnabled = true;
-        let autoCashTarget = 2.00;
-
-        let rPhase = 'COUNTDOWN';
-        let rPhaseStart = performance.now();
-        let rCrashPoint = 2.34;
-        let rCurrentMult = 1.00;
-        let rUserBetActive = false;
-        let rUserBetQueued = false;
-        let rUserCashedOut = false;
-        let rLoopStarted = false;
-
+        let rocketBet = 10, autoCashEnabled = true, autoCashTarget = 2.00;
+        let rPhase = 'COUNTDOWN', rPhaseStart = performance.now(), rCrashPoint = 2.34, rCurrentMult = 1.00;
+        let rUserBetActive = false, rUserBetQueued = false, rUserCashedOut = false, rLoopStarted = false;
         let rHistory = [3.23, 1.80, 1.46, 1.08, 3.07, 2.25, 1.11, 4.04, 2.34];
-        let rBots = [];
-        let rTrailCoins = [];
-        let rBgStars = [];
-        let rShockwave = 0;
-        let rParachuteY = 0;
+        let rBots = [], rTrailCoins = [], rBgStars = [], rShockwave = 0, rParachuteY = 0;
 
         for (let i = 0; i < 48; i++) {
-            rBgStars.push({
-                x: Math.random() * rCanvas.width,
-                y: Math.random() * rCanvas.height,
-                r: 0.6 + Math.random() * 1.4,
-                speed: 0.3 + Math.random() * 1.1,
-                alpha: 0.3 + Math.random() * 0.7
-            });
+            rBgStars.push({ x: Math.random() * rCanvas.width, y: Math.random() * rCanvas.height, r: 0.6 + Math.random() * 1.4, speed: 0.3 + Math.random() * 1.1, alpha: 0.3 + Math.random() * 0.7 });
         }
 
         function renderCrashHistory() {
-            const box = document.getElementById('crashHistory');
-            box.innerHTML = rHistory.map(v => {
-                let cls = '';
-                if (v >= 2.5) cls = 'high';
-                else if (v < 1.3) cls = 'low';
+            document.getElementById('crashHistory').innerHTML = rHistory.map(v => {
+                let cls = v >= 2.5 ? 'high' : (v < 1.3 ? 'low' : '');
                 return `<span class="crash-pill ${cls}">${v.toFixed(2).replace('.', ',')}x</span>`;
             }).join('');
         }
@@ -1881,89 +1133,37 @@
         }
 
         const botPool = [
-            { name: 'МАКСИМОЧКА', color: '#ec4899' },
-            { name: 'Vento_UA', color: '#3b82f6' },
-            { name: 'KIRA_V', color: '#8b5cf6' },
-            { name: 'DANYA_VIP', color: '#10b981' },
-            { name: 'ShadowFox', color: '#f59e0b' },
-            { name: 'Sanya_200', color: '#06b6d4' },
-            { name: 'Tema_Goga', color: '#ef4444' },
-            { name: 'Misha_GG', color: '#6366f1' }
+            { name: 'МАКСИМОЧКА', color: '#ec4899' }, { name: 'Vento_UA', color: '#3b82f6' },
+            { name: 'KIRA_V', color: '#8b5cf6' }, { name: 'DANYA_VIP', color: '#10b981' },
+            { name: 'ShadowFox', color: '#f59e0b' }, { name: 'Sanya_200', color: '#06b6d4' },
+            { name: 'Tema_Goga', color: '#ef4444' }, { name: 'Misha_GG', color: '#6366f1' }
         ];
 
         function initRoundBots() {
             rBots = [];
-            const shuffled = [...botPool].sort(() => Math.random() - 0.5).slice(0, 5);
-            shuffled.forEach(b => {
-                const bet = [10, 20, 25, 50, 100][Math.floor(Math.random() * 5)];
-                const target = +(1.18 + Math.random() * 2.4).toFixed(2);
-                rBots.push({
-                    name: b.name,
-                    color: b.color,
-                    bet,
-                    target,
-                    status: 'playing',
-                    win: 0
-                });
+            [...botPool].sort(() => Math.random() - 0.5).slice(0, 5).forEach(b => {
+                rBots.push({ name: b.name, color: b.color, bet: [10, 20, 25, 50, 100][Math.floor(Math.random() * 5)], target: +(1.18 + Math.random() * 2.4).toFixed(2), status: 'playing', win: 0 });
             });
             renderRoundPlayers();
         }
 
         function renderRoundPlayers() {
             const list = document.getElementById('rpList');
-            let allRows = [];
-            let bankSum = 0;
-
+            let allRows = [], bankSum = 0;
             if (rUserBetActive || rUserBetQueued) {
                 bankSum += rocketBet;
-                let stText = 'в игре';
-                let cls = '';
-                if (rUserCashedOut) {
-                    cls = 'cashed';
-                    stText = `<b style="color:#34d399;">+${Math.floor(rocketBet * rCurrentMult)} ⭐️</b>`;
-                } else if (rPhase === 'CRASHED') {
-                    cls = 'burned';
-                    stText = `<span style="color:#f87171;">сгорела</span>`;
-                }
-                allRows.push(`
-                    <div class="rp-row ${cls}">
-                        <div class="rp-user">
-                            <div class="rp-ava" style="background:#2563eb;">${displayName.charAt(0).toUpperCase()}</div>
-                            <div>
-                                <div style="font-weight:800;">${displayName} (Вы)</div>
-                                <div style="color:#fde68a; font-size:10px;">${rocketBet} ⭐️</div>
-                            </div>
-                        </div>
-                        <div>${stText}</div>
-                    </div>
-                `);
+                let stText = 'в игре', cls = '';
+                if (rUserCashedOut) { cls = 'cashed'; stText = `<b style="color:#34d399;">+${Math.floor(rocketBet * rCurrentMult)} ⭐️</b>`; }
+                else if (rPhase === 'CRASHED') { cls = 'burned'; stText = `<span style="color:#f87171;">сгорела</span>`; }
+                allRows.push(`<div class="rp-row ${cls}"><div class="rp-user"><div class="rp-ava" style="background:#2563eb;">${displayName.charAt(0).toUpperCase()}</div><div><div style="font-weight:800;">${displayName} (Вы)</div><div style="color:#fde68a; font-size:10px;">${rocketBet} ⭐️</div></div></div><div>${stText}</div></div>`);
             }
-
             rBots.forEach(b => {
                 bankSum += b.bet;
-                let stText = 'в игре';
-                let cls = '';
-                if (b.status === 'cashed') {
-                    cls = 'cashed';
-                    stText = `<span style="color:#93c5fd; margin-right:6px;">${b.target.toFixed(2)}x</span><b style="color:#34d399;">+${b.win} ⭐️</b>`;
-                } else if (b.status === 'burned') {
-                    cls = 'burned';
-                    stText = `<span style="color:#f87171;">сгорела</span>`;
-                }
-                allRows.push(`
-                    <div class="rp-row ${cls}">
-                        <div class="rp-user">
-                            <div class="rp-ava" style="background:${b.color};">${b.name.charAt(0)}</div>
-                            <div>
-                                <div style="font-weight:800;">${b.name}</div>
-                                <div style="color:#fde68a; font-size:10px;">${b.bet} ⭐️</div>
-                            </div>
-                        </div>
-                        <div>${stText}</div>
-                    </div>
-                `);
+                let stText = 'в игре', cls = '';
+                if (b.status === 'cashed') { cls = 'cashed'; stText = `<span style="color:#93c5fd; margin-right:6px;">${b.target.toFixed(2)}x</span><b style="color:#34d399;">+${b.win} ⭐️</b>`; }
+                else if (b.status === 'burned') { cls = 'burned'; stText = `<span style="color:#f87171;">сгорела</span>`; }
+                allRows.push(`<div class="rp-row ${cls}"><div class="rp-user"><div class="rp-ava" style="background:${b.color};">${b.name.charAt(0)}</div><div><div style="font-weight:800;">${b.name}</div><div style="color:#fde68a; font-size:10px;">${b.bet} ⭐️</div></div></div><div>${stText}</div></div>`);
             });
-
             document.getElementById('rpCount').innerText = allRows.length;
             document.getElementById('rpBank').innerText = bankSum + ' ⭐️';
             list.innerHTML = allRows.join('');
@@ -1971,118 +1171,35 @@
 
         function updateRocketBetUI() {
             document.getElementById('rocketBetInput').value = rocketBet;
-            const mult = autoCashEnabled ? autoCashTarget : 2.0;
-            document.getElementById('rocketPotential').innerText = Math.floor(rocketBet * mult) + ' ⭐️';
+            document.getElementById('rocketPotential').innerText = Math.floor(rocketBet * (autoCashEnabled ? autoCashTarget : 2.0)) + ' ⭐️';
         }
-
-        function onRocketInputChange() {
-            let v = parseInt(document.getElementById('rocketBetInput').value) || 1;
-            if (v < 1) v = 1;
-            rocketBet = v;
-            updateRocketBetUI();
-        }
-
-        function modRocketBet(factor) {
-            if (factor === 'max') rocketBet = Math.max(1, balance);
-            else rocketBet = Math.max(1, Math.floor(rocketBet * factor));
-            updateRocketBetUI();
-            haptic('light');
-        }
-
-        function setRocketChip(amount, btn) {
-            rocketBet = amount;
-            btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            updateRocketBetUI();
-            haptic('light');
-        }
-
-        function toggleAutoCash() {
-            autoCashEnabled = !autoCashEnabled;
-            document.getElementById('autoCashSwitch').classList.toggle('on', autoCashEnabled);
-            updateRocketBetUI();
-            haptic('light');
-        }
-
-        function setAutoMultChip(val, btn) {
-            autoCashTarget = val;
-            document.getElementById('autoMultDisplay').innerText = 'x' + val.toFixed(2);
-            btn.parentElement.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            updateRocketBetUI();
-            haptic('light');
-        }
+        function onRocketInputChange() { rocketBet = Math.max(1, parseInt(document.getElementById('rocketBetInput').value) || 1); updateRocketBetUI(); }
+        function modRocketBet(factor) { rocketBet = factor === 'max' ? Math.max(1, balance) : Math.max(1, Math.floor(rocketBet * factor)); updateRocketBetUI(); haptic('light'); }
+        function setRocketChip(amount, btn) { rocketBet = amount; btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); updateRocketBetUI(); haptic('light'); }
+        function toggleAutoCash() { autoCashEnabled = !autoCashEnabled; document.getElementById('autoCashSwitch').classList.toggle('on', autoCashEnabled); updateRocketBetUI(); haptic('light'); }
+        function setAutoMultChip(val, btn) { autoCashTarget = val; document.getElementById('autoMultDisplay').innerText = 'x' + val.toFixed(2); btn.parentElement.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); updateRocketBetUI(); haptic('light'); }
 
         function updateRocketButton() {
             const btn = document.getElementById('rocketBtn');
             btn.classList.remove('cashout', 'queued');
-
-            if (rPhase === 'FLYING' && rUserBetActive && !rUserCashedOut) {
-                const winNow = Math.floor(rocketBet * rCurrentMult);
-                btn.classList.add('cashout');
-                btn.innerText = `ЗАБРАТЬ ${winNow} ⭐️`;
-                return;
-            }
-            if (rUserBetActive && rPhase === 'COUNTDOWN') {
-                btn.classList.add('queued');
-                btn.innerText = `СТАВКА ПРИНЯТА (${rocketBet} ⭐️)`;
-                return;
-            }
-            if (rUserBetQueued) {
-                btn.classList.add('queued');
-                btn.innerText = `В ОЧЕРЕДИ НА СЛЕД. РАУНД (ОТМЕНИТЬ)`;
-                return;
-            }
+            if (rPhase === 'FLYING' && rUserBetActive && !rUserCashedOut) { btn.classList.add('cashout'); btn.innerText = `ЗАБРАТЬ ${Math.floor(rocketBet * rCurrentMult)} ⭐️`; return; }
+            if (rUserBetActive && rPhase === 'COUNTDOWN') { btn.classList.add('queued'); btn.innerText = `СТАВКА ПРИНЯТА (${rocketBet} ⭐️)`; return; }
+            if (rUserBetQueued) { btn.classList.add('queued'); btn.innerText = `В ОЧЕРЕДИ НА СЛЕД. РАУНД (ОТМЕНИТЬ)`; return; }
             btn.innerText = rPhase === 'FLYING' ? 'ПОСТАВИТЬ НА СЛЕД. РАУНД' : 'ПОСТАВИТЬ';
         }
 
         function handleRocketAction() {
-            if (rPhase === 'FLYING' && rUserBetActive && !rUserCashedOut) {
-                cashoutRunupRocket();
-                return;
-            }
-            if (rUserBetQueued) {
-                rUserBetQueued = false;
-                balance += rocketBet;
-                updateUI(true);
-                updateRocketButton();
-                renderRoundPlayers();
-                haptic('light');
-                return;
-            }
+            if (rPhase === 'FLYING' && rUserBetActive && !rUserCashedOut) { cashoutRunupRocket(); return; }
+            if (rUserBetQueued) { rUserBetQueued = false; balance += rocketBet; updateUI(true); updateRocketButton(); renderRoundPlayers(); haptic('light'); return; }
             if (rUserBetActive) return;
-            if (balance < rocketBet) {
-                haptic('error');
-                tg.showAlert('Не хватает Stars для ставки!');
-                return;
-            }
-            balance -= rocketBet;
-            totalTurnover += rocketBet;
-            totalSpins += 1;
-            updateUI(true);
-
-            if (rPhase === 'COUNTDOWN') {
-                rUserBetActive = true;
-                rUserCashedOut = false;
-            } else {
-                rUserBetQueued = true;
-            }
-            haptic('medium');
-            updateRocketButton();
-            renderRoundPlayers();
+            if (balance < rocketBet) { haptic('error'); tg.showAlert('Не хватает Stars для ставки!'); return; }
+            balance -= rocketBet; totalTurnover += rocketBet; totalSpins += 1; updateUI(true);
+            if (rPhase === 'COUNTDOWN') { rUserBetActive = true; rUserCashedOut = false; } else { rUserBetQueued = true; }
+            haptic('medium'); updateRocketButton(); renderRoundPlayers();
         }
 
         function spawnTrailCoin(rx, ry, label, color, amount) {
-            rTrailCoins.push({
-                x: rx - 22,
-                y: ry + 8,
-                vx: -1.4 - Math.random() * 1.4,
-                vy: 0.4 + Math.random() * 1.1,
-                label,
-                color,
-                amount,
-                alpha: 1.0
-            });
+            rTrailCoins.push({ x: rx - 22, y: ry + 8, vx: -1.4 - Math.random() * 1.4, vy: 0.4 + Math.random() * 1.1, label, color, amount, alpha: 1.0 });
         }
 
         function cashoutRunupRocket() {
@@ -2090,213 +1207,75 @@
             rUserCashedOut = true;
             const winAmount = Math.floor(rocketBet * rCurrentMult);
             balance += winAmount;
-            document.body.classList.add('win-flash');
-            setTimeout(() => document.body.classList.remove('win-flash'), 400);
-
+            document.body.classList.add('win-flash'); setTimeout(() => document.body.classList.remove('win-flash'), 400);
             spawnTrailCoin(rLastRx, rLastRy, displayName.charAt(0).toUpperCase(), '#2563eb', winAmount);
             addLiveDrop(displayName, winAmount, rCurrentMult.toFixed(2), true);
-            haptic('success');
-            updateUI(true);
-            updateRocketButton();
-            renderRoundPlayers();
+            haptic('success'); updateUI(true); updateRocketButton(); renderRoundPlayers();
         }
 
         function drawCowOnRocket(ctx, x, y, angle) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(angle);
-
+            ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
             const flicker = 16 + Math.random() * 14;
             const flameGrad = ctx.createLinearGradient(-26, 0, -26 - flicker, 0);
-            flameGrad.addColorStop(0, '#ffffff');
-            flameGrad.addColorStop(0.35, '#fbbf24');
-            flameGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
-            ctx.fillStyle = flameGrad;
-            ctx.beginPath();
-            ctx.moveTo(-24, -6);
-            ctx.lineTo(-24 - flicker, 0);
-            ctx.lineTo(-24, 6);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#ef4444';
-            ctx.beginPath();
-            ctx.moveTo(-16, -9);
-            ctx.lineTo(-26, -18);
-            ctx.lineTo(-22, -7);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.moveTo(-16, 9);
-            ctx.lineTo(-26, 18);
-            ctx.lineTo(-22, 7);
-            ctx.closePath();
-            ctx.fill();
-
+            flameGrad.addColorStop(0, '#ffffff'); flameGrad.addColorStop(0.35, '#fbbf24'); flameGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            ctx.fillStyle = flameGrad; ctx.beginPath(); ctx.moveTo(-24, -6); ctx.lineTo(-24 - flicker, 0); ctx.lineTo(-24, 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(-16, -9); ctx.lineTo(-26, -18); ctx.lineTo(-22, -7); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(-16, 9); ctx.lineTo(-26, 18); ctx.lineTo(-22, 7); ctx.closePath(); ctx.fill();
             const bodyGrad = ctx.createLinearGradient(0, -12, 0, 12);
-            bodyGrad.addColorStop(0, '#fde047');
-            bodyGrad.addColorStop(1, '#eab308');
-            ctx.fillStyle = bodyGrad;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 26, 11, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#ef4444';
-            ctx.beginPath();
-            ctx.moveTo(18, -8);
-            ctx.quadraticCurveTo(32, 0, 18, 8);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#0f172a';
-            ctx.beginPath();
-            ctx.arc(8, 0, 4.5, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#38bdf8';
-            ctx.beginPath();
-            ctx.arc(8, 0, 3, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#f8fafc';
-            ctx.beginPath();
-            ctx.ellipse(-2, -13, 11, 7.5, -0.1, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#334155';
-            ctx.beginPath();
-            ctx.arc(-5, -15, 3.2, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#f8fafc';
-            ctx.beginPath();
-            ctx.arc(8, -17, 6.5, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#fda4af';
-            ctx.beginPath();
-            ctx.ellipse(11, -15.5, 4, 3, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#0f172a';
-            ctx.beginPath();
-            ctx.arc(8.5, -18.5, 1.2, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#ef4444';
-            ctx.beginPath();
-            ctx.moveTo(3, -22);
-            ctx.lineTo(12, -22);
-            ctx.lineTo(4, -30);
-            ctx.closePath();
-            ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(2.5, -23, 10, 2.5);
-            ctx.beginPath();
-            ctx.arc(3.5, -30, 2.2, 0, Math.PI * 2);
-            ctx.fill();
-
+            bodyGrad.addColorStop(0, '#fde047'); bodyGrad.addColorStop(1, '#eab308');
+            ctx.fillStyle = bodyGrad; ctx.beginPath(); ctx.ellipse(0, 0, 26, 11, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(18, -8); ctx.quadraticCurveTo(32, 0, 18, 8); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(8, 0, 4.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(8, 0, 3, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.ellipse(-2, -13, 11, 7.5, -0.1, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(-5, -15, 3.2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(8, -17, 6.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fda4af'; ctx.beginPath(); ctx.ellipse(11, -15.5, 4, 3, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(8.5, -18.5, 1.2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(3, -22); ctx.lineTo(12, -22); ctx.lineTo(4, -30); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(2.5, -23, 10, 2.5); ctx.beginPath(); ctx.arc(3.5, -30, 2.2, 0, Math.PI * 2); ctx.fill();
             ctx.restore();
         }
 
         function drawCowParachute(ctx, x, y) {
-            ctx.save();
-            ctx.translate(x, y);
-
-            ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(-22, -32); ctx.lineTo(-4, -8);
-            ctx.moveTo(22, -32); ctx.lineTo(4, -8);
-            ctx.moveTo(0, -32); ctx.lineTo(0, -8);
-            ctx.stroke();
-
-            ctx.fillStyle = '#f59e0b';
-            ctx.beginPath();
-            ctx.arc(0, -32, 24, Math.PI, 0);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#fef08a';
-            ctx.beginPath();
-            ctx.arc(0, -32, 12, Math.PI, 0);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#f8fafc';
-            ctx.beginPath();
-            ctx.ellipse(0, -2, 10, 8, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#fda4af';
-            ctx.beginPath();
-            ctx.ellipse(4, 0, 4, 3, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#ef4444';
-            ctx.beginPath();
-            ctx.moveTo(-5, -9); ctx.lineTo(5, -9); ctx.lineTo(-2, -16);
-            ctx.closePath();
-            ctx.fill();
-
+            ctx.save(); ctx.translate(x, y);
+            ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(-22, -32); ctx.lineTo(-4, -8); ctx.moveTo(22, -32); ctx.lineTo(4, -8); ctx.moveTo(0, -32); ctx.lineTo(0, -8); ctx.stroke();
+            ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(0, -32, 24, Math.PI, 0); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, -32, 12, Math.PI, 0); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.ellipse(0, -2, 10, 8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fda4af'; ctx.beginPath(); ctx.ellipse(4, 0, 4, 3, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(-5, -9); ctx.lineTo(5, -9); ctx.lineTo(-2, -16); ctx.closePath(); ctx.fill();
             ctx.restore();
         }
 
         function drawCloudsBottom(ctx) {
             ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
-            const puffs = [
-                [20, 232, 34], [65, 235, 42], [120, 230, 38],
-                [180, 236, 45], [240, 231, 36], [300, 234, 44], [345, 232, 32]
-            ];
+            const puffs = [[20, 232, 34], [65, 235, 42], [120, 230, 38], [180, 236, 45], [240, 231, 36], [300, 234, 44], [345, 232, 32]];
             ctx.beginPath();
-            for (let [cx, cy, r] of puffs) {
-                ctx.moveTo(cx, cy);
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            }
+            for (let [cx, cy, r] of puffs) { ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, 0, Math.PI * 2); }
             ctx.fill();
         }
 
-        let rLastRx = 90;
-        let rLastRy = 185;
-
+        let rLastRx = 90, rLastRy = 185;
         function startCountdownPhase() {
-            rPhase = 'COUNTDOWN';
-            rPhaseStart = performance.now();
-            rCurrentMult = 1.00;
-            rCrashPoint = generateRunupCrash();
-            rTrailCoins = [];
-            rShockwave = 0;
-
-            if (rUserBetQueued) {
-                rUserBetActive = true;
-                rUserBetQueued = false;
-                rUserCashedOut = false;
-            } else {
-                rUserBetActive = false;
-                rUserCashedOut = false;
-            }
-
-            initRoundBots();
-            updateRocketButton();
+            rPhase = 'COUNTDOWN'; rPhaseStart = performance.now(); rCurrentMult = 1.00; rCrashPoint = generateRunupCrash();
+            rTrailCoins = []; rShockwave = 0;
+            if (rUserBetQueued) { rUserBetActive = true; rUserBetQueued = false; rUserCashedOut = false; }
+            else { rUserBetActive = false; rUserCashedOut = false; }
+            initRoundBots(); updateRocketButton();
         }
-
-        function ensureRocketLoopStarted() {
-            if (rLoopStarted) return;
-            rLoopStarted = true;
-            startCountdownPhase();
-            requestAnimationFrame(runupEngineLoop);
-        }
+        function ensureRocketLoopStarted() { if (rLoopStarted) return; rLoopStarted = true; startCountdownPhase(); requestAnimationFrame(runupEngineLoop); }
 
         function runupEngineLoop(now) {
             rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
-
             const speedMult = rPhase === 'FLYING' ? 2.8 : 0.4;
             for (let s of rBgStars) {
                 rCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
-                rCtx.beginPath();
-                rCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                rCtx.fill();
-                s.x -= s.speed * speedMult;
-                s.y += s.speed * 0.45 * speedMult;
-                if (s.x < 0) s.x = rCanvas.width;
-                if (s.y > rCanvas.height) s.y = 0;
+                rCtx.beginPath(); rCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); rCtx.fill();
+                s.x -= s.speed * speedMult; s.y += s.speed * 0.45 * speedMult;
+                if (s.x < 0) s.x = rCanvas.width; if (s.y > rCanvas.height) s.y = 0;
             }
-
             const multOverlay = document.getElementById('rocketMultText');
             const subOverlay = document.getElementById('rocketStatusText');
 
@@ -2304,170 +1283,72 @@
                 const elapsed = (now - rPhaseStart) / 1000;
                 const left = Math.max(0, 4 - elapsed);
                 const secInt = Math.ceil(left);
-
-                drawCloudsBottom(rCtx);
-                drawCowOnRocket(rCtx, 88, 186, -0.18);
-
-                const cx = rCanvas.width / 2;
-                const cy = 72;
-                rCtx.beginPath();
-                rCtx.arc(cx, cy, 34, 0, Math.PI * 2);
-                rCtx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
-                rCtx.lineWidth = 4;
-                rCtx.stroke();
-
-                rCtx.beginPath();
-                rCtx.arc(cx, cy, 34, -Math.PI / 2, -Math.PI / 2 + (left / 4) * Math.PI * 2);
-                rCtx.strokeStyle = '#60a5fa';
-                rCtx.lineWidth = 4;
-                rCtx.stroke();
-
-                multOverlay.style.color = '#fff';
-                multOverlay.style.top = '48px';
-                multOverlay.style.fontSize = '36px';
-                multOverlay.innerText = secInt > 0 ? secInt : 'GO!';
-                subOverlay.style.top = '115px';
-                subOverlay.innerText = 'ПРИГОТОВЬТЕСЬ К ВЗЛЁТУ';
-
-                if (elapsed >= 4.0) {
-                    rPhase = 'FLYING';
-                    rPhaseStart = now;
-                    updateRocketButton();
-                }
+                drawCloudsBottom(rCtx); drawCowOnRocket(rCtx, 88, 186, -0.18);
+                const cx = rCanvas.width / 2, cy = 72;
+                rCtx.beginPath(); rCtx.arc(cx, cy, 34, 0, Math.PI * 2); rCtx.strokeStyle = 'rgba(255, 255, 255, 0.15)'; rCtx.lineWidth = 4; rCtx.stroke();
+                rCtx.beginPath(); rCtx.arc(cx, cy, 34, -Math.PI / 2, -Math.PI / 2 + (left / 4) * Math.PI * 2); rCtx.strokeStyle = '#60a5fa'; rCtx.lineWidth = 4; rCtx.stroke();
+                multOverlay.style.color = '#fff'; multOverlay.style.top = '48px'; multOverlay.style.fontSize = '36px'; multOverlay.innerText = secInt > 0 ? secInt : 'GO!';
+                subOverlay.style.top = '115px'; subOverlay.innerText = 'ПРИГОТОВЬТЕСЬ К ВЗЛЁТУ';
+                if (elapsed >= 4.0) { rPhase = 'FLYING'; rPhaseStart = now; updateRocketButton(); }
             } else if (rPhase === 'FLYING') {
                 const sec = (now - rPhaseStart) / 1000;
                 rCurrentMult = +(Math.pow(Math.E, 0.23 * sec)).toFixed(2);
-
-                multOverlay.style.color = '#fff';
-                multOverlay.style.top = '26px';
-                multOverlay.style.fontSize = '42px';
-                multOverlay.innerText = rCurrentMult.toFixed(2).replace('.', ',') + '×';
-                subOverlay.style.top = '76px';
-                subOverlay.innerText = rUserBetActive && !rUserCashedOut
-                    ? `ЗАБРАТЬ: ${Math.floor(rocketBet * rCurrentMult)} ⭐️`
-                    : 'РАКЕТА НАБИРАЕТ ВЫСОТУ';
-
+                multOverlay.style.color = '#fff'; multOverlay.style.top = '26px'; multOverlay.style.fontSize = '42px'; multOverlay.innerText = rCurrentMult.toFixed(2).replace('.', ',') + '×';
+                subOverlay.style.top = '76px'; subOverlay.innerText = rUserBetActive && !rUserCashedOut ? `ЗАБРАТЬ: ${Math.floor(rocketBet * rCurrentMult)} ⭐️` : 'РАКЕТА НАБИРАЕТ ВЫСОТУ';
                 const climb = Math.min(1, sec / 3.2);
-                const rx = 88 + climb * 145;
-                const ry = 186 - climb * 72 + Math.sin(sec * 5) * 4;
-                rLastRx = rx;
-                rLastRy = ry;
-
+                const rx = 88 + climb * 145, ry = 186 - climb * 72 + Math.sin(sec * 5) * 4;
+                rLastRx = rx; rLastRy = ry;
                 const trailGrad = rCtx.createLinearGradient(25, 210, rx, ry);
-                trailGrad.addColorStop(0, 'rgba(59, 130, 246, 0)');
-                trailGrad.addColorStop(1, 'rgba(251, 191, 36, 0.55)');
-                rCtx.strokeStyle = trailGrad;
-                rCtx.lineWidth = 5;
-                rCtx.beginPath();
-                rCtx.moveTo(25, 215);
-                rCtx.quadraticCurveTo(rx * 0.5, 200, rx - 20, ry + 6);
-                rCtx.stroke();
-
+                trailGrad.addColorStop(0, 'rgba(59, 130, 246, 0)'); trailGrad.addColorStop(1, 'rgba(251, 191, 36, 0.55)');
+                rCtx.strokeStyle = trailGrad; rCtx.lineWidth = 5; rCtx.beginPath(); rCtx.moveTo(25, 215); rCtx.quadraticCurveTo(rx * 0.5, 200, rx - 20, ry + 6); rCtx.stroke();
                 drawCowOnRocket(rCtx, rx, ry, -0.35 + Math.sin(sec * 5) * 0.04);
 
                 let botsChanged = false;
                 for (let b of rBots) {
                     if (b.status === 'playing' && rCurrentMult >= b.target && rCurrentMult < rCrashPoint) {
-                        b.status = 'cashed';
-                        b.win = Math.floor(b.bet * b.target);
-                        spawnTrailCoin(rx, ry, b.name.charAt(0), b.color, b.win);
-                        botsChanged = true;
+                        b.status = 'cashed'; b.win = Math.floor(b.bet * b.target);
+                        spawnTrailCoin(rx, ry, b.name.charAt(0), b.color, b.win); botsChanged = true;
                     }
                 }
                 if (botsChanged) renderRoundPlayers();
-
-                if (rUserBetActive && !rUserCashedOut && autoCashEnabled && rCurrentMult >= autoCashTarget && rCurrentMult < rCrashPoint) {
-                    cashoutRunupRocket();
-                } else if (rUserBetActive && !rUserCashedOut) {
-                    updateRocketButton();
-                }
+                if (rUserBetActive && !rUserCashedOut && autoCashEnabled && rCurrentMult >= autoCashTarget && rCurrentMult < rCrashPoint) cashoutRunupRocket();
+                else if (rUserBetActive && !rUserCashedOut) updateRocketButton();
 
                 if (rCurrentMult >= rCrashPoint) {
-                    rPhase = 'CRASHED';
-                    rPhaseStart = now;
-                    rShockwave = 10;
-                    rParachuteY = ry;
-
-                    if (rUserBetActive && !rUserCashedOut) {
-                        document.body.classList.add('lose-flash');
-                        setTimeout(() => document.body.classList.remove('lose-flash'), 400);
-                        haptic('error');
-                    }
-
-                    for (let b of rBots) {
-                        if (b.status === 'playing') b.status = 'burned';
-                    }
-                    rHistory.unshift(rCrashPoint);
-                    if (rHistory.length > 10) rHistory.pop();
-                    renderCrashHistory();
-                    renderRoundPlayers();
-                    updateRocketButton();
+                    rPhase = 'CRASHED'; rPhaseStart = now; rShockwave = 10; rParachuteY = ry;
+                    if (rUserBetActive && !rUserCashedOut) { document.body.classList.add('lose-flash'); setTimeout(() => document.body.classList.remove('lose-flash'), 400); haptic('error'); }
+                    for (let b of rBots) if (b.status === 'playing') b.status = 'burned';
+                    rHistory.unshift(rCrashPoint); if (rHistory.length > 10) rHistory.pop();
+                    renderCrashHistory(); renderRoundPlayers(); updateRocketButton();
                 }
             } else if (rPhase === 'CRASHED') {
                 const elapsed = (now - rPhaseStart) / 1000;
-
-                multOverlay.style.color = '#f87171';
-                multOverlay.style.top = '26px';
-                multOverlay.style.fontSize = '42px';
-                multOverlay.innerText = rCrashPoint.toFixed(2).replace('.', ',') + '×';
-                subOverlay.style.top = '76px';
-                subOverlay.innerText = '💥 РАКЕТА ВЗОРВАЛАСЬ!';
-
+                multOverlay.style.color = '#f87171'; multOverlay.style.top = '26px'; multOverlay.style.fontSize = '42px'; multOverlay.innerText = rCrashPoint.toFixed(2).replace('.', ',') + '×';
+                subOverlay.style.top = '76px'; subOverlay.innerText = '💥 РАКЕТА ВЗОРВАЛАСЬ!';
                 if (rShockwave < 130) {
-                    rShockwave += 4.5;
-                    rCtx.strokeStyle = `rgba(255, 255, 255, ${Math.max(0, 1 - rShockwave / 130)})`;
-                    rCtx.lineWidth = 3;
-                    rCtx.beginPath();
-                    rCtx.arc(rLastRx, rLastRy, rShockwave, 0, Math.PI * 2);
-                    rCtx.stroke();
+                    rShockwave += 4.5; rCtx.strokeStyle = `rgba(255, 255, 255, ${Math.max(0, 1 - rShockwave / 130)})`;
+                    rCtx.lineWidth = 3; rCtx.beginPath(); rCtx.arc(rLastRx, rLastRy, rShockwave, 0, Math.PI * 2); rCtx.stroke();
                 }
-
-                rParachuteY = Math.min(205, rParachuteY + 0.95);
-                drawCowParachute(rCtx, rLastRx, rParachuteY);
-
-                if (elapsed >= 3.2) {
-                    startCountdownPhase();
-                }
+                rParachuteY = Math.min(205, rParachuteY + 0.95); drawCowParachute(rCtx, rLastRx, rParachuteY);
+                if (elapsed >= 3.2) startCountdownPhase();
             }
 
             for (let i = rTrailCoins.length - 1; i >= 0; i--) {
-                let c = rTrailCoins[i];
-                c.x += c.vx;
-                c.y += c.vy;
-                c.alpha -= 0.014;
-                if (c.alpha <= 0) {
-                    rTrailCoins.splice(i, 1);
-                    continue;
-                }
-                rCtx.save();
-                rCtx.globalAlpha = c.alpha;
-                rCtx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-                rCtx.beginPath();
-                rCtx.roundRect(c.x - 18, c.y - 24, 42, 14, 5);
-                rCtx.fill();
-                rCtx.fillStyle = '#fde68a';
-                rCtx.font = 'bold 9px Montserrat';
-                rCtx.textAlign = 'center';
-                rCtx.fillText(`+${c.amount}⭐`, c.x + 3, c.y - 14);
-
-                rCtx.fillStyle = c.color;
-                rCtx.beginPath();
-                rCtx.arc(c.x, c.y, 9, 0, Math.PI * 2);
-                rCtx.fill();
-                rCtx.strokeStyle = '#fbbf24';
-                rCtx.lineWidth = 1.5;
-                rCtx.stroke();
-                rCtx.fillStyle = '#fff';
-                rCtx.font = '900 9px Montserrat';
-                rCtx.fillText(c.label, c.x, c.y + 3);
+                let c = rTrailCoins[i]; c.x += c.vx; c.y += c.vy; c.alpha -= 0.014;
+                if (c.alpha <= 0) { rTrailCoins.splice(i, 1); continue; }
+                rCtx.save(); rCtx.globalAlpha = c.alpha;
+                rCtx.fillStyle = 'rgba(15, 23, 42, 0.85)'; rCtx.beginPath(); rCtx.roundRect(c.x - 18, c.y - 24, 42, 14, 5); rCtx.fill();
+                rCtx.fillStyle = '#fde68a'; rCtx.font = 'bold 9px Montserrat'; rCtx.textAlign = 'center'; rCtx.fillText(`+${c.amount}⭐`, c.x + 3, c.y - 14);
+                rCtx.fillStyle = c.color; rCtx.beginPath(); rCtx.arc(c.x, c.y, 9, 0, Math.PI * 2); rCtx.fill();
+                rCtx.strokeStyle = '#fbbf24'; rCtx.lineWidth = 1.5; rCtx.stroke();
+                rCtx.fillStyle = '#fff'; rCtx.font = '900 9px Montserrat'; rCtx.fillText(c.label, c.x, c.y + 3);
                 rCtx.restore();
             }
-
             requestAnimationFrame(runupEngineLoop);
         }
 
         // ============================================================
-        // ИГРА 3: САМОЛЁТИК AVIA MASTERS (Видимые +⭐️ и ×2..×5 + точная посадка)
+        // ИГРА 3: САМОЛЁТИК AVIA MASTERS v3.2 (Кучка бонусов на взлёте + бомбы + ×10)
         // ============================================================
         let planeBet = 10;
         let planeFlying = false;
@@ -2507,185 +1388,110 @@
 
             ctx.rotate(angle);
 
-            // Хвост
             ctx.fillStyle = '#dc2626';
-            ctx.beginPath();
-            ctx.moveTo(-22, -2);
-            ctx.lineTo(-30, -11);
-            ctx.lineTo(-26, 2);
-            ctx.closePath();
-            ctx.fill();
+            ctx.beginPath(); ctx.moveTo(-22, -2); ctx.lineTo(-30, -11); ctx.lineTo(-26, 2); ctx.closePath(); ctx.fill();
 
-            // Фюзеляж
             ctx.fillStyle = '#ef4444';
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 26, 7.5, 0, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.ellipse(0, 0, 26, 7.5, 0, 0, Math.PI * 2); ctx.fill();
 
-            // Жёлтая полоса
             ctx.fillStyle = '#facc15';
             ctx.fillRect(-16, -2, 34, 3.5);
 
-            // Кабина
             ctx.fillStyle = '#0f172a';
-            ctx.beginPath();
-            ctx.arc(-2, -6, 4.5, Math.PI, 0);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(-2, -6, 4.5, Math.PI, 0); ctx.fill();
 
-            // Крылья биплана
             ctx.fillStyle = '#facc15';
-            ctx.beginPath();
-            ctx.roundRect(1, -14, 13, 3.5, 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.roundRect(1, 5, 13, 3.5, 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.roundRect(1, -14, 13, 3.5, 2); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(1, 5, 13, 3.5, 2); ctx.fill();
 
-            // Стойки крыльев
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(4, -11); ctx.lineTo(4, 5);
-            ctx.moveTo(11, -11); ctx.lineTo(11, 5);
-            ctx.stroke();
+            ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(4, -11); ctx.lineTo(4, 5); ctx.moveTo(11, -11); ctx.lineTo(11, 5); ctx.stroke();
 
-            // Кок винта
             ctx.fillStyle = '#b91c1c';
-            ctx.beginPath();
-            ctx.arc(25, 0, 4.5, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(25, 0, 4.5, 0, Math.PI * 2); ctx.fill();
 
-            // Пропеллер
             const propH = 4 + Math.abs(Math.sin(propTick * 0.8)) * 13;
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.moveTo(28, -propH);
-            ctx.lineTo(28, propH);
-            ctx.stroke();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(28, -propH); ctx.lineTo(28, propH); ctx.stroke();
 
             ctx.restore();
         }
 
         function drawAircraftCarrier(ctx, x, deckY, width) {
-            ctx.save();
-            ctx.translate(x, deckY);
-
-            ctx.fillStyle = '#475569';
-            ctx.fillRect(width * 0.58, -18, 22, 18);
-            ctx.fillStyle = '#38bdf8';
-            ctx.fillRect(width * 0.61, -14, 14, 4);
-
+            ctx.save(); ctx.translate(x, deckY);
+            ctx.fillStyle = '#475569'; ctx.fillRect(width * 0.58, -18, 22, 18);
+            ctx.fillStyle = '#38bdf8'; ctx.fillRect(width * 0.61, -14, 14, 4);
             ctx.fillStyle = '#334155';
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(width, 0);
-            ctx.lineTo(width - 12, 18);
-            ctx.lineTo(14, 18);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#1e293b';
-            ctx.fillRect(-4, -3, width + 8, 4);
-
-            ctx.strokeStyle = '#fbbf24';
-            ctx.lineWidth = 1.5;
-            ctx.setLineDash([6, 5]);
-            ctx.beginPath();
-            ctx.moveTo(4, -1);
-            ctx.lineTo(width - 4, -1);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(width, 0); ctx.lineTo(width - 12, 18); ctx.lineTo(14, 18); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(-4, -3, width + 8, 4);
+            ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]);
+            ctx.beginPath(); ctx.moveTo(4, -1); ctx.lineTo(width - 4, -1); ctx.stroke(); ctx.setLineDash([]);
             ctx.restore();
         }
 
         function drawGlowingOrb(ctx, x, y, value, pulse) {
-            ctx.save();
-            ctx.translate(x, y);
-
-            const r = 19 + Math.sin(pulse) * 2;
-            const grad = ctx.createRadialGradient(0, 0, 3, 0, 0, r + 10);
+            ctx.save(); ctx.translate(x, y);
+            const r = 18 + Math.sin(pulse) * 2;
+            const grad = ctx.createRadialGradient(0, 0, 3, 0, 0, r + 9);
             grad.addColorStop(0, '#bae6fd');
             grad.addColorStop(0.55, 'rgba(37, 99, 235, 0.95)');
             grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(0, 0, r + 10, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(0, 0, r + 9, 0, Math.PI * 2); ctx.fill();
 
-            ctx.strokeStyle = 'rgba(224, 242, 254, 0.9)';
-            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(224, 242, 254, 0.9)'; ctx.lineWidth = 1.4;
             for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
-                ctx.beginPath();
-                ctx.moveTo(Math.cos(a) * 11, Math.sin(a) * 11);
-                ctx.lineTo(Math.cos(a) * (r + 5), Math.sin(a) * (r + 5));
-                ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(Math.cos(a) * 10, Math.sin(a) * 10); ctx.lineTo(Math.cos(a) * (r + 4), Math.sin(a) * (r + 4)); ctx.stroke();
             }
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '900 14px Montserrat';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#ffffff'; ctx.font = '900 13px Montserrat'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText(`+${value}`, 0, 1);
-
             ctx.restore();
         }
 
         function drawAviaMultiplier(ctx, x, y, label, pulse) {
-            ctx.save();
-            ctx.translate(x, y);
-
-            const r = 21 + Math.sin(pulse) * 2;
+            ctx.save(); ctx.translate(x, y);
+            const isBig = label === '×10';
+            const r = (isBig ? 24 : 20) + Math.sin(pulse) * 2;
             const grad = ctx.createRadialGradient(0, 0, 3, 0, 0, r + 9);
-            grad.addColorStop(0, 'rgba(251, 191, 36, 0.78)');
+            grad.addColorStop(0, isBig ? 'rgba(249, 115, 22, 0.85)' : 'rgba(251, 191, 36, 0.8)');
             grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(0, 0, r + 9, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(0, 0, r + 9, 0, Math.PI * 2); ctx.fill();
 
-            ctx.fillStyle = '#fde047';
-            ctx.shadowColor = '#f59e0b';
+            ctx.fillStyle = isBig ? '#ffedd5' : '#fde047';
+            ctx.shadowColor = isBig ? '#ea580c' : '#f59e0b';
             ctx.shadowBlur = 14;
-            ctx.font = '900 21px Montserrat';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
+            ctx.font = isBig ? '900 22px Montserrat' : '900 20px Montserrat';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText(label, 0, 0);
             ctx.restore();
         }
 
-        function drawIncomingMissile(ctx, x, y) {
-            ctx.save();
-            ctx.translate(x, y);
+        // Бомбочка/ракета
+        function drawBombMissile(ctx, x, y, pulse) {
+            ctx.save(); ctx.translate(x, y);
+            const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 22);
+            glow.addColorStop(0, 'rgba(239, 68, 68, 0.7)');
+            glow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
 
-            const fl = 10 + Math.random() * 8;
-            ctx.fillStyle = '#fb923c';
-            ctx.beginPath();
-            ctx.moveTo(12, -3);
-            ctx.lineTo(12 + fl, 0);
-            ctx.lineTo(12, 3);
-            ctx.closePath();
-            ctx.fill();
+            // Чёрный корпус бомбы
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath(); ctx.arc(0, 2, 11, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.8; ctx.stroke();
 
-            ctx.fillStyle = '#f8fafc';
-            ctx.fillRect(-8, -3.5, 20, 7);
-            ctx.fillStyle = '#ef4444';
-            ctx.beginPath();
-            ctx.moveTo(-8, -3.5);
-            ctx.lineTo(-15, 0);
-            ctx.lineTo(-8, 3.5);
-            ctx.closePath();
-            ctx.fill();
+            // Фитиль и искра
+            ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(4, -8); ctx.quadraticCurveTo(9, -14, 12, -12); ctx.stroke();
+            ctx.fillStyle = Math.sin(pulse * 2) > 0 ? '#fde047' : '#f97316';
+            ctx.beginPath(); ctx.arc(12, -12, 3.5, 0, Math.PI * 2); ctx.fill();
 
+            ctx.fillStyle = '#f87171';
+            ctx.font = '900 9px Montserrat';
+            ctx.textAlign = 'center';
+            ctx.fillText('/2', 0, 5);
             ctx.restore();
         }
 
-        let aviaClouds = [
-            { x: 60, y: 75, s: 1.0 },
-            { x: 210, y: 55, s: 0.8 },
-            { x: 310, y: 110, s: 1.15 }
-        ];
+        let aviaClouds = [{ x: 60, y: 75, s: 1.0 }, { x: 210, y: 55, s: 0.8 }, { x: 310, y: 110, s: 1.15 }];
 
         function drawAviaEnvironment(scrollX, waterY, startShipX, targetShipX, targetShipW) {
             pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
@@ -2701,25 +1507,18 @@
             }
 
             const seaGrad = pCtx.createLinearGradient(0, waterY, 0, pCanvas.height);
-            seaGrad.addColorStop(0, '#0284c7');
-            seaGrad.addColorStop(1, '#0c4a6e');
+            seaGrad.addColorStop(0, '#0284c7'); seaGrad.addColorStop(1, '#0c4a6e');
             pCtx.fillStyle = seaGrad;
             pCtx.fillRect(0, waterY, pCanvas.width, pCanvas.height - waterY);
 
             const deckY = waterY - 14;
-            if (startShipX > -140) {
-                drawAircraftCarrier(pCtx, startShipX, deckY, 115);
-            }
-            if (targetShipX < pCanvas.width + 60) {
-                drawAircraftCarrier(pCtx, targetShipX, deckY, targetShipW);
-            }
+            if (startShipX > -140) drawAircraftCarrier(pCtx, startShipX, deckY, 115);
+            if (targetShipX < pCanvas.width + 60) drawAircraftCarrier(pCtx, targetShipX, deckY, targetShipW);
         }
 
         function drawAviaIdle() {
-            const waterY = 205;
-            const deckY = waterY - 14;
+            const waterY = 205, deckY = waterY - 14;
             drawAviaEnvironment(0, waterY, 24, 999, 165);
-            // Стоит строго горизонтально (angle = 0) ровно на палубе (deckY - 10)
             drawRedBiplane(pCtx, 78, deckY - 10, 0, 0, planeBet);
             document.getElementById('aviaHudBet').innerText = planeBet;
             document.getElementById('aviaAltVal').innerText = '0.0m';
@@ -2754,39 +1553,39 @@
             const waterY = 205;
             const deckY = waterY - 14;
 
-            // Вся дистанция в экранных пикселях (1600px ≈ 300.0m)
-            const totalWorldPx = 1600;
+            const totalWorldPx = 1650;
             let scrollPx = 0;
             let planeScreenX = 82;
             let planeY = deckY - 10;
-            let vy = -2.75; // Взлёт с палубы
-            const gravity = 0.038; // Гравитация вниз — самолёт НЕ прыгает от воды, а поднимается только от + и ×
+            let vy = -2.85;
+            const gravity = 0.036;
             let tick = 0;
 
-            // Генерируем 18 объектов прямо в мировых координатах X (шаг 82px)
-            let objects = [];
-            const orbVals = [2, 5, 10, 15, 25];
-            const multVals = [2, 3, 4, 5];
-            let missileCount = 0;
+            // 1. СТАРТОВАЯ КУЧКА БОНУСОВ СРАЗУ НА ВЗЛЁТЕ (wx = 165..460px) — видна в первую секунду!
+            let objects = [
+                { kind: 'orb',  wx: 170, y: 145, val: 2,  hit: false },
+                { kind: 'mult', wx: 215, y: 120, val: 2,  hit: false },
+                { kind: 'orb',  wx: 245, y: 155, val: 5,  hit: false },
+                { kind: 'mult', wx: 280, y: 95,  val: 3,  hit: false },
+                { kind: 'bomb', wx: 315, y: 138, hit: false, extraShift: 0 },
+                { kind: 'orb',  wx: 355, y: 112, val: 10, hit: false },
+                { kind: 'mult', wx: 395, y: 78,  val: 10, hit: false },
+                { kind: 'orb',  wx: 435, y: 132, val: 5,  hit: false }
+            ];
 
-            for (let wx = 190; wx <= 1480; wx += 80) {
+            // 2. ДАЛЬНЕЙШАЯ ТРАССА (wx = 510..1520px): волны +⭐️, ×2/×3/×5/×10 и бомбочки
+            const orbVals = [2, 5, 10, 15, 25];
+            const multVals = [2, 3, 5, 10];
+            for (let wx = 510; wx <= 1520; wx += 65) {
                 const roll = Math.random();
-                if (roll < 0.55) {
-                    const v = orbVals[Math.floor(Math.random() * orbVals.length)];
-                    objects.push({ kind: 'orb', wx: wx, y: 75 + Math.random() * 85, val: v, hit: false });
-                } else if (roll < 0.86 || missileCount >= 3) {
-                    const m = multVals[Math.floor(Math.random() * multVals.length)];
-                    objects.push({ kind: 'mult', wx: wx, y: 70 + Math.random() * 80, val: m, hit: false });
+                if (roll < 0.48) {
+                    objects.push({ kind: 'orb', wx: wx, y: 65 + Math.random() * 95, val: orbVals[Math.floor(Math.random() * orbVals.length)], hit: false });
+                } else if (roll < 0.78) {
+                    objects.push({ kind: 'mult', wx: wx, y: 62 + Math.random() * 90, val: multVals[Math.floor(Math.random() * multVals.length)], hit: false });
                 } else {
-                    missileCount++;
-                    objects.push({ kind: 'missile', wx: wx, y: 75 + Math.random() * 80, hit: false, extraShift: 0 });
+                    objects.push({ kind: 'bomb', wx: wx, y: 72 + Math.random() * 90, hit: false, extraShift: 0 });
                 }
             }
-
-            // Гарантируем первые 3 бонуса прямо на траектории взлёта, чтобы сразу увидеть +⭐️ и ×2
-            objects[0] = { kind: 'orb', wx: 190, y: 138, val: orbVals[Math.floor(Math.random() * 3)], hit: false };
-            objects[1] = { kind: 'mult', wx: 270, y: 120, val: 2, hit: false };
-            objects[2] = { kind: 'orb', wx: 350, y: 108, val: 5, hit: false };
 
             let floatTexts = [];
             let smokeParticles = [];
@@ -2794,16 +1593,14 @@
 
             function stepAvia() {
                 tick += 1;
-                const speedPx = 3.4 * aviaSpeedFactor;
+                const speedPx = 3.3 * aviaSpeedFactor;
                 scrollPx += speedPx;
 
-                if (planeScreenX < 135) planeScreenX += 0.55 * aviaSpeedFactor;
+                if (planeScreenX < 130) planeScreenX += 0.5 * aviaSpeedFactor;
 
-                // Чистая физика: падение вниз и подъём ТОЛЬКО при сборе +⭐️ или ×2..×5
                 vy += gravity * aviaSpeedFactor;
                 planeY += vy * aviaSpeedFactor;
 
-                // Потолок неба
                 if (planeY < 42) { planeY = 42; vy = 0.35; }
 
                 const startShipX = 24 - scrollPx;
@@ -2817,51 +1614,45 @@
                 }
                 for (let i = smokeParticles.length - 1; i >= 0; i--) {
                     let sm = smokeParticles[i];
-                    sm.x -= 1.8 * aviaSpeedFactor;
-                    sm.y -= 0.4;
-                    sm.r += 0.25;
-                    sm.alpha -= 0.025;
+                    sm.x -= 1.8 * aviaSpeedFactor; sm.y -= 0.4; sm.r += 0.25; sm.alpha -= 0.025;
                     if (sm.alpha <= 0) { smokeParticles.splice(i, 1); continue; }
                     pCtx.fillStyle = `rgba(15, 23, 42, ${sm.alpha})`;
-                    pCtx.beginPath();
-                    pCtx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
-                    pCtx.fill();
+                    pCtx.beginPath(); pCtx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2); pCtx.fill();
                 }
 
-                // Отрисовка и проверка столкновений со всеми +⭐️, ×2..×5 и ракетами
                 for (let obj of objects) {
                     if (obj.hit) continue;
-                    if (obj.kind === 'missile') obj.extraShift += 1.4 * aviaSpeedFactor;
+                    if (obj.kind === 'bomb') obj.extraShift += 0.95 * aviaSpeedFactor;
                     const ox = obj.wx - scrollPx - obj.extraShift;
                     if (ox < -40 || ox > pCanvas.width + 50) continue;
 
-                    if (obj.kind === 'orb') drawGlowingOrb(pCtx, ox, obj.y, obj.val, tick * 0.15);
-                    else if (obj.kind === 'mult') drawAviaMultiplier(pCtx, ox, obj.y, `×${obj.val}`, tick * 0.15);
-                    else if (obj.kind === 'missile') drawIncomingMissile(pCtx, ox, obj.y);
+                    if (obj.kind === 'orb') drawGlowingOrb(pCtx, ox, obj.y, obj.val, tick * 0.16);
+                    else if (obj.kind === 'mult') drawAviaMultiplier(pCtx, ox, obj.y, `×${obj.val}`, tick * 0.16);
+                    else if (obj.kind === 'bomb') drawBombMissile(pCtx, ox, obj.y, tick * 0.18);
 
-                    const hitRadius = obj.kind === 'missile' ? 20 : 35;
+                    const hitRadius = obj.kind === 'bomb' ? 21 : 33;
                     if (Math.hypot(planeScreenX - ox, planeY - obj.y) < hitRadius) {
                         obj.hit = true;
                         if (obj.kind === 'orb') {
                             roundBank += obj.val;
-                            vy = -2.45; // Подъём вверх от +монетки
+                            vy = -2.35;
                             document.getElementById('aviaHudBet').innerText = roundBank;
                             floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `+${obj.val} ⭐️`, color: '#4ade80', alpha: 1 });
                             haptic('light');
                         } else if (obj.kind === 'mult') {
                             roundBank = Math.floor(roundBank * obj.val);
                             totalMult = +(totalMult * obj.val).toFixed(1);
-                            vy = -2.75; // Сильный подъём вверх от ×икса
+                            vy = -2.65;
                             document.getElementById('aviaHudBet').innerText = roundBank;
                             floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `×${obj.val}`, color: '#fde047', alpha: 1 });
                             haptic('medium');
-                        } else if (obj.kind === 'missile') {
+                        } else if (obj.kind === 'bomb') {
                             roundBank = Math.max(1, Math.floor(roundBank / 2));
                             isDamaged = true;
-                            vy = 2.0; // Ракета бьёт вниз
+                            vy = 1.95;
                             explosionFlash = 14;
                             document.getElementById('aviaHudBet').innerText = roundBank;
-                            floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `/2`, color: '#f87171', alpha: 1 });
+                            floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `💣 /2`, color: '#f87171', alpha: 1 });
                             haptic('error');
                         }
                     }
@@ -2869,24 +1660,15 @@
 
                 if (explosionFlash > 0) {
                     pCtx.fillStyle = `rgba(251, 146, 60, ${explosionFlash / 16})`;
-                    pCtx.beginPath();
-                    pCtx.arc(planeScreenX, planeY, 32 - explosionFlash, 0, Math.PI * 2);
-                    pCtx.fill();
+                    pCtx.beginPath(); pCtx.arc(planeScreenX, planeY, 32 - explosionFlash, 0, Math.PI * 2); pCtx.fill();
                     explosionFlash--;
                 }
 
                 for (let i = floatTexts.length - 1; i >= 0; i--) {
-                    let ft = floatTexts[i];
-                    ft.y -= 0.7;
-                    ft.alpha -= 0.022;
+                    let ft = floatTexts[i]; ft.y -= 0.7; ft.alpha -= 0.022;
                     if (ft.alpha <= 0) { floatTexts.splice(i, 1); continue; }
-                    pCtx.save();
-                    pCtx.globalAlpha = ft.alpha;
-                    pCtx.fillStyle = ft.color;
-                    pCtx.font = '900 16px Montserrat';
-                    pCtx.textAlign = 'center';
-                    pCtx.fillText(ft.text, ft.x, ft.y);
-                    pCtx.restore();
+                    pCtx.save(); pCtx.globalAlpha = ft.alpha; pCtx.fillStyle = ft.color;
+                    pCtx.font = '900 16px Montserrat'; pCtx.textAlign = 'center'; pCtx.fillText(ft.text, ft.x, ft.y); pCtx.restore();
                 }
 
                 const distMeters = Math.min(300.0, (scrollPx / (totalWorldPx - planeScreenX)) * 300.0);
@@ -2898,55 +1680,38 @@
                 const overTargetDeck = (planeScreenX >= targetShipX - 6 && planeScreenX <= targetShipX + targetShipW + 6);
                 const overStartDeck = (scrollPx < 45 && planeScreenX >= startShipX && planeScreenX <= startShipX + 115);
 
-                // 1. Посадка на палубу финишного авианосца — самолёт встаёт РОВНО (angle = 0)
                 if (overTargetDeck && planeY >= deckY - 10) {
-                    planeFlying = false;
-                    btn.disabled = false;
-
+                    planeFlying = false; btn.disabled = false;
                     drawAviaEnvironment(scrollPx, waterY, startShipX, targetShipX, targetShipW);
                     drawRedBiplane(pCtx, planeScreenX, deckY - 10, 0, tick, roundBank);
-
                     balance += roundBank;
                     document.getElementById('aviaAltVal').innerText = '0.0m';
                     document.getElementById('aviaDistVal').innerText = '300.0m';
                     document.getElementById('planeStatusText').innerText = `🛬 ПОСАДКА! ВЫИГРЫШ +${roundBank} ⭐️`;
                     document.body.classList.add('win-flash');
                     addLiveDrop(displayName, roundBank, +(roundBank / planeBet).toFixed(1), true);
-                    haptic('success');
-                    updateUI(true);
-                    return;
+                    haptic('success'); updateUI(true); return;
                 }
 
-                // 2. Падение в воду (если не над авианосцем)
                 if (!overStartDeck && !overTargetDeck && planeY >= waterY - 8) {
-                    planeFlying = false;
-                    btn.disabled = false;
-
+                    planeFlying = false; btn.disabled = false;
                     const pitch = Math.max(-0.42, Math.min(0.48, vy * 0.12));
                     drawRedBiplane(pCtx, planeScreenX, waterY - 6, pitch, tick, roundBank);
-
                     document.getElementById('aviaAltVal').innerText = '0.0m';
                     document.getElementById('planeStatusText').innerText = '🌊 УПАЛ В ВОДУ!';
                     document.body.classList.add('lose-flash');
-                    haptic('error');
-                    updateUI(true);
-                    return;
+                    haptic('error'); updateUI(true); return;
                 }
 
-                // 3. Перелёт за авианосец
                 if (targetShipX + targetShipW < planeScreenX - 20) {
-                    planeFlying = false;
-                    btn.disabled = false;
+                    planeFlying = false; btn.disabled = false;
                     document.getElementById('planeStatusText').innerText = '🌊 ПЕРЕЛЁТ! УПАЛ В ВОДУ';
                     document.body.classList.add('lose-flash');
-                    haptic('error');
-                    updateUI(true);
-                    return;
+                    haptic('error'); updateUI(true); return;
                 }
 
                 const pitch = Math.max(-0.42, Math.min(0.45, vy * 0.11));
                 drawRedBiplane(pCtx, planeScreenX, planeY, pitch, tick, roundBank);
-
                 requestAnimationFrame(stepAvia);
             }
 
@@ -2954,39 +1719,14 @@
         }
 
         // --- LIVE-ЛЕНТА ---
-        const fakeNames = [
-            'Alex_77', 'ShadowFox', 'Kira_V', 'xX_Vento_Xx', 'CryptoWolf',
-            'NightRider', 'Liam_99', 'Ghosty', 'NovaStar', 'ZeroCool',
-            'Misha_GG', 'Darkness', 'PixelKing', 'Ethan_Pro', 'LunaSky',
-            'Blaze_01', 'VortexX', 'Sanya_UA', 'Kairo', 'Rexon',
-            'FrostBite', 'Tyler_X', 'Aiden777', 'Maverick', 'Zed_CS',
-            'CyberPunk', 'Nika_Love', 'Hunter99', 'Orion_Star', 'Danya_VIP',
-            'Skyler', 'Jaxon_GG', 'PhantomX', 'RyzenPro', 'KillaBee',
-            'Stormy', 'NeoMatrix', 'Lucas_24', 'Venom_X', 'AresGod',
-            'Leo_King', 'MaxPower', 's1mple_fan', 'ApexPredator', 'Zorro_7',
-            'Kobe_24', 'Flash_GG', 'Drake_X', 'SnipeR_007', 'CobraKai',
-            'Tornado', 'IceCube', 'Buster_X', 'Jocker777', 'AlphaMale',
-            'Omega_Pro', 'Titan_X', 'Striker', 'Raptor_99', 'FalconEye',
-            'Dexter_V', 'HypeBeast', 'LuckyStar', 'GoldenBoy', 'RichKid'
-        ];
+        const fakeNames = ['Alex_77', 'ShadowFox', 'Kira_V', 'xX_Vento_Xx', 'CryptoWolf', 'NightRider', 'Liam_99', 'Ghosty', 'NovaStar', 'ZeroCool', 'Misha_GG', 'Darkness', 'PixelKing', 'Ethan_Pro', 'LunaSky', 'Blaze_01', 'VortexX', 'Sanya_UA', 'Kairo', 'Rexon', 'FrostBite', 'Tyler_X', 'Aiden777', 'Maverick', 'Zed_CS', 'CyberPunk', 'Nika_Love', 'Hunter99', 'Orion_Star', 'Danya_VIP', 'Skyler', 'Jaxon_GG', 'PhantomX', 'RyzenPro', 'KillaBee', 'Stormy', 'NeoMatrix', 'Lucas_24', 'Venom_X', 'AresGod', 'Leo_King', 'MaxPower', 's1mple_fan', 'ApexPredator', 'Zorro_7', 'Kobe_24', 'Flash_GG', 'Drake_X', 'SnipeR_007', 'CobraKai', 'Tornado', 'IceCube', 'Buster_X', 'Jocker777', 'AlphaMale', 'Omega_Pro', 'Titan_X', 'Striker', 'Raptor_99', 'FalconEye', 'Dexter_V', 'HypeBeast', 'LuckyStar', 'GoldenBoy', 'RichKid'];
         let lastFake = '';
-        function getRandomFakeName() {
-            let n;
-            do { n = fakeNames[Math.floor(Math.random() * fakeNames.length)]; } while (n === lastFake);
-            lastFake = n;
-            return n;
-        }
+        function getRandomFakeName() { let n; do { n = fakeNames[Math.floor(Math.random() * fakeNames.length)]; } while (n === lastFake); lastFake = n; return n; }
         function addLiveDrop(user, amount, mult, isWin) {
             const feed = document.getElementById('liveFeed');
             const el = document.createElement('div');
             el.className = 'live-item' + (isWin ? '' : ' lose');
-            el.innerHTML = `
-                <span style="font-weight:700;">${user}</span>
-                <span style="color:#fde68a;font-weight:800;display:inline-flex;align-items:center;gap:2px;">
-                    ${amount}<svg class="tg-star sm"><use href="#icon-tg-star"/></svg>
-                </span>
-                <span class="live-mult">x${mult}</span>
-            `;
+            el.innerHTML = `<span style="font-weight:700;">${user}</span><span style="color:#fde68a;font-weight:800;display:inline-flex;align-items:center;gap:2px;">${amount}<svg class="tg-star sm"><use href="#icon-tg-star"/></svg></span><span class="live-mult">x${mult}</span>`;
             feed.prepend(el);
             if (feed.children.length > 10) feed.lastChild.remove();
         }
