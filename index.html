@@ -282,9 +282,9 @@
             grid-column: span 2;
             aspect-ratio: auto;
             min-height: 128px;
-            background: linear-gradient(135deg, #064e3b 0%, #0c4a6e 50%, #0f172a 100%);
-            border-color: rgba(6, 182, 212, 0.45);
-            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.22);
+            background: linear-gradient(135deg, #0c2461 0%, #1e3799 55%, #0f172a 100%);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 8px 24px rgba(30, 55, 153, 0.35);
         }
         .tile-tag {
             align-self: flex-start;
@@ -489,7 +489,7 @@
             color: var(--accent-gold);
         }
 
-        /* --- РАКЕТКА В СТИЛЕ RUNUP (НОВОГОДНЯЯ КОРОВА НА РАКЕТЕ) --- */
+        /* РАКЕТКА RUNUP */
         .crash-history {
             display: flex;
             gap: 6px;
@@ -549,7 +549,6 @@
             pointer-events: none;
         }
 
-        /* Панель ставки и автовывода RunUP */
         .runup-bet-bar {
             display: flex;
             align-items: center;
@@ -628,7 +627,6 @@
         }
         .mini-switch.on::after { transform: translateX(18px); }
 
-        /* Игроки раунда внизу как в RunUP */
         .round-players-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -687,24 +685,99 @@
             color: #fff;
         }
 
-        /* САМОЛЁТИК */
-        .plane-hud-bar {
+        /* --- САМОЛЁТИК AVIA MASTERS (КАК НА ВИДЕО) --- */
+        .avia-arena {
+            background: linear-gradient(180deg, #142b6f 0%, #1d4ed8 65%, #2563eb 100%);
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            border-radius: 22px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 10px;
+            box-shadow: 0 10px 30px rgba(20, 43, 111, 0.45);
+        }
+        .avia-top-overlay {
             position: absolute;
             top: 10px;
             left: 12px;
             right: 12px;
             display: flex;
             justify-content: space-between;
-            z-index: 5;
-            font-size: 12px;
-            font-weight: 900;
+            align-items: center;
+            z-index: 6;
+            pointer-events: none;
         }
-        .plane-bank-pill {
-            background: rgba(16, 185, 129, 0.22);
-            border: 1px solid rgba(16, 185, 129, 0.5);
-            color: #6ee7b7;
-            padding: 4px 10px;
+        .avia-status-pill {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(6px);
+            padding: 5px 10px;
             border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #e0f2fe;
+        }
+        /* Панель скоростей (Черепаха, Человек, Заяц, Молния) */
+        .avia-speed-bar {
+            position: absolute;
+            bottom: 62px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(8px);
+            padding: 5px 10px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            z-index: 6;
+        }
+        .speed-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 17px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+        .speed-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+        }
+        /* Нижняя телеметрия ALTITUDE / DISTANCE / MULTIPLIER */
+        .avia-telemetry {
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+            right: 10px;
+            background: rgba(10, 17, 40, 0.78);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 7px 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            z-index: 6;
+            pointer-events: none;
+        }
+        .tele-label {
+            font-size: 9px;
+            font-weight: 800;
+            color: #93c5fd;
+            letter-spacing: 0.5px;
+        }
+        .tele-val {
+            font-size: 13px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-top: 1px;
         }
 
         /* ПРОФИЛЬ */
@@ -1010,7 +1083,7 @@
                 <div style="display:flex; align-items:center; justify-content:space-between;">
                     <div>
                         <div class="tile-name">Самолётик</div>
-                        <div class="tile-desc">Лови x2 / +⭐️ в небе, облетай мины и садись на авианосец</div>
+                        <div class="tile-desc">Собирай сферы, умножай ×2..×5, уворачивайся от ракет и садись на авианосец</div>
                     </div>
                     <div class="tile-icon" style="font-size:44px; margin:0;">✈️</div>
                 </div>
@@ -1144,7 +1217,6 @@
             <button class="primary-action-btn" id="rocketBtn" onclick="handleRocketAction()">ПОСТАВИТЬ</button>
         </div>
 
-        <!-- Живые игроки раунда как в RunUP -->
         <div class="round-players-card">
             <div class="rp-header">
                 <span>👥 Игроки раунда (<span id="rpCount">6</span>)</span>
@@ -1154,27 +1226,54 @@
         </div>
     </div>
 
-    <!-- ИГРА 3: САМОЛЁТИК -->
+    <!-- ============================================================ -->
+    <!-- ИГРА 3: САМОЛЁТИК AVIA MASTERS (КАК НА ВИДЕО)                -->
+    <!-- ============================================================ -->
     <div id="view-plane" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Все игры</button>
-            <span style="font-size:12px; font-weight:900; color:#22d3ee;">✈️ AVIA MASTERS</span>
+            <span style="font-size:12px; font-weight:900; color:#38bdf8;">✈️ AVIA MASTERS</span>
         </div>
 
-        <div class="arena-box" style="height: 245px;">
-            <div class="plane-hud-bar">
-                <span id="planeStatusText" style="color:#93c5fd;">ПАЛУБА АВИАНОСЦА</span>
-                <span class="plane-bank-pill">Банк полёта: <span id="planeBankVal">0</span> ⭐️</span>
+        <div class="avia-arena" style="height: 310px;">
+            <div class="avia-top-overlay">
+                <span class="avia-status-pill" id="planeStatusText">ГОТОВ К ВЗЛЁТУ С ПАЛУБЫ</span>
+                <span class="avia-status-pill" style="color:#fde68a;">Ставка: <b id="aviaHudBet">10</b> ⭐️</span>
             </div>
-            <canvas id="planeCanvas" width="350" height="245"></canvas>
+
+            <canvas id="planeCanvas" width="360" height="310"></canvas>
+
+            <!-- Переключатель скорости полёта как на видео -->
+            <div class="avia-speed-bar">
+                <button class="speed-btn" onclick="setAviaSpeed(0.65, this)" title="Медленно">🐢</button>
+                <button class="speed-btn active" onclick="setAviaSpeed(1.0, this)" title="Обычно">🚶</button>
+                <button class="speed-btn" onclick="setAviaSpeed(1.55, this)" title="Быстро">🐇</button>
+                <button class="speed-btn" onclick="setAviaSpeed(2.3, this)" title="Турбо">⚡</button>
+            </div>
+
+            <!-- Нижняя панель телеметрии как на видео -->
+            <div class="avia-telemetry">
+                <div>
+                    <div class="tele-label">ALTITUDE</div>
+                    <div class="tele-val" id="aviaAltVal">3.8m</div>
+                </div>
+                <div>
+                    <div class="tele-label">DISTANCE</div>
+                    <div class="tele-val" id="aviaDistVal">0.0m</div>
+                </div>
+                <div>
+                    <div class="tele-label">MULTIPLIER</div>
+                    <div class="tele-val" id="aviaMultVal" style="color:#fde68a;">×1.0</div>
+                </div>
+            </div>
         </div>
 
         <div class="controls-box">
             <div class="control-row-header">
-                <span>Ставка на вылет</span>
-                <span style="color:#38bdf8;">Лови x2 / +⭐️, садись на корабль!</span>
+                <span>Ставка на полёт</span>
+                <span style="color:#38bdf8;">Садись на авианосец чтобы забрать!</span>
             </div>
-            <div class="bet-buttons" id="planeBetBtns">
+            <div class="bet-buttons" id="planeBetBtns" style="margin-bottom:0;">
                 <button class="chip-btn active" onclick="selectPlaneBet(10, this)">10 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
                 <button class="chip-btn" onclick="selectPlaneBet(25, this)">25 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
                 <button class="chip-btn" onclick="selectPlaneBet(50, this)">50 <svg class="tg-star sm"><use href="#icon-tg-star"/></svg></button>
@@ -1184,7 +1283,7 @@
         </div>
 
         <div class="spin-row">
-            <button class="primary-action-btn" id="planeBtn" onclick="startPlaneFlight()">✈️ ВЗЛЁТ</button>
+            <button class="primary-action-btn" id="planeBtn" onclick="startAviaFlight()">✈️ ЗАПУСТИТЬ САМОЛЁТ</button>
         </div>
     </div>
 
@@ -1460,7 +1559,7 @@
             haptic('medium');
             if (name === 'upgrade') drawWheel();
             if (name === 'rocket') ensureRocketLoopStarted();
-            if (name === 'plane') drawPlaneIdle();
+            if (name === 'plane') drawAviaIdle();
         }
 
         function openTopupModal() {
@@ -1731,7 +1830,7 @@
         }
 
         // ============================================================
-        // ИГРА 2: РАКЕТКА В СТИЛЕ RUNUP (КРАШ С КОРОВОЙ В ШАПКЕ САНТЫ)
+        // ИГРА 2: РАКЕТКА В СТИЛЕ RUNUP
         // ============================================================
         const rCanvas = document.getElementById('rocketCanvas');
         const rCtx = rCanvas.getContext('2d');
@@ -1740,19 +1839,18 @@
         let autoCashEnabled = true;
         let autoCashTarget = 2.00;
 
-        // Фазы раунда: 'COUNTDOWN' (4 сек) -> 'FLYING' -> 'CRASHED' (3 сек)
         let rPhase = 'COUNTDOWN';
         let rPhaseStart = performance.now();
         let rCrashPoint = 2.34;
         let rCurrentMult = 1.00;
-        let rUserBetActive = false;   // Пользователь в текущем полёте
-        let rUserBetQueued = false;   // Пользователь поставил на следующий раунд
+        let rUserBetActive = false;
+        let rUserBetQueued = false;
         let rUserCashedOut = false;
         let rLoopStarted = false;
 
         let rHistory = [3.23, 1.80, 1.46, 1.08, 3.07, 2.25, 1.11, 4.04, 2.34];
         let rBots = [];
-        let rTrailCoins = []; // Вылетающие монетки/аватарки из шлейфа при кэшауте
+        let rTrailCoins = [];
         let rBgStars = [];
         let rShockwave = 0;
         let rParachuteY = 0;
@@ -1808,7 +1906,7 @@
                     color: b.color,
                     bet,
                     target,
-                    status: 'playing', // 'playing' | 'cashed' | 'burned'
+                    status: 'playing',
                     win: 0
                 });
             });
@@ -1943,12 +2041,10 @@
         }
 
         function handleRocketAction() {
-            // 1. Забрать выигрыш в полёте
             if (rPhase === 'FLYING' && rUserBetActive && !rUserCashedOut) {
                 cashoutRunupRocket();
                 return;
             }
-            // 2. Отменить очередь на следующий раунд
             if (rUserBetQueued) {
                 rUserBetQueued = false;
                 balance += rocketBet;
@@ -1958,7 +2054,6 @@
                 haptic('light');
                 return;
             }
-            // 3. Поставить ставку (во время отсчёта — сразу в раунд, во время полёта — в очередь)
             if (rUserBetActive) return;
             if (balance < rocketBet) {
                 haptic('error');
@@ -2010,13 +2105,11 @@
             renderRoundPlayers();
         }
 
-        // Рисование жёлтой ракеты и новогодней коровы в шапке Санты (в стиле RunUP)
         function drawCowOnRocket(ctx, x, y, angle) {
             ctx.save();
             ctx.translate(x, y);
             ctx.rotate(angle);
 
-            // Реактивное пламя из сопла
             const flicker = 16 + Math.random() * 14;
             const flameGrad = ctx.createLinearGradient(-26, 0, -26 - flicker, 0);
             flameGrad.addColorStop(0, '#ffffff');
@@ -2030,7 +2123,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Красные стабилизаторы ракеты
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
             ctx.moveTo(-16, -9);
@@ -2046,7 +2138,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Жёлтый корпус ракеты
             const bodyGrad = ctx.createLinearGradient(0, -12, 0, 12);
             bodyGrad.addColorStop(0, '#fde047');
             bodyGrad.addColorStop(1, '#eab308');
@@ -2055,7 +2146,6 @@
             ctx.ellipse(0, 0, 26, 11, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            // Красный нос ракеты
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
             ctx.moveTo(18, -8);
@@ -2063,7 +2153,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Иллюминатор
             ctx.fillStyle = '#0f172a';
             ctx.beginPath();
             ctx.arc(8, 0, 4.5, 0, Math.PI * 2);
@@ -2073,35 +2162,28 @@
             ctx.arc(8, 0, 3, 0, Math.PI * 2);
             ctx.fill();
 
-            // Корова верхом на ракете
-            // Тело коровы
             ctx.fillStyle = '#f8fafc';
             ctx.beginPath();
             ctx.ellipse(-2, -13, 11, 7.5, -0.1, 0, Math.PI * 2);
             ctx.fill();
-            // Пятно на спине
             ctx.fillStyle = '#334155';
             ctx.beginPath();
             ctx.arc(-5, -15, 3.2, 0, Math.PI * 2);
             ctx.fill();
 
-            // Голова коровы
             ctx.fillStyle = '#f8fafc';
             ctx.beginPath();
             ctx.arc(8, -17, 6.5, 0, Math.PI * 2);
             ctx.fill();
-            // Розовая мордочка
             ctx.fillStyle = '#fda4af';
             ctx.beginPath();
             ctx.ellipse(11, -15.5, 4, 3, 0, 0, Math.PI * 2);
             ctx.fill();
-            // Глаз
             ctx.fillStyle = '#0f172a';
             ctx.beginPath();
             ctx.arc(8.5, -18.5, 1.2, 0, Math.PI * 2);
             ctx.fill();
 
-            // Новогодний колпак Санты на голове
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
             ctx.moveTo(3, -22);
@@ -2109,7 +2191,6 @@
             ctx.lineTo(4, -30);
             ctx.closePath();
             ctx.fill();
-            // Белая опушка и помпон
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(2.5, -23, 10, 2.5);
             ctx.beginPath();
@@ -2123,7 +2204,6 @@
             ctx.save();
             ctx.translate(x, y);
 
-            // Стропы
             ctx.strokeStyle = 'rgba(255,255,255,0.65)';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
@@ -2132,7 +2212,6 @@
             ctx.moveTo(0, -32); ctx.lineTo(0, -8);
             ctx.stroke();
 
-            // Купол золотого парашюта
             ctx.fillStyle = '#f59e0b';
             ctx.beginPath();
             ctx.arc(0, -32, 24, Math.PI, 0);
@@ -2145,7 +2224,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // Корова под парашютом
             ctx.fillStyle = '#f8fafc';
             ctx.beginPath();
             ctx.ellipse(0, -2, 10, 8, 0, 0, Math.PI * 2);
@@ -2154,7 +2232,6 @@
             ctx.beginPath();
             ctx.ellipse(4, 0, 4, 3, 0, 0, Math.PI * 2);
             ctx.fill();
-            // Колпак
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
             ctx.moveTo(-5, -9); ctx.lineTo(5, -9); ctx.lineTo(-2, -16);
@@ -2212,7 +2289,6 @@
         function runupEngineLoop(now) {
             rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
 
-            // Звёздное небо (летит навстречу во время полёта)
             const speedMult = rPhase === 'FLYING' ? 2.8 : 0.4;
             for (let s of rBgStars) {
                 rCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
@@ -2236,7 +2312,6 @@
                 drawCloudsBottom(rCtx);
                 drawCowOnRocket(rCtx, 88, 186, -0.18);
 
-                // Светящееся кольцо отсчёта в центре
                 const cx = rCanvas.width / 2;
                 const cy = 72;
                 rCtx.beginPath();
@@ -2276,14 +2351,12 @@
                     ? `ЗАБРАТЬ: ${Math.floor(rocketBet * rCurrentMult)} ⭐️`
                     : 'РАКЕТА НАБИРАЕТ ВЫСОТУ';
 
-                // Плавный полёт ракеты в центр-право экрана с лёгким покачиванием
                 const climb = Math.min(1, sec / 3.2);
                 const rx = 88 + climb * 145;
                 const ry = 186 - climb * 72 + Math.sin(sec * 5) * 4;
                 rLastRx = rx;
                 rLastRy = ry;
 
-                // Неоновый след за ракетой
                 const trailGrad = rCtx.createLinearGradient(25, 210, rx, ry);
                 trailGrad.addColorStop(0, 'rgba(59, 130, 246, 0)');
                 trailGrad.addColorStop(1, 'rgba(251, 191, 36, 0.55)');
@@ -2296,7 +2369,6 @@
 
                 drawCowOnRocket(rCtx, rx, ry, -0.35 + Math.sin(sec * 5) * 0.04);
 
-                // Проверяем ботов (выпрыгивают из шлейфа с монетками!)
                 let botsChanged = false;
                 for (let b of rBots) {
                     if (b.status === 'playing' && rCurrentMult >= b.target && rCurrentMult < rCrashPoint) {
@@ -2308,14 +2380,12 @@
                 }
                 if (botsChanged) renderRoundPlayers();
 
-                // Автовывод игрока
                 if (rUserBetActive && !rUserCashedOut && autoCashEnabled && rCurrentMult >= autoCashTarget && rCurrentMult < rCrashPoint) {
                     cashoutRunupRocket();
                 } else if (rUserBetActive && !rUserCashedOut) {
                     updateRocketButton();
                 }
 
-                // Проверка краша!
                 if (rCurrentMult >= rCrashPoint) {
                     rPhase = 'CRASHED';
                     rPhaseStart = now;
@@ -2347,7 +2417,6 @@
                 subOverlay.style.top = '76px';
                 subOverlay.innerText = '💥 РАКЕТА ВЗОРВАЛАСЬ!';
 
-                // Ударная волна взрыва
                 if (rShockwave < 130) {
                     rShockwave += 4.5;
                     rCtx.strokeStyle = `rgba(255, 255, 255, ${Math.max(0, 1 - rShockwave / 130)})`;
@@ -2357,7 +2426,6 @@
                     rCtx.stroke();
                 }
 
-                // Спуск коровы на парашюте
                 rParachuteY = Math.min(205, rParachuteY + 0.95);
                 drawCowParachute(rCtx, rLastRx, rParachuteY);
 
@@ -2366,7 +2434,6 @@
                 }
             }
 
-            // Отрисовка вылетающих из шлейфа аватарок с суммой выигрыша
             for (let i = rTrailCoins.length - 1; i >= 0; i--) {
                 let c = rTrailCoins[i];
                 c.x += c.vx;
@@ -2378,7 +2445,6 @@
                 }
                 rCtx.save();
                 rCtx.globalAlpha = c.alpha;
-                // Плашка суммы
                 rCtx.fillStyle = 'rgba(15, 23, 42, 0.85)';
                 rCtx.beginPath();
                 rCtx.roundRect(c.x - 18, c.y - 24, 42, 14, 5);
@@ -2388,7 +2454,6 @@
                 rCtx.textAlign = 'center';
                 rCtx.fillText(`+${c.amount}⭐`, c.x + 3, c.y - 14);
 
-                // Кружок аватарки
                 rCtx.fillStyle = c.color;
                 rCtx.beginPath();
                 rCtx.arc(c.x, c.y, 9, 0, Math.PI * 2);
@@ -2406,64 +2471,267 @@
         }
 
         // ============================================================
-        // ИГРА 3: САМОЛЁТИК (AVIA MASTERS)
+        // ИГРА 3: САМОЛЁТИК AVIA MASTERS (КАК НА ВИДЕО)
         // ============================================================
         let planeBet = 10;
         let planeFlying = false;
+        let aviaSpeedFactor = 1.0;
         const pCanvas = document.getElementById('planeCanvas');
         const pCtx = pCanvas.getContext('2d');
 
         function selectPlaneBet(amount, btn) {
             if (planeFlying) return;
             planeBet = amount;
+            document.getElementById('aviaHudBet').innerText = amount;
             btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            drawAviaIdle();
+            haptic('light');
+        }
+
+        function setAviaSpeed(factor, btn) {
+            aviaSpeedFactor = factor;
+            btn.parentElement.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             haptic('light');
         }
 
-        function drawOceanAndCarrier(planeX, planeY, items, hitPopups) {
+        // Отрисовка детализированного красно-жёлтого биплана с пропеллером и дымом
+        function drawRedBiplane(ctx, x, y, angle, propTick, isDamaged, currentAmount) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Сумма текущего выигрыша летит прямо над самолётом как на видео!
+            ctx.fillStyle = '#fde68a';
+            ctx.font = '900 13px Montserrat';
+            ctx.textAlign = 'center';
+            ctx.shadowColor = 'rgba(0,0,0,0.85)';
+            ctx.shadowBlur = 6;
+            ctx.fillText(`${currentAmount} ⭐️`, 0, -24);
+            ctx.shadowBlur = 0;
+
+            ctx.rotate(angle);
+
+            // Хвостовое оперение
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.moveTo(-22, -2);
+            ctx.lineTo(-30, -11);
+            ctx.lineTo(-26, 2);
+            ctx.closePath();
+            ctx.fill();
+
+            // Фюзеляж (красный корпус с жёлтой полосой)
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 26, 7.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(-16, -2, 34, 3.5);
+
+            // Кабина пилота
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(-2, -6, 4.5, Math.PI, 0);
+            ctx.fill();
+
+            // Верхнее и нижнее крыло биплана
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.roundRect(1, -14, 13, 3.5, 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.roundRect(1, 5, 13, 3.5, 2);
+            ctx.fill();
+
+            // Стойки крыльев
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(4, -11); ctx.lineTo(4, 5);
+            ctx.moveTo(11, -11); ctx.lineTo(11, 5);
+            ctx.stroke();
+
+            // Носовой обтекатель и вращающийся пропеллер
+            ctx.fillStyle = '#b91c1c';
+            ctx.beginPath();
+            ctx.arc(25, 0, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            const propH = 4 + Math.abs(Math.sin(propTick * 0.8)) * 13;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(28, -propH);
+            ctx.lineTo(28, propH);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        // Отрисовка авианосца с разметкой палубы и надстройкой
+        function drawAircraftCarrier(ctx, x, y, width) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Надстройка-мостик авианосца
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(width * 0.58, -18, 22, 18);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(width * 0.61, -14, 14, 4);
+
+            // Корпус корабля
+            ctx.fillStyle = '#334155';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(width, 0);
+            ctx.lineTo(width - 12, 18);
+            ctx.lineTo(14, 18);
+            ctx.closePath();
+            ctx.fill();
+
+            // Взлётная палуба сверху
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(-4, -3, width + 8, 4);
+
+            // Пунктирная посадочная разметка
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([6, 5]);
+            ctx.beginPath();
+            ctx.moveTo(4, -1);
+            ctx.lineTo(width - 4, -1);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.restore();
+        }
+
+        // Отрисовка сияющей синей сферы с числом (1, 2, 5, 10) как на видео
+        function drawGlowingOrb(ctx, x, y, value, pulse) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            const r = 16 + Math.sin(pulse) * 1.5;
+            const grad = ctx.createRadialGradient(0, 0, 3, 0, 0, r + 6);
+            grad.addColorStop(0, '#60a5fa');
+            grad.addColorStop(0.65, 'rgba(37, 99, 235, 0.85)');
+            grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(0, 0, r + 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Лучики сияния
+            ctx.strokeStyle = 'rgba(147, 197, 253, 0.55)';
+            ctx.lineWidth = 1.2;
+            for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+                ctx.beginPath();
+                ctx.moveTo(Math.cos(a) * 11, Math.sin(a) * 11);
+                ctx.lineTo(Math.cos(a) * (r + 3), Math.sin(a) * (r + 3));
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 14px Montserrat';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(value, 0, 1);
+
+            ctx.restore();
+        }
+
+        // Отрисовка множителя (×2, ×3, ×4, ×5) и красной ракеты-опасности
+        function drawAviaMultiplier(ctx, x, y, label) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = '#38bdf8';
+            ctx.shadowBlur = 12;
+            ctx.font = '900 17px Montserrat';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, 0, 0);
+            ctx.restore();
+        }
+
+        function drawIncomingMissile(ctx, x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Огненный хвост ракеты вправо
+            const fl = 10 + Math.random() * 8;
+            ctx.fillStyle = '#fb923c';
+            ctx.beginPath();
+            ctx.moveTo(12, -3);
+            ctx.lineTo(12 + fl, 0);
+            ctx.lineTo(12, 3);
+            ctx.closePath();
+            ctx.fill();
+
+            // Корпус ракеты летит влево
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(-8, -3.5, 20, 7);
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.moveTo(-8, -3.5);
+            ctx.lineTo(-15, 0);
+            ctx.lineTo(-8, 3.5);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        let aviaClouds = [
+            { x: 60, y: 75, s: 1.0 },
+            { x: 210, y: 55, s: 0.8 },
+            { x: 310, y: 110, s: 1.15 }
+        ];
+
+        function drawAviaEnvironment(camX, waterY, startShipX, targetShipX, targetShipW) {
             pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
 
-            pCtx.fillStyle = '#0284c7';
-            pCtx.fillRect(0, 210, pCanvas.width, 35);
-
-            pCtx.fillStyle = '#334155';
-            pCtx.fillRect(10, 196, 65, 16);
-
-            pCtx.fillStyle = '#475569';
-            pCtx.fillRect(245, 194, 92, 18);
-            pCtx.fillStyle = '#fbbf24';
-            pCtx.fillRect(250, 194, 82, 3);
-
-            pCtx.font = 'bold 13px Montserrat';
-            for (let it of items) {
-                if (it.collected) continue;
-                pCtx.fillStyle = it.type === 'mine' ? 'rgba(239,68,68,0.25)' : 'rgba(16,185,129,0.25)';
+            // Плывущие облака в небе
+            pCtx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+            for (let cl of aviaClouds) {
+                const cx = ((cl.x - camX * 0.25) % 420 + 420) % 420 - 30;
                 pCtx.beginPath();
-                pCtx.arc(it.x, it.y, 16, 0, Math.PI * 2);
+                pCtx.arc(cx, cl.y, 18 * cl.s, 0, Math.PI * 2);
+                pCtx.arc(cx + 15 * cl.s, cl.y - 5 * cl.s, 22 * cl.s, 0, Math.PI * 2);
+                pCtx.arc(cx + 32 * cl.s, cl.y, 16 * cl.s, 0, Math.PI * 2);
                 pCtx.fill();
-
-                pCtx.fillStyle = it.type === 'mine' ? '#f87171' : '#fde68a';
-                pCtx.textAlign = 'center';
-                pCtx.fillText(it.label, it.x, it.y + 4);
             }
 
-            for (let pop of hitPopups) {
-                pCtx.fillStyle = pop.color;
-                pCtx.font = '900 14px Montserrat';
-                pCtx.fillText(pop.text, pop.x, pop.y);
+            // Океан внизу
+            const seaGrad = pCtx.createLinearGradient(0, waterY, 0, pCanvas.height);
+            seaGrad.addColorStop(0, '#0284c7');
+            seaGrad.addColorStop(1, '#0c4a6e');
+            pCtx.fillStyle = seaGrad;
+            pCtx.fillRect(0, waterY, pCanvas.width, pCanvas.height - waterY);
+
+            // Стартовый авианосец (уезжает влево при взлёте)
+            if (startShipX > -140) {
+                drawAircraftCarrier(pCtx, startShipX, waterY - 14, 115);
             }
 
-            pCtx.font = '26px Arial';
-            pCtx.textAlign = 'center';
-            pCtx.fillText('✈️', planeX, planeY);
+            // Финишный авианосец (подплывает справа в конце дистанции)
+            if (targetShipX < pCanvas.width + 60) {
+                drawAircraftCarrier(pCtx, targetShipX, waterY - 14, targetShipW);
+            }
         }
 
-        function drawPlaneIdle() {
-            drawOceanAndCarrier(42, 190, [], []);
+        function drawAviaIdle() {
+            const waterY = 205;
+            drawAviaEnvironment(0, waterY, 24, 999, 135);
+            drawRedBiplane(pCtx, 78, waterY - 22, 0, 0, false, planeBet);
+            document.getElementById('aviaAltVal').innerText = '3.8m';
+            document.getElementById('aviaDistVal').innerText = '0.0m';
+            document.getElementById('aviaMultVal').innerText = '×1.0';
         }
 
-        function startPlaneFlight() {
+        function startAviaFlight() {
             if (planeFlying) return;
             if (balance < planeBet) {
                 haptic('error');
@@ -2478,96 +2746,189 @@
 
             planeFlying = true;
             let roundBank = planeBet;
-            document.getElementById('planeBankVal').innerText = roundBank;
-            document.getElementById('planeStatusText').innerText = 'В ПОЛЁТЕ...';
-            document.body.classList.remove('win-flash', 'lose-flash');
+            let totalMult = 1.0;
+            let isDamaged = false;
 
+            document.getElementById('planeStatusText').innerText = 'ВЗЛЁТ С АВИАНОСЦА...';
+            document.body.classList.remove('win-flash', 'lose-flash');
             const btn = document.getElementById('planeBtn');
             btn.disabled = true;
 
-            const pool = [
-                { type: 'mult', label: 'x2', mult: 2, boost: -34 },
-                { type: 'plus', label: '+15', add: 15, boost: -22 },
-                { type: 'plus', label: '+25', add: 25, boost: -24 },
-                { type: 'mine', label: '💣-50%', cut: 0.5, boost: 36 },
-                { type: 'mine', label: '⚡-10', sub: 10, boost: 28 },
-                { type: 'mult', label: 'x3', mult: 3, boost: -38 }
-            ];
+            const waterY = 205;
+            const totalDistance = 330.0; // Дистанция как на видео (330m)
+            let dist = 0.0;
+            let planeScreenX = 85;
+            let planeY = waterY - 22;
+            let vy = -3.3; // Взлётная тяга
+            const gravity = 0.044;
+            let tick = 0;
 
-            let items = [];
-            for (let i = 0; i < 5; i++) {
-                const tpl = pool[Math.floor(Math.random() * pool.length)];
-                items.push({
-                    ...tpl,
-                    x: 95 + i * 44,
-                    y: 75 + Math.random() * 95,
-                    collected: false
-                });
+            // Генерируем трассу в небе: сияющие сферы (+1..+10), множители (×2..×5) и ракеты (/2)
+            let objects = [];
+            const orbVals = [1, 2, 5, 10];
+            const multVals = [2, 3, 4, 5];
+
+            for (let d = 32; d <= 295; d += 22) {
+                const roll = Math.random();
+                if (roll < 0.44) {
+                    const v = orbVals[Math.floor(Math.random() * orbVals.length)];
+                    objects.push({ kind: 'orb', dist: d, y: 45 + Math.random() * 115, val: v, hit: false });
+                } else if (roll < 0.72) {
+                    const m = multVals[Math.floor(Math.random() * multVals.length)];
+                    objects.push({ kind: 'mult', dist: d, y: 40 + Math.random() * 110, val: m, hit: false });
+                } else {
+                    objects.push({ kind: 'missile', dist: d, y: 55 + Math.random() * 115, hit: false, speedOffset: 0 });
+                }
             }
 
-            let px = 42;
-            let py = 185;
-            let vy = -(2.3 + Math.random() * 1.1);
-            const vx = 1.65;
-            const gravity = 0.036;
-            let popups = [];
+            let floatTexts = [];
+            let smokeParticles = [];
+            let explosionFlash = 0;
 
-            function flightStep() {
-                px += vx;
-                vy += gravity;
-                py += vy;
-                if (py < 35) { py = 35; vy = 0.5; }
+            function stepAvia() {
+                tick += 1;
+                const stepDist = 1.45 * aviaSpeedFactor;
+                dist += stepDist;
 
-                for (let it of items) {
-                    if (!it.collected && Math.hypot(px - it.x, py - it.y) < 24) {
-                        it.collected = true;
-                        vy = it.boost * 0.08;
+                // Плавное смещение самолёта ближе к центру экрана
+                if (planeScreenX < 145) planeScreenX += 0.6 * aviaSpeedFactor;
 
-                        if (it.type === 'mult') {
-                            roundBank = Math.floor(roundBank * it.mult);
-                            popups.push({ x: it.x, y: it.y - 10, text: it.label, color: '#34d399' });
-                            haptic('medium');
-                        } else if (it.type === 'plus') {
-                            roundBank += it.add;
-                            popups.push({ x: it.x, y: it.y - 10, text: it.label + '⭐️', color: '#fde68a' });
+                vy += gravity * aviaSpeedFactor;
+                planeY += vy * aviaSpeedFactor;
+                if (planeY < 32) { planeY = 32; vy = 0.4; }
+
+                // Координаты авианосцев
+                const startShipX = 24 - dist * 3.2;
+                const targetShipW = 140;
+                const targetShipX = planeScreenX + (totalDistance - dist) * 3.2 - 35;
+
+                drawAviaEnvironment(dist * 3.2, waterY, startShipX, targetShipX, targetShipW);
+
+                // Дым из двигателя если подбила ракета
+                if (isDamaged && tick % 3 === 0) {
+                    smokeParticles.push({ x: planeScreenX - 24, y: planeY, r: 5, alpha: 0.75 });
+                }
+                for (let i = smokeParticles.length - 1; i >= 0; i--) {
+                    let sm = smokeParticles[i];
+                    sm.x -= 1.8 * aviaSpeedFactor;
+                    sm.y -= 0.4;
+                    sm.r += 0.25;
+                    sm.alpha -= 0.025;
+                    if (sm.alpha <= 0) { smokeParticles.splice(i, 1); continue; }
+                    pCtx.fillStyle = `rgba(15, 23, 42, ${sm.alpha})`;
+                    pCtx.beginPath();
+                    pCtx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
+                    pCtx.fill();
+                }
+
+                // Отрисовка и проверка столкновений с объектами в небе
+                for (let obj of objects) {
+                    if (obj.hit) continue;
+                    if (obj.kind === 'missile') obj.speedOffset += 1.1 * aviaSpeedFactor;
+                    const ox = planeScreenX + (obj.dist - dist) * 3.2 - obj.speedOffset;
+                    if (ox < -30 || ox > pCanvas.width + 40) continue;
+
+                    if (obj.kind === 'orb') drawGlowingOrb(pCtx, ox, obj.y, obj.val, tick * 0.15);
+                    else if (obj.kind === 'mult') drawAviaMultiplier(pCtx, ox, obj.y, `×${obj.val}`);
+                    else if (obj.kind === 'missile') drawIncomingMissile(pCtx, ox, obj.y);
+
+                    // Проверка попадания в хитбокс самолёта
+                    if (Math.hypot(planeScreenX - ox, planeY - obj.y) < 23) {
+                        obj.hit = true;
+                        if (obj.kind === 'orb') {
+                            roundBank += obj.val;
+                            vy = -2.4; // Подбрасывает вверх
+                            floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `+${obj.val}`, color: '#4ade80', alpha: 1 });
                             haptic('light');
-                        } else if (it.type === 'mine') {
-                            roundBank = it.cut ? Math.floor(roundBank * it.cut) : Math.max(0, roundBank - it.sub);
-                            popups.push({ x: it.x, y: it.y - 10, text: it.label, color: '#f87171' });
+                        } else if (obj.kind === 'mult') {
+                            roundBank = Math.floor(roundBank * obj.val);
+                            totalMult = +(totalMult * obj.val).toFixed(1);
+                            vy = -2.9; // Сильный рывок вверх
+                            floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `×${obj.val}`, color: '#38bdf8', alpha: 1 });
+                            haptic('medium');
+                        } else if (obj.kind === 'missile') {
+                            roundBank = Math.max(1, Math.floor(roundBank / 2));
+                            isDamaged = true;
+                            vy = 2.6; // Сбивает самолёт вниз!
+                            explosionFlash = 14;
+                            floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `/2`, color: '#f87171', alpha: 1 });
                             haptic('error');
                         }
-                        document.getElementById('planeBankVal').innerText = roundBank;
                     }
                 }
 
-                drawOceanAndCarrier(px, py, items, popups);
+                // Вспышка взрыва при попадании ракеты
+                if (explosionFlash > 0) {
+                    pCtx.fillStyle = `rgba(251, 146, 60, ${explosionFlash / 16})`;
+                    pCtx.beginPath();
+                    pCtx.arc(planeScreenX, planeY, 32 - explosionFlash, 0, Math.PI * 2);
+                    pCtx.fill();
+                    explosionFlash--;
+                }
 
-                if (py >= 190 && px >= 245 && px <= 338) {
+                // Всплывающие +1, ×2, /2 над самолётом
+                for (let i = floatTexts.length - 1; i >= 0; i--) {
+                    let ft = floatTexts[i];
+                    ft.y -= 0.7;
+                    ft.alpha -= 0.025;
+                    if (ft.alpha <= 0) { floatTexts.splice(i, 1); continue; }
+                    pCtx.save();
+                    pCtx.globalAlpha = ft.alpha;
+                    pCtx.fillStyle = ft.color;
+                    pCtx.font = '900 15px Montserrat';
+                    pCtx.textAlign = 'center';
+                    pCtx.fillText(ft.text, ft.x, ft.y);
+                    pCtx.restore();
+                }
+
+                // Угол наклона носа самолёта по вертикальной скорости
+                const pitch = Math.max(-0.45, Math.min(0.55, vy * 0.13));
+                drawRedBiplane(pCtx, planeScreenX, planeY, pitch, tick, isDamaged, roundBank);
+
+                // Обновление нижней телеметрии как на видео
+                const altMeters = Math.max(0, ((waterY - 18 - planeY) * 0.35)).toFixed(1);
+                document.getElementById('aviaAltVal').innerText = altMeters + 'm';
+                document.getElementById('aviaDistVal').innerText = Math.min(totalDistance, dist).toFixed(1) + 'm';
+                document.getElementById('aviaMultVal').innerText = '×' + totalMult.toFixed(1);
+
+                // Проверка касания поверхности воды / палубы авианосца (planeY >= waterY - 18)
+                if (planeY >= waterY - 18) {
+                    const landedOnCarrier = (planeScreenX >= targetShipX - 10 && planeScreenX <= targetShipX + targetShipW + 10);
                     planeFlying = false;
                     btn.disabled = false;
-                    balance += roundBank;
-                    document.getElementById('planeStatusText').innerText = `🛬 ПОСАДКА! +${roundBank} ⭐️`;
-                    document.body.classList.add('win-flash');
-                    addLiveDrop(tgUser.first_name || 'You', roundBank, +(roundBank / planeBet).toFixed(1), true);
-                    haptic('success');
+
+                    if (landedOnCarrier) {
+                        balance += roundBank;
+                        document.getElementById('aviaAltVal').innerText = '0.0m';
+                        document.getElementById('planeStatusText').innerText = `🛬 ПОСАДКА! ВЫИГРЫШ +${roundBank} ⭐️`;
+                        document.body.classList.add('win-flash');
+                        addLiveDrop(displayName, roundBank, +(roundBank / planeBet).toFixed(1), true);
+                        haptic('success');
+                    } else {
+                        document.getElementById('aviaAltVal').innerText = '0.0m';
+                        document.getElementById('planeStatusText').innerText = '🌊 НЕ ДОЛЕТЕЛ ДО АВИАНОСЦА!';
+                        document.body.classList.add('lose-flash');
+                        haptic('error');
+                    }
                     updateUI(true);
                     return;
                 }
 
-                if (py >= 208 || px > 348) {
+                // Если перелетел авианосец и улетел дальше в океан
+                if (dist > totalDistance + 55) {
                     planeFlying = false;
                     btn.disabled = false;
-                    document.getElementById('planeStatusText').innerText = '🌊 УПАЛ В ВОДУ! СТАВКА СГОРЕЛА';
+                    document.getElementById('planeStatusText').innerText = '🌊 ПЕРЕЛЁТ! УПАЛ В ВОДУ';
                     document.body.classList.add('lose-flash');
                     haptic('error');
                     updateUI(true);
                     return;
                 }
 
-                requestAnimationFrame(flightStep);
+                requestAnimationFrame(stepAvia);
             }
 
-            requestAnimationFrame(flightStep);
+            requestAnimationFrame(stepAvia);
         }
 
         // --- LIVE-ЛЕНТА ---
