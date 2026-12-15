@@ -2467,7 +2467,7 @@
         }
 
         // ============================================================
-        // ИГРА 3: САМОЛЁТИК AVIA MASTERS (Сбалансированные плюсы, ×2 и ракеты)
+        // ИГРА 3: САМОЛЁТИК AVIA MASTERS
         // ============================================================
         let planeBet = 10;
         let planeFlying = false;
@@ -2492,10 +2492,11 @@
             haptic('light');
         }
 
-        function drawRedBiplane(ctx, x, y, angle, propTick, isDamaged, currentAmount) {
+        function drawRedBiplane(ctx, x, y, angle, propTick, currentAmount) {
             ctx.save();
             ctx.translate(x, y);
 
+            // Баланс над самолётом всегда горизонтально
             ctx.fillStyle = '#fde68a';
             ctx.font = '900 14px Montserrat';
             ctx.textAlign = 'center';
@@ -2506,6 +2507,7 @@
 
             ctx.rotate(angle);
 
+            // Хвост
             ctx.fillStyle = '#dc2626';
             ctx.beginPath();
             ctx.moveTo(-22, -2);
@@ -2514,19 +2516,23 @@
             ctx.closePath();
             ctx.fill();
 
+            // Фюзеляж
             ctx.fillStyle = '#ef4444';
             ctx.beginPath();
             ctx.ellipse(0, 0, 26, 7.5, 0, 0, Math.PI * 2);
             ctx.fill();
 
+            // Жёлтая полоса
             ctx.fillStyle = '#facc15';
             ctx.fillRect(-16, -2, 34, 3.5);
 
+            // Кабина
             ctx.fillStyle = '#0f172a';
             ctx.beginPath();
             ctx.arc(-2, -6, 4.5, Math.PI, 0);
             ctx.fill();
 
+            // Крылья биплана
             ctx.fillStyle = '#facc15';
             ctx.beginPath();
             ctx.roundRect(1, -14, 13, 3.5, 2);
@@ -2535,6 +2541,7 @@
             ctx.roundRect(1, 5, 13, 3.5, 2);
             ctx.fill();
 
+            // Стойки крыльев
             ctx.strokeStyle = '#cbd5e1';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
@@ -2542,11 +2549,13 @@
             ctx.moveTo(11, -11); ctx.lineTo(11, 5);
             ctx.stroke();
 
+            // Кок винта
             ctx.fillStyle = '#b91c1c';
             ctx.beginPath();
             ctx.arc(25, 0, 4.5, 0, Math.PI * 2);
             ctx.fill();
 
+            // Пропеллер
             const propH = 4 + Math.abs(Math.sin(propTick * 0.8)) * 13;
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
             ctx.lineWidth = 2.2;
@@ -2558,15 +2567,18 @@
             ctx.restore();
         }
 
-        function drawAircraftCarrier(ctx, x, y, width) {
+        // y — это верхняя плоскость палубы авианосца
+        function drawAircraftCarrier(ctx, x, deckY, width) {
             ctx.save();
-            ctx.translate(x, y);
+            ctx.translate(x, deckY);
 
+            // Надстройка авианосца
             ctx.fillStyle = '#475569';
             ctx.fillRect(width * 0.58, -18, 22, 18);
             ctx.fillStyle = '#38bdf8';
             ctx.fillRect(width * 0.61, -14, 14, 4);
 
+            // Корпус корабля уходит вниз в воду (от 0 до +18)
             ctx.fillStyle = '#334155';
             ctx.beginPath();
             ctx.moveTo(0, 0);
@@ -2576,9 +2588,11 @@
             ctx.closePath();
             ctx.fill();
 
+            // Полотно палубы
             ctx.fillStyle = '#1e293b';
             ctx.fillRect(-4, -3, width + 8, 4);
 
+            // Разметка палубы
             ctx.strokeStyle = '#fbbf24';
             ctx.lineWidth = 1.5;
             ctx.setLineDash([6, 5]);
@@ -2598,14 +2612,14 @@
             const r = 18 + Math.sin(pulse) * 1.8;
             const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, r + 9);
             grad.addColorStop(0, '#93c5fd');
-            grad.addColorStop(0.6, 'rgba(37, 99, 235, 0.92)');
+            grad.addColorStop(0.6, 'rgba(37, 99, 235, 0.95)');
             grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
             ctx.fillStyle = grad;
             ctx.beginPath();
             ctx.arc(0, 0, r + 9, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.strokeStyle = 'rgba(186, 230, 253, 0.8)';
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.85)';
             ctx.lineWidth = 1.4;
             for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
                 ctx.beginPath();
@@ -2629,7 +2643,7 @@
 
             const r = 20 + Math.sin(pulse) * 1.8;
             const grad = ctx.createRadialGradient(0, 0, 3, 0, 0, r + 8);
-            grad.addColorStop(0, 'rgba(251, 191, 36, 0.6)');
+            grad.addColorStop(0, 'rgba(251, 191, 36, 0.7)');
             grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
             ctx.fillStyle = grad;
             ctx.beginPath();
@@ -2639,7 +2653,7 @@
             ctx.fillStyle = '#fde047';
             ctx.shadowColor = '#f59e0b';
             ctx.shadowBlur = 14;
-            ctx.font = '900 19px Montserrat';
+            ctx.font = '900 20px Montserrat';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(label, 0, 0);
@@ -2697,21 +2711,23 @@
             pCtx.fillStyle = seaGrad;
             pCtx.fillRect(0, waterY, pCanvas.width, pCanvas.height - waterY);
 
+            const deckY = waterY - 14;
             if (startShipX > -140) {
-                drawAircraftCarrier(pCtx, startShipX, waterY - 14, 115);
+                drawAircraftCarrier(pCtx, startShipX, deckY, 115);
             }
-
             if (targetShipX < pCanvas.width + 60) {
-                drawAircraftCarrier(pCtx, targetShipX, waterY - 14, targetShipW);
+                drawAircraftCarrier(pCtx, targetShipX, deckY, targetShipW);
             }
         }
 
         function drawAviaIdle() {
             const waterY = 205;
+            const deckY = waterY - 14;
             drawAviaEnvironment(0, waterY, 24, 999, 155);
-            drawRedBiplane(pCtx, 78, waterY - 22, 0, 0, false, planeBet);
+            // Стоит ровно горизонтально (angle = 0) на палубе (deckY - 10)
+            drawRedBiplane(pCtx, 78, deckY - 10, 0, 0, planeBet);
             document.getElementById('aviaHudBet').innerText = planeBet;
-            document.getElementById('aviaAltVal').innerText = '3.8m';
+            document.getElementById('aviaAltVal').innerText = '0.0m';
             document.getElementById('aviaDistVal').innerText = '0.0m';
             document.getElementById('aviaMultVal').innerText = '×1.0';
         }
@@ -2741,41 +2757,39 @@
             btn.disabled = true;
 
             const waterY = 205;
+            const deckY = waterY - 14;
             const totalDistance = 300.0;
             let dist = 0.0;
             let planeScreenX = 85;
-            let planeY = waterY - 22;
-            let vy = -2.65; // Средний взлёт: самолёт идёт ровно по эшелону бонусов (y = 55..135)
-            const gravity = 0.036;
+            let planeY = deckY - 10;
+            let vy = -2.9; // Уверенный отрыв с палубы
+            const gravity = 0.036; // Реалистичное снижение без прыжков от воды
             let tick = 0;
 
-            // Генерируем объекты прямо на уровне полёта самолёта (y = 48..135)
+            // Спавним сферы (+⭐️), иксы (×2..×5) и ракеты на пути полёта
             let objects = [];
             const orbVals = [2, 5, 10, 15, 25];
             const multVals = [2, 3, 4, 5];
             let missileCount = 0;
 
-            for (let d = 22; d <= 265; d += 18) {
+            // 14 бонусных точек вдоль всей трассы (шаг 18м)
+            for (let d = 18; d <= 265; d += 18) {
                 const roll = Math.random();
-                if (roll < 0.48) {
+                if (roll < 0.52) {
                     const v = orbVals[Math.floor(Math.random() * orbVals.length)];
-                    objects.push({ kind: 'orb', dist: d, y: 48 + Math.random() * 82, val: v, hit: false });
-                } else if (roll < 0.80 || missileCount >= 3) {
+                    objects.push({ kind: 'orb', dist: d, y: 65 + Math.random() * 90, val: v, hit: false });
+                } else if (roll < 0.84 || missileCount >= 2) {
                     const m = multVals[Math.floor(Math.random() * multVals.length)];
-                    objects.push({ kind: 'mult', dist: d, y: 46 + Math.random() * 78, val: m, hit: false });
+                    objects.push({ kind: 'mult', dist: d, y: 60 + Math.random() * 85, val: m, hit: false });
                 } else {
                     missileCount++;
-                    objects.push({ kind: 'missile', dist: d, y: 55 + Math.random() * 80, hit: false, speedOffset: 0 });
+                    objects.push({ kind: 'missile', dist: d, y: 70 + Math.random() * 85, hit: false, speedOffset: 0 });
                 }
             }
 
-            // Гарантируем, что на трассе всегда есть хотя бы один ×2 и одна сфера +⭐️ в зоне видимости
-            if (!objects.some(o => o.kind === 'mult')) {
-                objects[3] = { kind: 'mult', dist: 76, y: 78, val: 2, hit: false };
-            }
-            if (!objects.some(o => o.kind === 'orb')) {
-                objects[1] = { kind: 'orb', dist: 40, y: 92, val: 5, hit: false };
-            }
+            // Первые два бонуса всегда близко к траектории взлёта, чтобы сразу подхватывать высоту
+            objects[0] = { kind: 'orb', dist: 20, y: 122, val: orbVals[Math.floor(Math.random() * 3)], hit: false };
+            objects[2] = { kind: 'mult', dist: 54, y: 105, val: 2, hit: false };
 
             let floatTexts = [];
             let smokeParticles = [];
@@ -2786,23 +2800,18 @@
                 const stepDist = 1.55 * aviaSpeedFactor;
                 dist += stepDist;
 
-                if (planeScreenX < 145) planeScreenX += 0.65 * aviaSpeedFactor;
+                if (planeScreenX < 140) planeScreenX += 0.65 * aviaSpeedFactor;
 
+                // Чистая физика: падает вниз под действием гравитации, взлетает ТОЛЬКО от +монеток и ×иксов
                 vy += gravity * aviaSpeedFactor;
                 planeY += vy * aviaSpeedFactor;
 
-                // Не даём улететь выше видимых бонусов (минимум y = 44px)
-                if (planeY < 44) { planeY = 44; vy = 0.55; }
-
-                // Мягкий подхват над водой, но с шансом упасть если сбила ракета в конце
-                if (dist < totalDistance - 45 && planeY > waterY - 30 && vy > 0) {
-                    vy = -1.75;
-                }
+                // Ограничение верхнего потолка
+                if (planeY < 42) { planeY = 42; vy = 0.4; }
 
                 const startShipX = 24 - dist * 3.2;
-                // Ширина авианосца слегка варьируется (135..170), чтобы был живой баланс побед и падений
-                const targetShipW = 152;
-                const targetShipX = planeScreenX + (totalDistance - dist) * 3.2 - 42;
+                const targetShipW = 165;
+                const targetShipX = planeScreenX + (totalDistance - dist) * 3.2 - 50;
 
                 drawAviaEnvironment(dist * 3.2, waterY, startShipX, targetShipX, targetShipW);
 
@@ -2824,35 +2833,35 @@
 
                 for (let obj of objects) {
                     if (obj.hit) continue;
-                    if (obj.kind === 'missile') obj.speedOffset += 0.75 * aviaSpeedFactor;
+                    if (obj.kind === 'missile') obj.speedOffset += 0.65 * aviaSpeedFactor;
                     const ox = planeScreenX + (obj.dist - dist) * 3.2 - obj.speedOffset;
-                    if (ox < -30 || ox > pCanvas.width + 40) continue;
+                    if (ox < -35 || ox > pCanvas.width + 45) continue;
 
                     if (obj.kind === 'orb') drawGlowingOrb(pCtx, ox, obj.y, obj.val, tick * 0.15);
                     else if (obj.kind === 'mult') drawAviaMultiplier(pCtx, ox, obj.y, `×${obj.val}`, tick * 0.15);
                     else if (obj.kind === 'missile') drawIncomingMissile(pCtx, ox, obj.y);
 
-                    // Щедрый радиус подбора для плюсов и множителей (36px), точный для ракет (20px)
-                    const hitRadius = obj.kind === 'missile' ? 20 : 36;
+                    // Подбор плюсов и иксов даёт импульс набора высоты
+                    const hitRadius = obj.kind === 'missile' ? 19 : 34;
                     if (Math.hypot(planeScreenX - ox, planeY - obj.y) < hitRadius) {
                         obj.hit = true;
                         if (obj.kind === 'orb') {
                             roundBank += obj.val;
-                            vy = -1.95;
+                            vy = -2.35; // Взлёт от +монетки
                             document.getElementById('aviaHudBet').innerText = roundBank;
                             floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `+${obj.val} ⭐️`, color: '#4ade80', alpha: 1 });
                             haptic('light');
                         } else if (obj.kind === 'mult') {
                             roundBank = Math.floor(roundBank * obj.val);
                             totalMult = +(totalMult * obj.val).toFixed(1);
-                            vy = -2.25;
+                            vy = -2.65; // Сильный подъём от ×икса
                             document.getElementById('aviaHudBet').innerText = roundBank;
                             floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `×${obj.val}`, color: '#fde047', alpha: 1 });
                             haptic('medium');
                         } else if (obj.kind === 'missile') {
                             roundBank = Math.max(1, Math.floor(roundBank / 2));
                             isDamaged = true;
-                            vy = 2.1;
+                            vy = 1.95; // Ракетный удар тянет вниз
                             explosionFlash = 14;
                             document.getElementById('aviaHudBet').innerText = roundBank;
                             floatTexts.push({ x: planeScreenX, y: planeY - 38, text: `/2`, color: '#f87171', alpha: 1 });
@@ -2883,41 +2892,51 @@
                     pCtx.restore();
                 }
 
-                const pitch = Math.max(-0.42, Math.min(0.48, vy * 0.12));
-                drawRedBiplane(pCtx, planeScreenX, planeY, pitch, tick, isDamaged, roundBank);
-
-                const altMeters = Math.max(0, ((waterY - 18 - planeY) * 0.35)).toFixed(1);
+                const altMeters = Math.max(0, ((deckY - 10 - planeY) * 0.35)).toFixed(1);
                 document.getElementById('aviaAltVal').innerText = altMeters + 'm';
                 document.getElementById('aviaDistVal').innerText = Math.min(totalDistance, dist).toFixed(1) + 'm';
                 document.getElementById('aviaMultVal').innerText = '×' + totalMult.toFixed(1);
 
-                // Плавное снижение на посадку в конце маршрута
-                if (dist >= totalDistance - 28 && planeY < waterY - 18 && vy < 1.3) {
-                    vy += 0.085 * aviaSpeedFactor;
-                }
+                // Проверяем, находится ли самолёт над палубой финишного авианосца
+                const overTargetDeck = (planeScreenX >= targetShipX - 8 && planeScreenX <= targetShipX + targetShipW + 8);
+                const overStartDeck = (dist < 18 && planeScreenX >= startShipX && planeScreenX <= startShipX + 115);
 
-                if (planeY >= waterY - 18) {
-                    const landedOnCarrier = (planeScreenX >= targetShipX - 16 && planeScreenX <= targetShipX + targetShipW + 16);
+                // 1. Посадка на палубу финишного авианосца (самолёт встаёт РОВНО горизонтально, angle = 0)
+                if (overTargetDeck && planeY >= deckY - 10) {
                     planeFlying = false;
                     btn.disabled = false;
 
-                    if (landedOnCarrier) {
-                        balance += roundBank;
-                        document.getElementById('aviaAltVal').innerText = '0.0m';
-                        document.getElementById('planeStatusText').innerText = `🛬 ПОСАДКА! ВЫИГРЫШ +${roundBank} ⭐️`;
-                        document.body.classList.add('win-flash');
-                        addLiveDrop(displayName, roundBank, +(roundBank / planeBet).toFixed(1), true);
-                        haptic('success');
-                    } else {
-                        document.getElementById('aviaAltVal').innerText = '0.0m';
-                        document.getElementById('planeStatusText').innerText = '🌊 НЕ ДОЛЕТЕЛ ДО АВИАНОСЦА!';
-                        document.body.classList.add('lose-flash');
-                        haptic('error');
-                    }
+                    // Перерисовываем финальный кадр с идеально ровным самолётом на палубе
+                    drawAviaEnvironment(dist * 3.2, waterY, startShipX, targetShipX, targetShipW);
+                    drawRedBiplane(pCtx, planeScreenX, deckY - 10, 0, tick, roundBank);
+
+                    balance += roundBank;
+                    document.getElementById('aviaAltVal').innerText = '0.0m';
+                    document.getElementById('planeStatusText').innerText = `🛬 ПОСАДКА! ВЫИГРЫШ +${roundBank} ⭐️`;
+                    document.body.classList.add('win-flash');
+                    addLiveDrop(displayName, roundBank, +(roundBank / planeBet).toFixed(1), true);
+                    haptic('success');
                     updateUI(true);
                     return;
                 }
 
+                // 2. Падение в воду (если не над палубой и коснулся воды)
+                if (!overStartDeck && !overTargetDeck && planeY >= waterY - 8) {
+                    planeFlying = false;
+                    btn.disabled = false;
+
+                    const pitch = Math.max(-0.42, Math.min(0.48, vy * 0.12));
+                    drawRedBiplane(pCtx, planeScreenX, waterY - 6, pitch, tick, roundBank);
+
+                    document.getElementById('aviaAltVal').innerText = '0.0m';
+                    document.getElementById('planeStatusText').innerText = '🌊 УПАЛ В ВОДУ!';
+                    document.body.classList.add('lose-flash');
+                    haptic('error');
+                    updateUI(true);
+                    return;
+                }
+
+                // 3. Перелёт за авианосец
                 if (dist > totalDistance + 55) {
                     planeFlying = false;
                     btn.disabled = false;
@@ -2927,6 +2946,9 @@
                     updateUI(true);
                     return;
                 }
+
+                const pitch = Math.max(-0.42, Math.min(0.45, vy * 0.11));
+                drawRedBiplane(pCtx, planeScreenX, planeY, pitch, tick, roundBank);
 
                 requestAnimationFrame(stepAvia);
             }
