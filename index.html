@@ -53,6 +53,15 @@
             pointer-events: none;
         }
 
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 95;
+            pointer-events: none;
+        }
+
         #fxParticleCanvas {
             position: fixed;
             inset: 0;
@@ -148,14 +157,16 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             margin-bottom: 14px;
             padding: 8px 12px;
             border-radius: 18px;
         }
-        .mini-brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+        .mini-brand { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
         .mini-brand-badge {
             width: 34px;
             height: 34px;
+            flex-shrink: 0;
             border-radius: 11px;
             background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(34, 211, 238, 0.25));
             border: 1px solid rgba(192, 132, 252, 0.4);
@@ -165,6 +176,37 @@
         }
         .mini-brand-name { font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 900; letter-spacing: 0.5px; }
         .mini-brand-tag { font-size: 9px; color: var(--neon-cyan); font-weight: 700; letter-spacing: 0.8px; }
+
+        .hud-right-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .snow-hud-btn {
+            height: 36px;
+            padding: 0 9px;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            background: rgba(14, 26, 52, 0.82);
+            color: #bae6fd;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+            transition: transform 0.14s ease, opacity 0.18s ease, border-color 0.18s ease;
+        }
+        .snow-hud-btn:active { transform: scale(0.94); }
+        .snow-hud-btn.off {
+            opacity: 0.55;
+            border-color: rgba(148, 163, 184, 0.25);
+            color: var(--text-muted);
+            box-shadow: none;
+        }
 
         .balance-box {
             display: flex;
@@ -859,6 +901,7 @@
     </svg>
 
     <canvas id="spaceBgCanvas"></canvas>
+    <canvas id="snowCanvas"></canvas>
     <canvas id="fxParticleCanvas"></canvas>
     <div class="lose-vignette" id="loseVignette"></div>
     <div class="win-vignette" id="winVignette"></div>
@@ -880,10 +923,13 @@
                 <div class="mini-brand-tag">COSMIC EDITION</div>
             </div>
         </div>
-        <div class="balance-box" onclick="openTopupModal()">
-            <svg class="star-3d-svg"><use href="#icon-star-3d"/></svg>
-            <span class="balance-amount" id="balanceDisplay">100</span>
-            <button class="topup-glow-btn" title="Пополнить">+</button>
+        <div class="hud-right-group">
+            <button type="button" class="snow-hud-btn" id="snowToggleBtn" onclick="toggleSnow()" title="Включить или выключить снег">❄️ ВКЛ</button>
+            <div class="balance-box" onclick="openTopupModal()">
+                <svg class="star-3d-svg"><use href="#icon-star-3d"/></svg>
+                <span class="balance-amount" id="balanceDisplay">100</span>
+                <button class="topup-glow-btn" title="Пополнить">+</button>
+            </div>
         </div>
     </div>
 
@@ -1207,22 +1253,64 @@
         }, 1050);
 
         // ============================================================
-        // КОСМИЧЕСКИЙ ФОН И ЗОЛОТЫЕ ЧАСТИЦЫ
+        // КОСМИЧЕСКИЙ ФОН, СНЕГ В HUD И ЗОЛОТЫЕ ЧАСТИЦЫ
         // ============================================================
         const spaceCanvas = document.getElementById('spaceBgCanvas');
         const spCtx = spaceCanvas.getContext('2d');
+        const snowCanvas = document.getElementById('snowCanvas');
+        const snowCtx = snowCanvas.getContext('2d');
         const fxCanvas = document.getElementById('fxParticleCanvas');
         const fxCtx = fxCanvas.getContext('2d');
         let spaceStars = [];
+        let snowFlakes = [];
+        let snowEnabled = localStorage.getItem('stars_snow_enabled') !== '0';
+
+        function buildSnowFlakes() {
+            const count = Math.min(80, Math.max(30, Math.floor((snowCanvas.width * snowCanvas.height) / 13500)));
+            snowFlakes = Array.from({ length: count }, () => ({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: 1.2 + Math.random() * 2.5,
+                vy: 0.65 + Math.random() * 1.35,
+                vx: -0.3 + Math.random() * 0.6,
+                drift: Math.random() * Math.PI * 2,
+                driftSpeed: 0.01 + Math.random() * 0.02,
+                alpha: 0.35 + Math.random() * 0.55
+            }));
+        }
+
+        function updateSnowHudUI() {
+            const btn = document.getElementById('snowToggleBtn');
+            if (btn) {
+                btn.innerText = snowEnabled ? '❄️ ВКЛ' : '❄️ ВЫКЛ';
+                btn.classList.toggle('off', !snowEnabled);
+            }
+            snowCanvas.style.display = snowEnabled ? 'block' : 'none';
+            if (!snowEnabled) {
+                snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            }
+        }
+
+        function toggleSnow() {
+            snowEnabled = !snowEnabled;
+            localStorage.setItem('stars_snow_enabled', snowEnabled ? '1' : '0');
+            if (snowEnabled && snowFlakes.length === 0) buildSnowFlakes();
+            updateSnowHudUI();
+            haptic('light');
+        }
 
         function resizeCanvases() {
             spaceCanvas.width = window.innerWidth;
             spaceCanvas.height = window.innerHeight;
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
             fxCanvas.width = window.innerWidth;
             fxCanvas.height = window.innerHeight;
+            buildSnowFlakes();
         }
         window.addEventListener('resize', resizeCanvases);
         resizeCanvases();
+        updateSnowHudUI();
 
         for (let i = 0; i < 65; i++) {
             spaceStars.push({
@@ -1281,6 +1369,27 @@
                 spCtx.fill();
             }
             spCtx.globalAlpha = 1;
+
+            if (snowEnabled) {
+                snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+                for (let f of snowFlakes) {
+                    f.drift += f.driftSpeed;
+                    f.x += f.vx + Math.sin(f.drift) * 0.35;
+                    f.y += f.vy;
+
+                    if (f.y > snowCanvas.height + 8) {
+                        f.y = -8;
+                        f.x = Math.random() * snowCanvas.width;
+                    }
+                    if (f.x > snowCanvas.width + 8) f.x = -8;
+                    if (f.x < -8) f.x = snowCanvas.width + 8;
+
+                    snowCtx.beginPath();
+                    snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    snowCtx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`;
+                    snowCtx.fill();
+                }
+            }
 
             fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
             for (let i = goldParticles.length - 1; i >= 0; i--) {
