@@ -118,11 +118,33 @@
             filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.55));
         }
         .star-3d-svg.sm { width: 14px; height: 14px; }
-        .star-3d-svg.lg { width: 28px; height: 28px; }
         .star-3d-svg.hero {
             width: 74px;
             height: 74px;
             filter: drop-shadow(0 0 24px rgba(251, 191, 36, 0.8)) drop-shadow(0 6px 14px rgba(168, 85, 247, 0.45));
+        }
+
+        .gift-tg-art {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 6px auto;
+            border-radius: 14px;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.14), rgba(15, 23, 42, 0.35));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .gift-card.selected .gift-tg-art {
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+            border-color: rgba(34, 211, 238, 0.45);
+        }
+        .gift-tg-art svg {
+            width: 40px;
+            height: 40px;
+            display: block;
         }
 
         #splashScreen {
@@ -798,8 +820,6 @@
                 0 0 22px rgba(34, 211, 238, 0.45),
                 inset 0 0 14px rgba(168, 85, 247, 0.35);
         }
-        .gift-emoji { font-size: 30px; margin-bottom: 4px; display: inline-block; transition: transform 0.25s ease; }
-        .gift-card.selected .gift-emoji { transform: scale(1.18); filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.8)); }
         .gift-name { font-size: 11px; font-weight: 800; margin-bottom: 5px; }
         .gift-price-tag {
             display: inline-flex;
@@ -1162,39 +1182,94 @@
             <span style="color:var(--neon-gold); font-size:10px;">НАЖМИ ДЛЯ ВЫБОРА</span>
         </div>
         <div class="gifts-grid" id="giftsGrid">
-            <div class="gift-card selected" onclick="selectGiftCard(this, 'Мишка 🧸', 15)">
-                <div class="gift-emoji">🧸</div>
+            <div class="gift-card selected" onclick="selectGiftCard(this, 'Мишка', 15)">
+                <div class="gift-tg-art">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="19" cy="19" r="7.5" fill="#C47A36"/>
+                        <circle cx="45" cy="19" r="7.5" fill="#C47A36"/>
+                        <circle cx="19" cy="19" r="4" fill="#E8A868"/>
+                        <circle cx="45" cy="19" r="4" fill="#E8A868"/>
+                        <ellipse cx="32" cy="44" rx="14.5" ry="13" fill="#B86B2B"/>
+                        <ellipse cx="32" cy="45" rx="8.5" ry="8" fill="#F3C68F"/>
+                        <circle cx="32" cy="27" r="14.5" fill="#C47A36"/>
+                        <ellipse cx="32" cy="31" rx="6.2" ry="4.8" fill="#F7D5A8"/>
+                        <circle cx="27" cy="25" r="2" fill="#1E1B4B"/>
+                        <circle cx="37" cy="25" r="2" fill="#1E1B4B"/>
+                        <ellipse cx="32" cy="29.5" rx="2.8" ry="1.9" fill="#3B1D0A"/>
+                        <path d="M24 38.5 Q32 42 40 38.5" stroke="#EF4444" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
                 <div class="gift-name">Мишка</div>
                 <div class="gift-price-tag">15 ⭐️</div>
             </div>
-            <div class="gift-card" onclick="selectGiftCard(this, 'Сердце 💝', 15)">
-                <div class="gift-emoji">💝</div>
+            <div class="gift-card" onclick="selectGiftCard(this, 'Сердце', 15)">
+                <div class="gift-tg-art">
+                    <svg viewBox="0 0 64 64">
+                        <path d="M32 53 C32 53 10 39 10 23 C10 15.5 15.8 10 22.8 10 C27.2 10 30.4 12.4 32 15.5 C33.6 12.4 36.8 10 41.2 10 C48.2 10 54 15.5 54 23 C54 39 32 53 32 53 Z" fill="#F43F5E"/>
+                        <ellipse cx="21" cy="18.5" rx="5" ry="2.8" transform="rotate(-30 21 18.5)" fill="#FDA4AF" opacity="0.7"/>
+                        <path d="M13 28.5 Q32 33.5 51 28.5" stroke="#FBBF24" stroke-width="4.2" fill="none"/>
+                        <circle cx="32" cy="29.5" r="3.4" fill="#FDE047"/>
+                    </svg>
+                </div>
                 <div class="gift-name">Сердце</div>
                 <div class="gift-price-tag">15 ⭐️</div>
             </div>
-            <div class="gift-card" onclick="selectGiftCard(this, 'Роза 🌹', 25)">
-                <div class="gift-emoji">🌹</div>
+            <div class="gift-card" onclick="selectGiftCard(this, 'Роза', 25)">
+                <div class="gift-tg-art">
+                    <svg viewBox="0 0 64 64">
+                        <path d="M32 33 L32 56" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M32 44 C22 41 17 45 19 51 C24 51 30 48 32 44 Z" fill="#059669"/>
+                        <path d="M32 41 C42 38 47 42 45 48 C40 48 34 45 32 41 Z" fill="#10B981"/>
+                        <path d="M18 18 C18 11 24 8 32 8 C40 8 46 11 46 18 C46 28 39 35 32 37 C25 35 18 28 18 18 Z" fill="#E11D48"/>
+                        <path d="M23 17 C23 13 27 11 32 11 C37 11 41 13 41 17 C41 23 36 28 32 30 C28 28 23 23 23 17 Z" fill="#FB7185" opacity="0.55"/>
+                    </svg>
+                </div>
                 <div class="gift-name">Роза</div>
                 <div class="gift-price-tag">25 ⭐️</div>
             </div>
-            <div class="gift-card" onclick="selectGiftCard(this, 'Торт 🎂', 50)">
-                <div class="gift-emoji">🎂</div>
+            <div class="gift-card" onclick="selectGiftCard(this, 'Торт', 50)">
+                <div class="gift-tg-art">
+                    <svg viewBox="0 0 64 64">
+                        <ellipse cx="32" cy="51" rx="21" ry="6" fill="#475569"/>
+                        <path d="M14 33 L14 48 C14 52 50 52 50 48 L50 33 Z" fill="#B45309"/>
+                        <path d="M14 33 Q19 40 24 34 Q29 41 34 34 Q39 41 44 34 Q48 39 50 33 L50 28 L14 28 Z" fill="#F472B6"/>
+                        <ellipse cx="32" cy="28" rx="18" ry="5" fill="#FBCFE8"/>
+                        <rect x="29.5" y="14" width="5" height="13" rx="2" fill="#38BDF8"/>
+                        <path d="M32 6 C34.5 9 35 12 32 14 C29 12 29.5 9 32 6 Z" fill="#FACC15"/>
+                    </svg>
+                </div>
                 <div class="gift-name">Торт</div>
                 <div class="gift-price-tag">50 ⭐️</div>
             </div>
-            <div class="gift-card" onclick="selectGiftCard(this, 'Ракета 🚀', 50)">
-                <div class="gift-emoji">🚀</div>
+            <div class="gift-card" onclick="selectGiftCard(this, 'Ракета', 50)">
+                <div class="gift-tg-art">
+                    <svg viewBox="0 0 64 64">
+                        <path d="M26 43 Q32 58 38 43 Z" fill="#F97316"/>
+                        <path d="M22 32 L12 43 L23 41 Z" fill="#8B5CF6"/>
+                        <path d="M42 32 L52 43 L41 41 Z" fill="#8B5CF6"/>
+                        <path d="M32 8 C40 16 41 29 38 42 L26 42 C23 29 24 16 32 8 Z" fill="#F1F5F9"/>
+                        <path d="M32 8 C37 13 39 18 39.5 22 L24.5 22 C25 18 27 13 32 8 Z" fill="#A855F7"/>
+                        <circle cx="32" cy="29" r="5" fill="#0EA5E9" stroke="#1E293B" stroke-width="1.5"/>
+                    </svg>
+                </div>
                 <div class="gift-name">Ракета</div>
                 <div class="gift-price-tag">50 ⭐️</div>
             </div>
-            <div class="gift-card" onclick="selectGiftCard(this, 'Алмаз 💎', 100)">
-                <div class="gift-emoji">💎</div>
+            <div class="gift-card" onclick="selectGiftCard(this, 'Алмаз', 100)">
+                <div class="gift-tg-art">
+                    <svg viewBox="0 0 64 64">
+                        <polygon points="18,14 46,14 55,25 32,54 9,25" fill="#2563EB"/>
+                        <polygon points="18,14 46,14 55,25 9,25" fill="#38BDF8"/>
+                        <polygon points="22,14 42,14 46,25 18,25" fill="#BAE6FD" opacity="0.65"/>
+                        <line x1="9" y1="25" x2="55" y2="25" stroke="#E0F2FE" stroke-width="1.4"/>
+                    </svg>
+                </div>
                 <div class="gift-name">Алмаз</div>
                 <div class="gift-price-tag">100 ⭐️</div>
             </div>
         </div>
         <button class="primary-action-btn" id="withdrawSelectedGiftBtn" onclick="confirmWithdrawSelectedGift()" style="margin-top:6px;">
-            ВЫВЕСТИ «МИШКА 🧸» ЗА 15 ⭐️
+            ВЫВЕСТИ «МИШКА» ЗА 15 ⭐️
         </button>
     </div>
 
@@ -1252,9 +1327,6 @@
             document.getElementById('splashScreen').classList.add('fade-out');
         }, 1050);
 
-        // ============================================================
-        // КОСМИЧЕСКИЙ ФОН, СНЕГ В HUD И ЗОЛОТЫЕ ЧАСТИЦЫ
-        // ============================================================
         const spaceCanvas = document.getElementById('spaceBgCanvas');
         const spCtx = spaceCanvas.getContext('2d');
         const snowCanvas = document.getElementById('snowCanvas');
@@ -1437,9 +1509,6 @@
             setTimeout(() => v.classList.remove('active'), 480);
         }
 
-        // ============================================================
-        // СОСТОЯНИЕ И СИНХРОНИЗАЦИЯ
-        // ============================================================
         let balance = parseInt(localStorage.getItem('stars_balance')) || 100;
         let totalTurnover = parseInt(localStorage.getItem('stars_turnover')) || 0;
         let totalDeposited = parseInt(localStorage.getItem('stars_deposited')) || 0;
@@ -1608,7 +1677,7 @@
             });
         }
 
-        let selectedGift = { name: 'Мишка 🧸', price: 15 };
+        let selectedGift = { name: 'Мишка', price: 15 };
         function selectGiftCard(el, name, price) {
             document.querySelectorAll('.gift-card').forEach(c => c.classList.remove('selected'));
             el.classList.add('selected');
@@ -1638,9 +1707,6 @@
             tg.showAlert(`🎁 Заявка на вывод «${name}» принята! Подарок скоро придёт в Telegram.`);
         }
 
-        // ============================================================
-        // ИГРА 1: АПГРЕЙД
-        // ============================================================
         let currentBet = 100;
         let currentMult = 2;
         let isFastSpin = false;
@@ -1856,9 +1922,6 @@
             requestAnimationFrame(animate);
         }
 
-        // ============================================================
-        // ИГРА 2: РАКЕТКА (ТОЛЬКО РЕАЛЬНЫЕ СТАВКИ И ИГРОКИ)
-        // ============================================================
         const rCanvas = document.getElementById('rocketCanvas');
         const rCtx = rCanvas.getContext('2d');
 
@@ -2292,9 +2355,6 @@
             requestAnimationFrame(runupEngineLoop);
         }
 
-        // ============================================================
-        // ЛЕНТА РЕАЛЬНЫХ СОБЫТИЙ
-        // ============================================================
         function addLiveDrop(user, amount, mult, isWin) {
             const feed = document.getElementById('liveFeed');
             const emptyStub = feed.querySelector('[data-empty]');
