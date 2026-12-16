@@ -367,7 +367,7 @@
         .tile-name { font-size: 15px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
         .tile-desc { font-size: 10px; color: #cbd5e1; font-weight: 600; margin-top: 2px; line-height: 1.25; }
 
-        /* GAME TOPBAR & CONTROLS */
+        /* GAME TOPBAR & ONLINE BADGE ABOVE GAME */
         .game-topbar {
             display: flex;
             align-items: center;
@@ -385,6 +385,22 @@
             font-weight: 800;
             cursor: pointer;
             box-shadow: 0 0 14px rgba(34, 211, 238, 0.12);
+        }
+        .game-top-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+        }
+        .game-online-mini {
+            font-size: 9px;
+            font-weight: 800;
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 1px 6px;
+            border-radius: 6px;
+            line-height: 1.2;
         }
 
         .controls-box {
@@ -470,7 +486,7 @@
             box-shadow: 0 6px 26px rgba(16, 185, 129, 0.52);
         }
 
-        /* UPGRADE + GREEN MAGIC CIRCLE */
+        /* UPGRADE + CLEAN GREEN MAGIC CIRCLE */
         .upgrade-stage-card {
             border-radius: 24px;
             padding: 14px 10px 16px 10px;
@@ -482,7 +498,7 @@
         }
         .upgrade-stage-card.magic-mode {
             background:
-                radial-gradient(circle at 50% 48%, rgba(16, 185, 129, 0.26), rgba(4, 120, 87, 0.12) 60%, transparent 78%),
+                radial-gradient(circle at 50% 48%, rgba(16, 185, 129, 0.24), rgba(4, 120, 87, 0.1) 62%, transparent 78%),
                 rgba(7, 22, 20, 0.78);
             border-color: rgba(52, 211, 153, 0.45);
             box-shadow: 0 10px 32px rgba(16, 185, 129, 0.22);
@@ -490,8 +506,8 @@
 
         .wheel-stage {
             position: relative;
-            width: 246px;
-            height: 246px;
+            width: 242px;
+            height: 242px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -499,8 +515,8 @@
         }
         .wheel-halo {
             position: absolute;
-            width: 214px;
-            height: 214px;
+            width: 212px;
+            height: 212px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, rgba(34, 211, 238, 0.1) 60%, transparent 72%);
             filter: blur(8px);
@@ -508,16 +524,15 @@
             transition: background 0.28s ease;
         }
         .upgrade-stage-card.magic-mode .wheel-halo {
-            background: radial-gradient(circle, rgba(52, 211, 153, 0.36) 0%, rgba(16, 185, 129, 0.16) 62%, transparent 75%);
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.34) 0%, rgba(16, 185, 129, 0.14) 62%, transparent 75%);
         }
 
         #wheelCanvas { position: relative; z-index: 2; }
 
-        /* ЗЕЛЁНЫЙ МАГИЧЕСКИЙ КРУГ (как на 1-м скрине) */
         .magic-green-circle-overlay {
             display: none;
             position: absolute;
-            inset: 6px;
+            inset: 14px;
             border-radius: 50%;
             z-index: 4;
             align-items: center;
@@ -527,48 +542,33 @@
         .upgrade-stage-card.magic-mode .magic-green-circle-overlay {
             display: flex;
         }
-        .magic-outer-ticks {
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: repeating-conic-gradient(
-                from 0deg,
-                rgba(110, 231, 183, 0.55) 0deg 1.2deg,
-                transparent 1.2deg 6deg
-            );
-            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
-            opacity: 0.72;
-        }
         .magic-emerald-ring {
             position: relative;
-            width: 210px;
-            height: 210px;
+            width: 204px;
+            height: 204px;
             border-radius: 50%;
             padding: 10px;
-            background: linear-gradient(160deg, #6ee7b7 0%, #10b981 48%, #047857 100%);
-            box-shadow: 0 0 28px rgba(16, 185, 129, 0.65), inset 0 0 14px rgba(255, 255, 255, 0.35);
+            background: linear-gradient(155deg, #6ee7b7 0%, #10b981 50%, #047857 100%);
+            box-shadow: 0 0 28px rgba(16, 185, 129, 0.62), inset 0 0 12px rgba(255, 255, 255, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.25s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1.15, 0.36, 1);
         }
-        .magic-emerald-ring.rolling {
-            animation: greenRingPulse 0.42s linear infinite;
+        .magic-emerald-ring.spinning {
+            animation: greenCircleRotate 0.48s linear infinite;
         }
-        @keyframes greenRingPulse {
-            0% { transform: rotate(0deg) scale(1.03); }
-            50% { transform: rotate(180deg) scale(1.07); }
-            100% { transform: rotate(360deg) scale(1.03); }
+        @keyframes greenCircleRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
         .magic-emerald-core {
             width: 100%;
             height: 100%;
             border-radius: 50%;
             background:
-                radial-gradient(circle at 38% 32%, rgba(52, 211, 153, 0.55) 0%, rgba(6, 95, 70, 0.72) 45%, rgba(4, 28, 22, 0.96) 85%),
-                radial-gradient(circle at 70% 72%, rgba(16, 185, 129, 0.45), transparent 65%);
-            box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.75);
+                radial-gradient(circle at 36% 30%, rgba(52, 211, 153, 0.52) 0%, rgba(6, 95, 70, 0.72) 48%, rgba(4, 28, 22, 0.96) 86%);
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.75);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -576,27 +576,13 @@
             text-align: center;
             padding: 10px;
         }
-        .magic-circle-q {
+        .magic-circle-stars-out {
             font-family: 'Orbitron', sans-serif;
-            font-size: 32px;
+            font-size: 28px;
             font-weight: 900;
-            color: #ecfdf5;
-            text-shadow: 0 0 16px rgba(110, 231, 183, 0.75);
-            line-height: 1.05;
-        }
-        .magic-circle-label {
-            font-size: 10px;
-            font-weight: 900;
-            color: #a7f3d0;
-            letter-spacing: 0.7px;
-            margin-top: 4px;
-            max-width: 138px;
-        }
-        .magic-circle-sub {
-            font-size: 9px;
-            font-weight: 700;
-            color: #6ee7b7;
-            margin-top: 2px;
+            color: #fef08a;
+            text-shadow: 0 0 16px rgba(250, 204, 21, 0.7);
+            line-height: 1.1;
         }
 
         .wheel-center-core {
@@ -869,7 +855,7 @@
         }
         .cf-result-screen.open { display: block; animation: bamPop 0.32s cubic-bezier(0.22, 1.35, 0.36, 1); }
 
-        /* 2. MINEFIELD — COSMIC MINES (СНИЗУ ВВЕРХ + КОЭФФИЦИЕНТЫ СПРАВА) */
+        /* 2. MINEFIELD — COSMIC MINES */
         .mines-hud-card {
             border-radius: 20px;
             padding: 11px 13px;
@@ -1205,22 +1191,22 @@
     <div id="view-upgrade" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
-            <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#38bdf8;" id="upgradeHeaderTitle">⚡ АПГРЕЙД</span>
+            <div class="game-top-right">
+                <span class="game-online-mini" data-game-online>ONLINE: 1</span>
+                <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#38bdf8;" id="upgradeHeaderTitle">⚡ АПГРЕЙД</span>
+            </div>
         </div>
 
         <div class="upgrade-stage-card glass-panel" id="upgradeStageCard">
             <div class="wheel-stage">
                 <div class="wheel-halo"></div>
-                <canvas id="wheelCanvas" width="246" height="246"></canvas>
+                <canvas id="wheelCanvas" width="242" height="242"></canvas>
 
-                <!-- Зелёный магический круг (активируется кнопкой «✨ МАГИЯ») -->
+                <!-- Чистый зелёный магический круг без лишних элементов вокруг -->
                 <div class="magic-green-circle-overlay" id="magicGreenCircleOverlay">
-                    <div class="magic-outer-ticks"></div>
                     <div class="magic-emerald-ring" id="magicEmeraldRing">
                         <div class="magic-emerald-core">
-                            <div class="magic-circle-q" id="magicCircleQ">?</div>
-                            <div class="magic-circle-label" id="magicCircleLabel">МАГИЯ · ВИЛКА</div>
-                            <div class="magic-circle-sub" id="magicCircleSub">Слив до 1 или выше</div>
+                            <div class="magic-circle-stars-out" id="magicCircleStarsOut">?</div>
                         </div>
                     </div>
                 </div>
@@ -1300,7 +1286,10 @@
     <div id="view-coinflip" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
-            <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#fde047;">🪙 COSMIC FLIP</span>
+            <div class="game-top-right">
+                <span class="game-online-mini" data-game-online>ONLINE: 1</span>
+                <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#fde047;">🪙 COSMIC FLIP</span>
+            </div>
         </div>
 
         <div class="cosmic-flip-stage" id="cosmicFlipStage">
@@ -1379,11 +1368,14 @@
         </div>
     </div>
 
-    <!-- 2. MINEFIELD — COSMIC MINES (СНИЗУ ВВЕРХ + КОЭФФИЦИЕНТЫ СПРАВА) -->
+    <!-- 2. MINEFIELD — COSMIC MINES -->
     <div id="view-mines" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
-            <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#38bdf8;">💣 COSMIC MINES</span>
+            <div class="game-top-right">
+                <span class="game-online-mini" data-game-online>ONLINE: 1</span>
+                <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#38bdf8;">💣 COSMIC MINES</span>
+            </div>
         </div>
 
         <div class="mines-hud-card">
@@ -1444,7 +1436,10 @@
     <div id="view-rocket" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
-            <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#c084fc;">🚀 РАКЕТКА</span>
+            <div class="game-top-right">
+                <span class="game-online-mini" data-game-online>ONLINE: 1</span>
+                <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#c084fc;">🚀 РАКЕТКА</span>
+            </div>
         </div>
 
         <div class="crash-history" id="crashHistory"></div>
@@ -1809,7 +1804,7 @@
             setTimeout(() => v.classList.remove('active'), 480);
         }
 
-        /* БАЛАНС И СИНХРОНИЗАЦИЯ */
+        /* БАЛАНС, ОНЛАЙН И СИНХРОНИЗАЦИЯ */
         let balance = parseInt(localStorage.getItem('stars_balance')) || 100;
         let totalTurnover = parseInt(localStorage.getItem('stars_turnover')) || 0;
         let totalDeposited = parseInt(localStorage.getItem('stars_deposited')) || 0;
@@ -1855,15 +1850,23 @@
         }
 
         let liveOnlineCount = 1;
-        async function fetchLiveState() {
+        function applyOnlineCounters(cnt) {
+            const safeCnt = Math.max(0, Number(cnt) || 0);
             const badge = document.getElementById('onlineBadge');
-            if (!API_URL) { badge.innerText = `ONLINE: ${liveOnlineCount}`; return; }
+            if (badge) badge.innerText = `ONLINE: ${safeCnt}`;
+            document.querySelectorAll('[data-game-online]').forEach(el => {
+                el.innerText = `ONLINE: ${safeCnt}`;
+            });
+        }
+
+        async function fetchLiveState() {
+            if (!API_URL) { applyOnlineCounters(liveOnlineCount); return; }
             try {
                 const res = await fetch(`${API_URL}/api/live?user_id=${userId}&username=${encodeURIComponent(displayName)}`);
                 if (!res.ok) return;
                 const data = await res.json();
                 liveOnlineCount = Math.max(1, Number(data.online) || 1);
-                badge.innerText = `ONLINE: ${liveOnlineCount}`;
+                applyOnlineCounters(liveOnlineCount);
                 if (Array.isArray(data.feed)) {
                     const feed = document.getElementById('liveFeed');
                     if (data.feed.length === 0) {
@@ -1876,7 +1879,7 @@
                         }).join('');
                     }
                 }
-            } catch (e) { badge.innerText = `ONLINE: ${liveOnlineCount}`; }
+            } catch (e) { applyOnlineCounters(liveOnlineCount); }
         }
 
         function haptic(type) {
@@ -1909,6 +1912,7 @@
             document.getElementById('nav-games').classList.add('active');
             document.getElementById('nav-profile').classList.remove('active');
             haptic('medium');
+            applyOnlineCounters(liveOnlineCount);
             if (name === 'upgrade') {
                 if (!isSpinning) currentAngle = 0;
                 drawWheel();
@@ -1973,6 +1977,7 @@
         /* АПГРЕЙД + ЗЕЛЁНЫЙ МАГИЧЕСКИЙ КРУГ */
         let currentBet = 2, currentMult = 2, isFastSpin = false;
         let magicModeEnabled = false;
+        let lastMagicWonStars = null;
         const HOUSE_RTP = 0.95;
         let currentAngle = 0, isSpinning = false;
 
@@ -1988,27 +1993,27 @@
             const targetIcon = document.getElementById('targetItemIcon');
             const targetTag = document.getElementById('targetSlotTag');
             const winVal = document.getElementById('winCardVal');
+            const starsOutEl = document.getElementById('magicCircleStarsOut');
 
             stageCard.classList.toggle('magic-mode', magicModeEnabled);
             magicBtn.classList.toggle('active', magicModeEnabled);
             targetCard.classList.toggle('magic-target', magicModeEnabled);
 
             if (magicModeEnabled) {
-                document.getElementById('upgradeHeaderTitle').innerText = '✨ МАГИЯ · ЗЕЛЁНЫЙ КРУГ';
-                document.getElementById('modeInfo').innerText = '✨ МАГИЯ ВКЛЮЧЕНА';
+                document.getElementById('upgradeHeaderTitle').innerText = '✨ МАГИЯ';
+                document.getElementById('modeInfo').innerText = '✨ МАГИЯ';
                 spinBtn.classList.add('magic-btn');
-                spinBtn.innerText = isSpinning ? 'МАГИЯ КРУТИТ...' : '✨ МАГИЯ · КРУТИТЬ';
+                spinBtn.disabled = isSpinning;
+                spinBtn.innerText = isSpinning ? 'КРУТИМ...' : '✨ МАГИЯ · КРУТИТЬ';
                 targetIcon.innerText = '🍀';
-                targetTag.innerHTML = 'Вилка дропа';
-                const minDrop = currentBet >= 2 ? 1 : 0;
-                const maxDrop = Math.max(minDrop + 1, Math.round(currentBet * 1.8));
-                winVal.innerText = `${minDrop}..${maxDrop}`;
-                document.getElementById('magicCircleLabel').innerText = `СТАВКА: ${currentBet} ⭐️`;
-                document.getElementById('magicCircleSub').innerText = `Слив до ${minDrop} или до ${maxDrop} ⭐️`;
+                targetTag.innerHTML = 'Дроп';
+                winVal.innerText = lastMagicWonStars !== null ? `${lastMagicWonStars} ⭐️` : '?';
+                starsOutEl.innerText = lastMagicWonStars !== null ? `${lastMagicWonStars} ⭐` : '?';
             } else {
                 document.getElementById('upgradeHeaderTitle').innerText = '⚡ АПГРЕЙД';
                 document.getElementById('modeInfo').innerText = isFastSpin ? '⚡ БЫСТРЫЙ СПИН' : 'ОБЫЧНЫЙ СПИН';
                 spinBtn.classList.remove('magic-btn');
+                spinBtn.disabled = isSpinning;
                 spinBtn.innerText = isSpinning ? 'УЛУЧШАЕМ...' : 'АПГРЕЙДИТЬ';
                 targetIcon.innerText = '👑';
                 targetTag.innerHTML = `Цель (<span id="multTag">x${currentMult}</span>)`;
@@ -2020,7 +2025,7 @@
             if (isSpinning) return;
             playSfx('gem');
             magicModeEnabled = !magicModeEnabled;
-            document.getElementById('magicCircleQ').innerText = '?';
+            lastMagicWonStars = null;
             updateMagicVisualState();
         }
 
@@ -2078,7 +2083,7 @@
         }
 
         function drawWheel() {
-            const cx = wCanvas.width / 2, cy = wCanvas.height / 2, radius = 102, lineWidth = 16;
+            const cx = wCanvas.width / 2, cy = wCanvas.height / 2, radius = 100, lineWidth = 16;
             wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
             wCtx.beginPath(); wCtx.arc(cx, cy, radius, 0, Math.PI * 2);
             wCtx.strokeStyle = 'rgba(22, 30, 56, 0.85)'; wCtx.lineWidth = lineWidth; wCtx.stroke();
@@ -2126,46 +2131,41 @@
             if (magicModeEnabled) {
                 playSfx('gem');
                 const ring = document.getElementById('magicEmeraldRing');
-                const qEl = document.getElementById('magicCircleQ');
-                ring.classList.add('rolling');
-                qEl.innerText = '✦';
-                document.getElementById('magicCircleLabel').innerText = 'МАГИЯ КРУТИТ...';
-
-                const previewVals = [1, 2, 3, 4, 5];
-                let pIdx = 0;
-                const tickTimer = setInterval(() => {
-                    qEl.innerText = previewVals[pIdx++ % previewVals.length] + '⭐';
-                }, 85);
+                const starsOutEl = document.getElementById('magicCircleStarsOut');
+                ring.classList.add('spinning');
+                starsOutEl.innerText = '✦';
 
                 setTimeout(() => {
-                    clearInterval(tickTimer);
-                    ring.classList.remove('rolling');
+                    ring.classList.remove('spinning');
 
-                    // Вилка дропа: может слить до 1 звезды (если ставка >= 2), либо дать чуть больше (например +1..+2 звезды)
+                    // Чистый рандом: может упасть до 1 звезды (если ставка >= 2), либо дать чуть больше
                     let droppedStars;
-                    if (betSnapshot >= 2 && Math.random() < 0.52) {
+                    if (betSnapshot >= 2 && Math.random() < 0.5) {
                         droppedStars = 1;
                     } else {
-                        const extra = Math.max(1, Math.round(betSnapshot * (0.25 + Math.random() * 0.75)));
-                        droppedStars = betSnapshot + extra;
+                        const bonus = Math.max(1, Math.round(betSnapshot * (0.25 + Math.random() * 0.8)));
+                        droppedStars = betSnapshot + bonus;
                     }
 
                     balance += droppedStars;
-                    qEl.innerText = `${droppedStars}⭐`;
-                    const isUp = droppedStars > betSnapshot;
-                    document.getElementById('magicCircleLabel').innerText = isUp ? `ПЛЮС! +${droppedStars - betSnapshot} ⭐` : `ДРОП: ${droppedStars} ⭐`;
-                    document.getElementById('magicCircleSub').innerText = `Было ${betSnapshot} → стало ${droppedStars} ⭐️`;
+                    lastMagicWonStars = droppedStars;
+                    starsOutEl.innerText = `${droppedStars} ⭐`;
 
                     const rect = ring.getBoundingClientRect();
-                    if (isUp) triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
-                    else spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24, ['#34d399', '#a7f3d0', '#fbbf24']);
+                    if (droppedStars > betSnapshot) {
+                        triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                    } else {
+                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, ['#34d399', '#a7f3d0']);
+                    }
 
                     const ratio = (droppedStars / betSnapshot).toFixed(2);
-                    addLiveDrop(displayName, droppedStars, ratio, isUp);
+                    addLiveDrop(displayName, droppedStars, ratio, droppedStars >= betSnapshot);
                     sendRealActivity('magic_circle', betSnapshot, droppedStars, ratio);
+
                     isSpinning = false;
+                    spinBtn.disabled = false;
                     updateUI(true);
-                }, isFastSpin ? 520 : 1250);
+                }, isFastSpin ? 480 : 1150);
                 return;
             }
 
@@ -2319,17 +2319,16 @@
             }, 950);
         }
 
-        /* 2. MINEFIELD — COSMIC MINES (ПОЭТАЖНЫЙ ПОДЪЁМ СНИЗУ ВВЕРХ + КОЭФФИЦИЕНТЫ СПРАВА) */
-        // row 0 = самый нижний ряд (1-й этаж), row 4 = самый верхний ряд (5-й этаж)
+        /* 2. MINEFIELD — COSMIC MINES */
         const MINES_ROWS = 5;
         const MINES_COLS = 5;
         let minesBet = 10;
         let minesCount = 5;
         let minesActive = false;
-        let minesCurrentRow = 0; // 0..4 (снизу вверх)
-        let minesRowMines = []; // number[][] (индексы мин в каждом ряду)
-        let minesRowPicked = []; // (number|null)[] (открытая ячейка в каждом ряду)
-        let minesExplodedPos = null; // { r, c }
+        let minesCurrentRow = 0;
+        let minesRowMines = [];
+        let minesRowPicked = [];
+        let minesExplodedPos = null;
 
         function getRowCoeff(rowIdx1Based, totalMines) {
             const safePerRow = Math.max(1, MINES_COLS - Math.min(4, Math.ceil(totalMines / MINES_ROWS)));
@@ -2395,7 +2394,6 @@
             }
 
             stack.innerHTML = '';
-            // Рендерим сверху вниз: row = 4 (верхний, макс коэфф) -> row = 0 (нижний, старт)
             for (let r = MINES_ROWS - 1; r >= 0; r--) {
                 const coeff = getRowCoeff(r + 1, minesCount);
                 const rowLine = document.createElement('div');
@@ -2467,11 +2465,10 @@
             updateUI(false);
 
             minesActive = true;
-            minesCurrentRow = 0; // всегда начинаем с самого нижнего ряда (1-й снизу)
+            minesCurrentRow = 0;
             minesExplodedPos = null;
             minesRowPicked = Array(MINES_ROWS).fill(null);
 
-            // Распределяем мины по рядам (минимум 1 мина в каждом ряду, чтобы в каждом ряду был риск и рост коэфф.)
             minesRowMines = Array.from({ length: MINES_ROWS }, () => []);
             let remainingMines = minesCount;
             for (let r = 0; r < MINES_ROWS && remainingMines > 0; r++) {
@@ -2685,6 +2682,7 @@
             if (feed.children.length > 12) feed.lastChild.remove();
         }
 
+        applyOnlineCounters(liveOnlineCount);
         fetchLiveState();
         setInterval(fetchLiveState, 5000);
         loadUserFromServer();
