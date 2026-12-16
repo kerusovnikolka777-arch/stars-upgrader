@@ -103,6 +103,13 @@
         }
         body.lose-shake { animation: screenShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 
+        @keyframes bamPop {
+            0% { transform: scale(0.45); opacity: 0.2; }
+            65% { transform: scale(1.18); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .bam-anim { animation: bamPop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1); }
+
         .glass-panel {
             background: var(--glass-bg);
             backdrop-filter: blur(14px);
@@ -355,18 +362,13 @@
         }
         .game-tile:active { transform: scale(0.95); }
         .game-tile.tile-upgrade {
+            grid-column: 1 / -1;
+            min-height: 142px;
             background:
                 linear-gradient(180deg, rgba(10, 16, 36, 0.25) 0%, rgba(8, 12, 28, 0.88) 100%),
                 url('upgrade-bg.png') center/cover no-repeat,
                 linear-gradient(145deg, #1d4ed8 0%, #0e7490 100%);
             box-shadow: 0 10px 28px rgba(14, 165, 233, 0.25);
-        }
-        .game-tile.tile-rocket {
-            background:
-                linear-gradient(180deg, rgba(20, 10, 42, 0.25) 0%, rgba(10, 8, 24, 0.88) 100%),
-                url('rocket-bg.png') center/cover no-repeat,
-                linear-gradient(145deg, #7e22ce 0%, #be185d 100%);
-            box-shadow: 0 10px 28px rgba(168, 85, 247, 0.28);
         }
         .game-tile.tile-coinflip {
             background:
@@ -374,11 +376,12 @@
                 linear-gradient(145deg, #0f766e 0%, #1d4ed8 100%);
             box-shadow: 0 10px 28px rgba(34, 211, 238, 0.22);
         }
-        .game-tile.tile-magic {
+        .game-tile.tile-rocket {
             background:
-                linear-gradient(180deg, rgba(10, 32, 26, 0.25) 0%, rgba(7, 16, 22, 0.9) 100%),
-                linear-gradient(145deg, #059669 0%, #0d9488 100%);
-            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.26);
+                linear-gradient(180deg, rgba(20, 10, 42, 0.25) 0%, rgba(10, 8, 24, 0.88) 100%),
+                url('rocket-bg.png') center/cover no-repeat,
+                linear-gradient(145deg, #7e22ce 0%, #be185d 100%);
+            box-shadow: 0 10px 28px rgba(168, 85, 247, 0.28);
         }
         .tile-tag {
             align-self: flex-start;
@@ -456,12 +459,6 @@
                 radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.16), transparent 65%),
                 var(--glass-bg);
         }
-        .upgrade-stage-card.magic-theme {
-            background:
-                radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.22), transparent 65%),
-                var(--glass-bg);
-            border-color: rgba(52, 211, 153, 0.35);
-        }
         .wheel-stage {
             position: relative;
             width: 246px;
@@ -480,10 +477,7 @@
             filter: blur(8px);
             pointer-events: none;
         }
-        .wheel-halo.green-halo {
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.34) 0%, rgba(52, 211, 153, 0.14) 60%, transparent 72%);
-        }
-        #wheelCanvas, #magicWheelCanvas { position: relative; z-index: 2; }
+        #wheelCanvas { position: relative; z-index: 2; }
         .wheel-center-core {
             position: absolute;
             z-index: 3;
@@ -507,10 +501,6 @@
             color: #fff;
             margin-top: 2px;
             text-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
-        }
-        .chance-value.green-txt {
-            color: #6ee7b7;
-            text-shadow: 0 0 14px rgba(16, 185, 129, 0.65);
         }
         .status-badge {
             margin-top: 3px;
@@ -540,18 +530,13 @@
             border-color: rgba(251, 191, 36, 0.42);
             background: linear-gradient(180deg, rgba(251, 191, 36, 0.13) 0%, rgba(15, 22, 44, 0.72) 100%);
         }
-        .slot-card.magic-safe {
-            border-color: rgba(52, 211, 153, 0.45);
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.16) 0%, rgba(10, 26, 24, 0.78) 100%);
-        }
         .slot-card.upgraded-glow {
             transform: scale(1.05);
             border-color: #34d399 !important;
             box-shadow: 0 0 28px rgba(16, 185, 129, 0.65), inset 0 0 16px rgba(251, 191, 36, 0.35);
         }
         .item-tier-icon { font-size: 24px; margin-bottom: 2px; }
-        .item-name-sub { font-size: 10px; color: #cbd5e1; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .slot-tag { font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
+        .slot-tag { font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
         .slot-amount { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 15px; font-weight: 900; }
         .upgrade-arrow { font-size: 18px; color: var(--neon-gold); font-weight: 900; }
 
@@ -563,6 +548,142 @@
         .control-row-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); font-weight: 700; margin-bottom: 7px; }
         .bet-buttons, .mult-buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 11px; }
         .mult-buttons { margin-bottom: 0; }
+
+        /* Зелёная кнопка Магического дропа слева от ряда множителей */
+        .mult-strip-wrap {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 7px;
+            align-items: center;
+        }
+        .magic-trigger-btn {
+            height: 100%;
+            min-height: 36px;
+            padding: 0 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(52, 211, 153, 0.65);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.38), rgba(5, 150, 105, 0.25));
+            color: #a7f3d0;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
+            transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+        .magic-trigger-btn:active { transform: scale(0.94); }
+        .magic-trigger-btn.open {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #03150e;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+        }
+
+        /* Встроенная панель Магического дропа внутри Апгрейда */
+        .inline-magic-panel {
+            display: none;
+            margin-top: 11px;
+            padding: 13px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(6, 78, 59, 0.42) 0%, rgba(6, 24, 20, 0.88) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.52);
+            box-shadow: 0 0 24px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(167, 243, 208, 0.2);
+        }
+        .inline-magic-panel.open { display: block; animation: fadeIn 0.2s ease; }
+
+        .magic-green-arena {
+            position: relative;
+            height: 116px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 9px 0 10px 0;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(52, 211, 153, 0.36) 0%, rgba(5, 150, 105, 0.22) 55%, rgba(3, 22, 16, 0.92) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
+        }
+        .magic-spinner-ring {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 3px dashed rgba(167, 243, 208, 0.75);
+            border-top-color: #fef08a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+        .magic-spinner-ring.spinning {
+            animation: magicSpinFast 0.38s linear infinite;
+            border-style: solid;
+        }
+        @keyframes magicSpinFast {
+            from { transform: rotate(0deg) scale(1.06); }
+            to { transform: rotate(360deg) scale(1.06); }
+        }
+        .magic-drop-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 900;
+            color: #ecfdf5;
+        }
+        .magic-drop-sub {
+            font-size: 10px;
+            color: #a7f3d0;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .skin-pick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 9px;
+        }
+        .skin-pick-btn {
+            background: rgba(6, 26, 20, 0.78);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            border-radius: 11px;
+            padding: 7px 4px;
+            color: #d1fae5;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.14s ease;
+        }
+        .skin-pick-btn.active {
+            border-color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.34);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.35);
+        }
+
+        .magic-roll-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(90deg, #059669, #10b981, #34d399);
+            color: #03150e;
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(16, 185, 129, 0.45);
+        }
+        .magic-roll-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
         .chip-btn, .mult-btn {
             background: rgba(10, 15, 32, 0.75);
             border: 1px solid rgba(148, 163, 184, 0.22);
@@ -591,12 +712,6 @@
             color: #fff;
             box-shadow: 0 0 14px rgba(34, 211, 238, 0.28);
         }
-        .mult-btn.magic-active {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(52, 211, 153, 0.2));
-            border-color: #34d399;
-            color: #ecfdf5;
-            box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
-        }
 
         .spin-row { display: grid; grid-template-columns: 1fr 78px; gap: 9px; }
         .spin-row.single { grid-template-columns: 1fr; }
@@ -614,11 +729,6 @@
             box-shadow: 0 6px 24px rgba(59, 130, 246, 0.42);
             cursor: pointer;
             transition: transform 0.14s ease, filter 0.14s ease;
-        }
-        .primary-action-btn.magic-btn {
-            background: linear-gradient(90deg, #059669 0%, #10b981 55%, #34d399 100%);
-            color: #03150e;
-            box-shadow: 0 6px 24px rgba(16, 185, 129, 0.45);
         }
         .primary-action-btn:active { transform: scale(0.97); }
         .primary-action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -1146,25 +1256,16 @@
 
         <div class="section-caption">
             <span>🚀 Выбери режим</span>
-            <span style="color:var(--neon-cyan); font-size:10px;">4 РЕЖИМА</span>
+            <span style="color:var(--neon-cyan); font-size:10px;">3 РЕЖИМА</span>
         </div>
 
         <div class="games-grid">
             <div class="game-tile tile-upgrade" onclick="openGame('upgrade')">
-                <div class="tile-tag">ДО x10</div>
+                <div class="tile-tag">ДО x10 · МАГИЯ ВНУТРИ</div>
                 <div class="tile-float-icon">⚡</div>
                 <div>
                     <div class="tile-name">Апгрейд</div>
-                    <div class="tile-desc">Улучшение звёзд и предметов</div>
-                </div>
-            </div>
-
-            <div class="game-tile tile-magic" onclick="openGame('magic')">
-                <div class="tile-tag">ГАРАНТ ДРОП</div>
-                <div class="tile-float-icon">🧪</div>
-                <div>
-                    <div class="tile-name">Магический дроп</div>
-                    <div class="tile-desc">Зелёное кольцо + предмет всегда остаётся</div>
+                    <div class="tile-desc">Улучшение звёзд, предметов и зелёный магический дроп</div>
                 </div>
             </div>
 
@@ -1188,7 +1289,7 @@
         </div>
     </div>
 
-    <!-- ИГРА «АПГРЕЙД» -->
+    <!-- ИГРА «АПГРЕЙД» (С ВСТРОЕННЫМ МАГИЧЕСКИМ ДРОПОМ СЛЕВА ОТ МНОЖИТЕЛЕЙ) -->
     <div id="view-upgrade" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
@@ -1244,90 +1345,49 @@
                 <span>Множитель</span>
                 <span id="modeInfo" style="color: var(--neon-cyan);">ОБЫЧНЫЙ СПИН</span>
             </div>
-            <div class="mult-buttons">
-                <button class="mult-btn" onclick="selectMult(1.5, this)">x1.5</button>
-                <button class="mult-btn active" onclick="selectMult(2, this)">x2</button>
-                <button class="mult-btn" onclick="selectMult(3, this)">x3</button>
-                <button class="mult-btn" onclick="selectMult(5, this)">x5</button>
-                <button class="mult-btn" onclick="selectMult(10, this)">x10</button>
+
+            <div class="mult-strip-wrap">
+                <button type="button" class="magic-trigger-btn" id="magicToggleBtn" onclick="toggleInlineMagic()" title="Магический дроп">
+                    ✨ МАГИЯ
+                </button>
+                <div class="mult-buttons">
+                    <button class="mult-btn" onclick="selectMult(1.5, this)">x1.5</button>
+                    <button class="mult-btn active" onclick="selectMult(2, this)">x2</button>
+                    <button class="mult-btn" onclick="selectMult(3, this)">x3</button>
+                    <button class="mult-btn" onclick="selectMult(5, this)">x5</button>
+                    <button class="mult-btn" onclick="selectMult(10, this)">x10</button>
+                </div>
+            </div>
+
+            <!-- Встроенный Магический дроп внутри апгрейдера -->
+            <div class="inline-magic-panel" id="inlineMagicPanel">
+                <div class="control-row-header" style="margin-bottom:6px;">
+                    <span style="color:#6ee7b7; font-weight:900;">🧪 МАГИЧЕСКИЙ ДРОП (СКИН ВСЕГДА ОСТАЁТСЯ)</span>
+                    <span style="color:#a7f3d0; font-size:10px;">Хуже или чуть лучше</span>
+                </div>
+
+                <div class="skin-pick-grid" id="skinPickGrid">
+                    <button type="button" class="skin-pick-btn" onclick="selectMagicSkin('🗡️', 'Клинок', 25, this)">🗡️ Клинок<br>25 ⭐️</button>
+                    <button type="button" class="skin-pick-btn active" onclick="selectMagicSkin('🔮', 'Сфера', 50, this)">🔮 Сфера<br>50 ⭐️</button>
+                    <button type="button" class="skin-pick-btn" onclick="selectMagicSkin('👑', 'Корона', 100, this)">👑 Корона<br>100 ⭐️</button>
+                    <button type="button" class="skin-pick-btn" onclick="selectMagicSkin('💎', 'Кристалл', 200, this)">💎 Кристалл<br>200 ⭐️</button>
+                </div>
+
+                <div class="magic-green-arena" id="magicGreenArena">
+                    <div class="magic-spinner-ring" id="magicSpinnerRing">🔮</div>
+                    <div class="magic-drop-title" id="magicDropResultTitle">СТАВКА: 🔮 СФЕРА (50 ⭐️)</div>
+                    <div class="magic-drop-sub" id="magicDropResultSub">Нажми «БАМ! ЗАБРАТЬ ДРОП» — скин не сгорит в ноль</div>
+                </div>
+
+                <button type="button" class="magic-roll-btn" id="magicRollBtn" onclick="rollInlineMagicDrop()">
+                    ⚡ БАМ! ЗАБРАТЬ МАГИЧЕСКИЙ ДРОП
+                </button>
             </div>
         </div>
 
         <div class="spin-row">
             <button class="primary-action-btn" id="spinBtn" onclick="startUpgrade()">АПГРЕЙДИТЬ</button>
             <button class="turbo-btn" id="turboBtn" onclick="toggleTurbo()">⚡<span>FAST</span></button>
-        </div>
-    </div>
-
-    <!-- ИГРА «МАГИЧЕСКИЙ ДРОП» (ЗЕЛЁНОЕ КОЛЬЦО + ГАРАНТИРОВАННЫЙ ДРОП) -->
-    <div id="view-magic" class="view-section">
-        <div class="game-topbar">
-            <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
-            <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#34d399;">🧪 МАГИЧЕСКИЙ ДРОП</span>
-        </div>
-
-        <div class="upgrade-stage-card magic-theme glass-panel">
-            <div class="wheel-stage">
-                <div class="wheel-halo green-halo"></div>
-                <canvas id="magicWheelCanvas" width="246" height="246"></canvas>
-                <div class="wheel-center-core">
-                    <div style="font-size:28px; line-height:1;" id="magicCenterIcon">🧪</div>
-                    <div class="chance-value green-txt" id="magicChanceText">52.0%</div>
-                    <div class="status-badge" id="magicStatusBadge" style="color:#6ee7b7;">ДРОП ОСТАЁТСЯ ВСЕГДА</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="slots-grid">
-            <div class="slot-card glass-panel" id="magicInputCard">
-                <div class="item-tier-icon" id="magicInputIcon">🗡️</div>
-                <div class="item-name-sub" id="magicInputName">Стальной клинок</div>
-                <div class="slot-tag">Твой предмет</div>
-                <div class="slot-amount">
-                    <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg>
-                    <span id="magicBetVal">100</span>
-                </div>
-            </div>
-            <div class="upgrade-arrow" style="color:#34d399;">➔</div>
-            <div class="slot-card magic-safe glass-panel" id="magicOutputCard">
-                <div class="item-tier-icon" id="magicOutputIcon">✨</div>
-                <div class="item-name-sub" id="magicOutputName">Топ: 150 ⭐️ / Мин: 50 ⭐️</div>
-                <div class="slot-tag">Выход (<span id="magicTierTag">x1.5</span>)</div>
-                <div class="slot-amount">
-                    <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg>
-                    <span id="magicTopVal">150</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="controls-box glass-panel">
-            <div class="control-row-header">
-                <span>Стоимость предмета (ставка)</span>
-                <span style="color:#34d399;">Без слива в 0</span>
-            </div>
-            <div class="bet-buttons">
-                <button class="chip-btn" onclick="selectMagicBet(10, this)">10 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
-                <button class="chip-btn" onclick="selectMagicBet(25, this)">25 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
-                <button class="chip-btn" onclick="selectMagicBet(50, this)">50 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
-                <button class="chip-btn active" onclick="selectMagicBet(100, this)">100 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
-                <button class="chip-btn" onclick="selectMagicBet(250, this)">250 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
-            </div>
-
-            <div class="control-row-header">
-                <span>Риск / Порог зелени</span>
-                <span id="magicRangeInfo" style="color:#6ee7b7;">Ап 1.5x · Сейв ~0.50x</span>
-            </div>
-            <div class="mult-buttons">
-                <button class="mult-btn" onclick="selectMagicTier(1.3, this)">1.3x</button>
-                <button class="mult-btn magic-active" onclick="selectMagicTier(1.5, this)">1.5x</button>
-                <button class="mult-btn" onclick="selectMagicTier(1.8, this)">1.8x</button>
-                <button class="mult-btn" onclick="selectMagicTier(2.2, this)">2.2x</button>
-                <button class="mult-btn" onclick="selectMagicTier(3.0, this)">3.0x</button>
-            </div>
-        </div>
-
-        <div class="spin-row single">
-            <button class="primary-action-btn magic-btn" id="magicSpinBtn" onclick="startMagicDrop()">КРУТИТЬ МАГИЧЕСКИЙ ДРОП</button>
         </div>
     </div>
 
@@ -1970,12 +2030,6 @@
                 }
                 drawWheel();
             }
-            if (name === 'magic') {
-                if (!isMagicSpinning) {
-                    magicAngle = 0;
-                }
-                updateMagicUI(false);
-            }
             if (name === 'coinflip') {
                 updateCoinflipUI();
                 renderPvpDuels();
@@ -2049,7 +2103,7 @@
             tg.showAlert(`🎁 Заявка на вывод «${name}» принята! Подарок скоро придёт в Telegram.`);
         }
 
-        /* ================= АПГРЕЙД ================= */
+        /* ================= АПГРЕЙД + ВСТРОЕННЫЙ МАГИЧЕСКИЙ ДРОП ================= */
         let currentBet = 100;
         let currentMult = 2;
         let isFastSpin = false;
@@ -2057,6 +2111,10 @@
         let currentAngle = 0;
         let isSpinning = false;
         let lastTickSector = -1;
+
+        let inlineMagicOpen = false;
+        let isMagicRolling = false;
+        let pickedSkin = { icon: '🔮', name: 'Сфера', value: 50 };
 
         const wCanvas = document.getElementById('wheelCanvas');
         const wCtx = wCanvas.getContext('2d');
@@ -2090,9 +2148,109 @@
 
             updateItemTiers();
             drawWheel();
-            updateMagicUI(false);
             updateCoinflipUI();
             if (shouldSync) syncUserToServer();
+        }
+
+        function toggleInlineMagic() {
+            if (isMagicRolling) return;
+            inlineMagicOpen = !inlineMagicOpen;
+            document.getElementById('inlineMagicPanel').classList.toggle('open', inlineMagicOpen);
+            document.getElementById('magicToggleBtn').classList.toggle('open', inlineMagicOpen);
+            haptic('light');
+        }
+
+        function selectMagicSkin(icon, name, value, btn) {
+            if (isMagicRolling) return;
+            pickedSkin = { icon, name, value };
+            document.querySelectorAll('#skinPickGrid .skin-pick-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('magicSpinnerRing').innerText = icon;
+            document.getElementById('magicDropResultTitle').innerText = `СТАВКА: ${icon} ${name.toUpperCase()} (${value} ⭐️)`;
+            document.getElementById('magicDropResultSub').innerText = `Множитель апгрейда x${currentMult} · Предмет всегда остаётся`;
+            haptic('light');
+        }
+
+        function rollInlineMagicDrop() {
+            if (isMagicRolling) return;
+            if (balance < pickedSkin.value) {
+                triggerLoseEffect();
+                document.getElementById('magicDropResultTitle').innerText = 'НЕ ХВАТАЕТ ЗВЁЗД';
+                document.getElementById('magicDropResultSub').innerText = `Нужно ${pickedSkin.value} ⭐️ для выбранного предмета`;
+                return;
+            }
+
+            isMagicRolling = true;
+            const ring = document.getElementById('magicSpinnerRing');
+            const btn = document.getElementById('magicRollBtn');
+            const arena = document.getElementById('magicGreenArena');
+            btn.disabled = true;
+            ring.classList.add('spinning');
+            arena.classList.remove('bam-anim');
+
+            const betCost = pickedSkin.value;
+            balance -= betCost;
+            totalTurnover += betCost;
+            totalSpins += 1;
+            updateUI(false);
+
+            document.getElementById('magicDropResultTitle').innerText = 'ЗЕЛЁНЫЙ ПОТОК КРУТИТ...';
+            document.getElementById('magicDropResultSub').innerText = 'Подбираем новый скин';
+
+            const previewIcons = ['🗡️', '🔮', '👑', '💎', '🛡️', '🔥', '⚡', '🌌'];
+            let tickIdx = 0;
+            const previewTimer = setInterval(() => {
+                ring.innerText = previewIcons[tickIdx % previewIcons.length];
+                tickIdx++;
+            }, 90);
+
+            setTimeout(() => {
+                clearInterval(previewTimer);
+                ring.classList.remove('spinning');
+
+                // Выпадает либо чуть лучше (1.15x - 1.65x), либо хуже (0.45x - 0.85x), но предмет всегда остаётся
+                const isBetter = Math.random() < (0.46 + Math.min(0.18, currentMult * 0.02));
+                const poolBetter = [
+                    { icon: '💎', name: 'Кристалл души', mult: 1.35 },
+                    { icon: '👑', name: 'Корона мастера', mult: 1.55 },
+                    { icon: '🌌', name: 'Астральный клинок', mult: 1.80 }
+                ];
+                const poolWorse = [
+                    { icon: '🛡️', name: 'Потёртый щит', mult: 0.50 },
+                    { icon: '🗡️', name: 'Старый клинок', mult: 0.65 },
+                    { icon: '🔮', name: 'Тусклая сфера', mult: 0.78 }
+                ];
+
+                const chosen = isBetter
+                    ? poolBetter[Math.floor(Math.random() * poolBetter.length)]
+                    : poolWorse[Math.floor(Math.random() * poolWorse.length)];
+
+                const dropStars = Math.max(1, Math.round(betCost * chosen.mult));
+                balance += dropStars;
+
+                ring.innerText = chosen.icon;
+                arena.classList.remove('bam-anim');
+                void arena.offsetWidth;
+                arena.classList.add('bam-anim');
+
+                const tagDir = isBetter ? 'ЧУТЬ ЛУЧШЕ' : 'ХУЖЕ · СЕЙВ';
+                document.getElementById('magicDropResultTitle').innerText = `БАМ! ${chosen.icon} ${chosen.name.toUpperCase()} (${dropStars} ⭐️)`;
+                document.getElementById('magicDropResultSub').innerText = `${tagDir} (${chosen.mult}x) · Скин остался у тебя`;
+
+                const rect = arena.getBoundingClientRect();
+                if (isBetter) {
+                    triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                } else {
+                    spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+                }
+
+                addLiveDrop(displayName, dropStars, chosen.mult.toFixed(2), true);
+                sendRealActivity('magic_drop', betCost, dropStars, chosen.mult.toFixed(2));
+
+                isMagicRolling = false;
+                btn.disabled = false;
+                updateUI(true);
+            }, 1050);
         }
 
         function toggleTurbo() {
@@ -2123,6 +2281,9 @@
             currentMult = mult;
             btn.parentElement.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            if (inlineMagicOpen) {
+                document.getElementById('magicDropResultSub').innerText = `Множитель апгрейда x${currentMult} · Предмет всегда остаётся`;
+            }
             haptic('light'); updateUI(false);
         }
 
@@ -2262,203 +2423,6 @@
                 }
             }
             requestAnimationFrame(animate);
-        }
-
-        /* ================= МАГИЧЕСКИЙ ДРОП (ЗЕЛЁНЫЙ КОНТУР + ГАРАНТИРОВАННЫЙ ОСТАТОК) ================= */
-        let magicBet = 100;
-        let magicUpMult = 1.5;
-        let magicAngle = 0;
-        let isMagicSpinning = false;
-
-        const mCanvas = document.getElementById('magicWheelCanvas');
-        const mCtx = mCanvas.getContext('2d');
-
-        function getMagicConfig(upMult = magicUpMult) {
-            // Сохранённый предмет/звёзды остаются в любом случае:
-            // зелёная зона даёт апгрейд до upMult, серая/изумрудная зона даёт утешительный дроп (~0.42x - 0.72x)
-            const table = {
-                1.3: { upChance: 0.62, saveMin: 0.60, saveMax: 0.80, itemUp: '🔥 Огненный клинок', itemSave: '🛡️ Щит новичка' },
-                1.5: { upChance: 0.52, saveMin: 0.45, saveMax: 0.70, itemUp: '⚡ Грозовой меч', itemSave: '🔮 Осколок сферы' },
-                1.8: { upChance: 0.42, saveMin: 0.40, saveMax: 0.65, itemUp: '💎 Кристалл пустоты', itemSave: '⚙️ Механизм' },
-                2.2: { upChance: 0.34, saveMin: 0.35, saveMax: 0.60, itemUp: '👑 Корона эфира', itemSave: '🔩 Сплав' },
-                3.0: { upChance: 0.25, saveMin: 0.30, saveMax: 0.55, itemUp: '🌌 Звёздный реликт', itemSave: '🪶 Перо тени' }
-            };
-            return table[upMult] || table[1.5];
-        }
-
-        function updateMagicUI(shouldSync = false) {
-            const cfg = getMagicConfig(magicUpMult);
-            const topPrize = Math.floor(magicBet * magicUpMult);
-            const saveMinVal = Math.max(1, Math.floor(magicBet * cfg.saveMin));
-            const saveMaxVal = Math.max(saveMinVal, Math.floor(magicBet * cfg.saveMax));
-
-            document.getElementById('magicBetVal').innerText = magicBet;
-            document.getElementById('magicTopVal').innerText = topPrize;
-            document.getElementById('magicTierTag').innerText = 'x' + magicUpMult;
-            document.getElementById('magicChanceText').innerText = (cfg.upChance * 100).toFixed(1) + '%';
-            document.getElementById('magicInputIcon').innerText = magicBet >= 100 ? '⚔️' : '🗡️';
-            document.getElementById('magicInputName').innerText = magicBet >= 100 ? 'Элитный дроп' : 'Базовый дроп';
-            document.getElementById('magicOutputName').innerText = `Ап: ${topPrize} ⭐️ · Сейв: ${saveMinVal}–${saveMaxVal} ⭐️`;
-            document.getElementById('magicRangeInfo').innerText = `Ап ${magicUpMult}x · Сейв ${saveMinVal}–${saveMaxVal} ⭐️`;
-            drawMagicWheel();
-            if (shouldSync) syncUserToServer();
-        }
-
-        function selectMagicBet(amount, btn) {
-            if (isMagicSpinning) return;
-            magicBet = amount;
-            btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            haptic('light');
-            updateMagicUI(false);
-        }
-
-        function selectMagicTier(mult, btn) {
-            if (isMagicSpinning) return;
-            magicUpMult = mult;
-            btn.parentElement.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('magic-active'));
-            btn.classList.add('magic-active');
-            haptic('light');
-            updateMagicUI(false);
-        }
-
-        function drawMagicWheel() {
-            const cx = mCanvas.width / 2, cy = mCanvas.height / 2, radius = 102, lineWidth = 16;
-            mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
-
-            // Тёмно-изумрудное кольцо безопасного дропа
-            mCtx.beginPath();
-            mCtx.arc(cx, cy, radius, 0, Math.PI * 2);
-            mCtx.strokeStyle = 'rgba(16, 185, 129, 0.18)';
-            mCtx.lineWidth = lineWidth;
-            mCtx.stroke();
-
-            const cfg = getMagicConfig(magicUpMult);
-            const greenArc = Math.PI * 2 * cfg.upChance;
-            const bottomCenter = Math.PI / 2;
-            const startAngle = bottomCenter - (greenArc / 2);
-
-            const greenGrad = mCtx.createLinearGradient(0, 0, mCanvas.width, mCanvas.height);
-            greenGrad.addColorStop(0, '#10b981');
-            greenGrad.addColorStop(0.5, '#34d399');
-            greenGrad.addColorStop(1, '#a7f3d0');
-
-            mCtx.save();
-            mCtx.shadowColor = '#10b981';
-            mCtx.shadowBlur = 18;
-            mCtx.beginPath();
-            mCtx.arc(cx, cy, radius, startAngle, startAngle + greenArc);
-            mCtx.strokeStyle = greenGrad;
-            mCtx.lineWidth = lineWidth;
-            mCtx.lineCap = 'round';
-            mCtx.stroke();
-            mCtx.restore();
-
-            mCtx.beginPath();
-            mCtx.arc(cx, cy, radius - 14, 0, Math.PI * 2);
-            mCtx.fillStyle = 'rgba(7, 17, 19, 0.92)';
-            mCtx.fill();
-
-            const pointerAngle = startAngle + magicAngle;
-            const px = cx + Math.cos(pointerAngle) * (radius + 2);
-            const py = cy + Math.sin(pointerAngle) * (radius + 2);
-
-            mCtx.save();
-            mCtx.translate(px, py);
-            mCtx.rotate(pointerAngle + Math.PI / 2);
-            mCtx.shadowColor = '#34d399';
-            mCtx.shadowBlur = 14;
-            mCtx.beginPath();
-            mCtx.moveTo(0, 11);
-            mCtx.lineTo(-8, -9);
-            mCtx.lineTo(8, -9);
-            mCtx.closePath();
-            mCtx.fillStyle = '#6ee7b7';
-            mCtx.fill();
-            mCtx.restore();
-        }
-
-        function startMagicDrop() {
-            if (isMagicSpinning) return;
-            magicAngle = 0;
-            drawMagicWheel();
-
-            if (balance < magicBet) {
-                triggerLoseEffect();
-                document.getElementById('magicStatusBadge').innerText = 'НЕ ХВАТАЕТ ЗВЁЗД';
-                document.getElementById('magicStatusBadge').style.color = '#ef4444';
-                return;
-            }
-
-            isMagicSpinning = true;
-            const betSnap = magicBet;
-            const multSnap = magicUpMult;
-            const cfg = getMagicConfig(multSnap);
-
-            balance -= betSnap;
-            totalTurnover += betSnap;
-            totalSpins += 1;
-            updateUI(false);
-
-            const btn = document.getElementById('magicSpinBtn');
-            const badge = document.getElementById('magicStatusBadge');
-            const outCard = document.getElementById('magicOutputCard');
-            outCard.classList.remove('upgraded-glow');
-            btn.disabled = true;
-            badge.innerText = 'МАГИЯ КРУТИТ...';
-            badge.style.color = '#6ee7b7';
-
-            const hitGreen = Math.random() < cfg.upChance;
-            const greenArc = Math.PI * 2 * cfg.upChance;
-            const targetOffset = hitGreen
-                ? (0.08 + Math.random() * 0.84) * greenArc
-                : greenArc + (0.08 + Math.random() * 0.84) * ((Math.PI * 2) - greenArc);
-
-            const finalAngle = (5 * Math.PI * 2) + targetOffset;
-            const duration = 2600;
-            const startTime = performance.now();
-
-            function animMagic(now) {
-                const p = Math.min(1, (now - startTime) / duration);
-                const ease = 1 - Math.pow(1 - p, 4);
-                magicAngle = finalAngle * ease;
-                drawMagicWheel();
-
-                if (p < 1) {
-                    requestAnimationFrame(animMagic);
-                } else {
-                    isMagicSpinning = false;
-                    btn.disabled = false;
-
-                    if (hitGreen) {
-                        const prize = Math.floor(betSnap * multSnap);
-                        balance += prize;
-                        badge.innerText = `АП +${prize} ⭐️`;
-                        badge.style.color = '#34d399';
-                        document.getElementById('magicCenterIcon').innerText = '💎';
-                        outCard.classList.add('upgraded-glow');
-                        setTimeout(() => outCard.classList.remove('upgraded-glow'), 1400);
-                        const rect = mCanvas.getBoundingClientRect();
-                        triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
-                        addLiveDrop(displayName, prize, multSnap, true);
-                        sendRealActivity('magic_drop', betSnap, prize, multSnap);
-                    } else {
-                        const factor = cfg.saveMin + Math.random() * (cfg.saveMax - cfg.saveMin);
-                        const saveDrop = Math.max(1, Math.floor(betSnap * factor));
-                        balance += saveDrop;
-                        const actualMult = (saveDrop / betSnap).toFixed(2);
-                        badge.innerText = `СЕЙВ +${saveDrop} ⭐️`;
-                        badge.style.color = '#67e8f9';
-                        document.getElementById('magicCenterIcon').innerText = '🛡️';
-                        const rect = mCanvas.getBoundingClientRect();
-                        spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
-                        addLiveDrop(displayName, saveDrop, actualMult, true);
-                        sendRealActivity('magic_drop', betSnap, saveDrop, actualMult);
-                    }
-                    updateUI(true);
-                }
-            }
-            requestAnimationFrame(animMagic);
         }
 
         /* ================= COINFLIP (БОТ И PVP 1 НА 1) ================= */
