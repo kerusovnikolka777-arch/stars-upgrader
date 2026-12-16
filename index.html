@@ -1210,7 +1210,7 @@
 
         <div class="ideas-chips-strip">
             <span class="idea-chip">⚡ Апгрейдер (слив по шансу)</span>
-            <span class="idea-chip">🍀 Магия (мин. 1 ⭐ · ±)</span>
+            <span class="idea-chip">🍀 Магия (x1.15–x1.80 · ±)</span>
             <span class="idea-chip">📦 Кейсы / Колесо</span>
             <span class="idea-chip">🔐 Сейф-код</span>
             <span class="idea-chip">📜 Контракт обмена</span>
@@ -2191,7 +2191,14 @@
         let currentBet = 2, currentMult = 2, isFastSpin = false;
         let magicModeEnabled = false;
         let lastMagicWonStars = null;
+        let lastMagicMult = null;
         const HOUSE_RTP = 0.95;
+
+        // НАСТРОЙКИ «МАГИИ» (множители x1.15 - x1.80 и шанс слива)
+        const MAGIC_MIN_MULT = 1.15;
+        const MAGIC_MAX_MULT = 1.80;
+        const MAGIC_LOSS_CHANCE = 0.15; // 0.15 = 15% слив (поставь 0.005 для 0.5% или 0.50 для 50%)
+
         let currentAngle = 0, isSpinning = false;
 
         const wCanvas = document.getElementById('wheelCanvas');
@@ -2224,12 +2231,12 @@
             if (magicModeEnabled) {
                 wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
                 document.getElementById('upgradeHeaderTitle').innerText = '✨ МАГИЯ';
-                document.getElementById('modeInfo').innerText = '✨ МАГИЯ · МИН. 1 ⭐ · ±';
+                document.getElementById('modeInfo').innerText = `✨ МАГИЯ · x${MAGIC_MIN_MULT.toFixed(2)}–x${MAGIC_MAX_MULT.toFixed(2)}`;
                 spinBtn.classList.add('magic-btn');
                 spinBtn.disabled = isSpinning;
                 spinBtn.innerText = isSpinning ? 'ДЫМ КРУЖИТСЯ...' : '✨ МАГИЯ · КРУТИТЬ';
                 targetIcon.innerText = '🍀';
-                targetTag.innerHTML = 'Дроп (мин. 1)';
+                targetTag.innerHTML = lastMagicMult ? `Дроп (x${lastMagicMult})` : 'Дроп (x1.15–x1.80)';
                 winVal.innerText = lastMagicWonStars !== null ? `${lastMagicWonStars} ⭐️` : '?';
                 starsOutEl.innerText = lastMagicWonStars !== null ? `${lastMagicWonStars} ⭐` : '?';
             } else {
@@ -2249,32 +2256,22 @@
             playSfx('gem');
             magicModeEnabled = !magicModeEnabled;
             lastMagicWonStars = null;
+            lastMagicMult = null;
             magicSmokeSwirlSpeed = 1.0;
             updateMagicVisualState();
             if (!magicModeEnabled) drawWheel();
         }
 
-        // МАГИЯ: НЕ СЛИВАЕТ В 0 (МИНИМУМ 1 ЗВЕЗДА) + ЖИВОЕ «ПЛЮС-МИНУС»
-        function rollMagicDropStars(bet) {
+        // АДЕКВАТНАЯ МАГИЯ: множитель строго в [1.15, 1.80] при победе, слив по MAGIC_LOSS_CHANCE
+        function rollMagicRound(bet) {
             const safeBet = Math.max(1, Number(bet) || 1);
-            const r = Math.random();
-
-            if (r < 0.38) {
-                return 1;
+            if (Math.random() < MAGIC_LOSS_CHANCE) {
+                return { won: false, mult: 0, payout: 0 };
             }
-            if (r < 0.60) {
-                if (safeBet <= 2) return 1;
-                const minPart = 1;
-                const maxPart = Math.max(1, safeBet - 1);
-                return minPart + Math.floor(Math.random() * (maxPart - minPart + 1));
-            }
-            if (r < 0.84) {
-                const mult = 0.95 + Math.random() * 0.55;
-                const val = Math.round(safeBet * mult);
-                return Math.max(safeBet === 2 ? 2 : 1, val);
-            }
-            const boostMult = 1.8 + Math.random() * 2.4;
-            return Math.max(safeBet + 1, Math.round(safeBet * boostMult));
+            const steps = Math.round((MAGIC_MAX_MULT - MAGIC_MIN_MULT) * 100);
+            const mult = +(MAGIC_MIN_MULT + Math.floor(Math.random() * (steps + 1)) * 0.01).toFixed(2);
+            const payout = Math.max(safeBet, Math.round(safeBet * mult));
+            return { won: true, mult, payout };
         }
 
         function updateUI(shouldSync = true) {
@@ -2390,22 +2387,25 @@
 
                 setTimeout(() => {
                     magicSmokeSwirlSpeed = 1.0;
-                    const droppedStars = Math.max(1, rollMagicDropStars(betSnapshot));
-                    balance += droppedStars;
-                    lastMagicWonStars = droppedStars;
-                    starsOutEl.innerText = `${droppedStars} ⭐`;
-
+                    const round = rollMagicRound(betSnapshot);
                     const rect = document.getElementById('magicSmokeOverlay').getBoundingClientRect();
-                    if (droppedStars > betSnapshot) {
-                        triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
-                    } else {
-                        playSfx('click');
-                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16, ['#34d399', '#a7f3d0']);
-                    }
 
-                    const ratio = (droppedStars / betSnapshot).toFixed(2);
-                    addLiveDrop(displayName, droppedStars, ratio, droppedStars >= betSnapshot);
-                    sendRealActivity('magic_circle', betSnapshot, droppedStars, ratio);
+                    if (round.won) {
+                        balance += round.payout;
+                        lastMagicWonStars = round.payout;
+                        lastMagicMult = round.mult.toFixed(2);
+                        starsOutEl.innerText = `${round.payout} ⭐`;
+                        triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                        addLiveDrop(displayName, round.payout, round.mult.toFixed(2), true);
+                        sendRealActivity('magic_circle', betSnapshot, round.payout, round.mult.toFixed(2));
+                    } else {
+                        lastMagicWonStars = 0;
+                        lastMagicMult = '0.00';
+                        starsOutEl.innerText = `0 ⭐`;
+                        triggerLoseEffect();
+                        addLiveDrop(displayName, betSnapshot, '0.00', false);
+                        sendRealActivity('magic_circle', betSnapshot, 0, '0.00');
+                    }
 
                     isSpinning = false;
                     spinBtn.disabled = false;
@@ -2922,7 +2922,6 @@
             rCtx.translate(x, y);
             rCtx.rotate(tiltRad);
 
-            // Неоновый шлейф двигателя (голубой + фиолетовый + синий)
             const flameLen = (34 + Math.sin(nowMs * 0.032) * 8) * thrustScale;
             const plumeGrad = rCtx.createLinearGradient(0, 20, 0, 20 + flameLen);
             plumeGrad.addColorStop(0, 'rgba(240, 249, 255, 0.96)');
@@ -2941,7 +2940,6 @@
             rCtx.fill();
             rCtx.restore();
 
-            // Энергетические частицы вокруг шлейфа
             for (let sp of rocketSparks) {
                 const t = ((nowMs * 0.0022 + sp.phase) % 1);
                 const px = sp.spread * (0.6 + t * 0.9) + Math.sin(nowMs * 0.01 + sp.phase) * 2.5;
@@ -2957,7 +2955,6 @@
             }
             rCtx.globalAlpha = 1;
 
-            // Боковые высокотехнологичные стабилизаторы
             rCtx.fillStyle = '#1e293b';
             rCtx.strokeStyle = '#38bdf8';
             rCtx.lineWidth = 1.4;
@@ -2978,7 +2975,6 @@
             rCtx.fill();
             rCtx.stroke();
 
-            // Сопла двигателя
             rCtx.fillStyle = '#0f172a';
             rCtx.strokeStyle = '#7dd3fc';
             rCtx.lineWidth = 1.3;
@@ -3000,7 +2996,6 @@
             rCtx.fill();
             rCtx.stroke();
 
-            // Объёмный 3D-корпус ракеты (левая светлая грань + правая тёмная грань)
             const leftMetal = rCtx.createLinearGradient(-13, -28, 0, 18);
             leftMetal.addColorStop(0, '#f8fafc');
             leftMetal.addColorStop(0.55, '#94a3b8');
@@ -3032,7 +3027,6 @@
             rCtx.fill();
             rCtx.restore();
 
-            // Неоновые полосы вдоль корпуса (голубая и фиолетовая)
             rCtx.strokeStyle = '#22d3ee';
             rCtx.lineWidth = 1.6;
             rCtx.beginPath();
@@ -3046,7 +3040,6 @@
             rCtx.lineTo(6.5, 13);
             rCtx.stroke();
 
-            // Иллюминатор-сенсор
             rCtx.beginPath();
             rCtx.arc(0, -11, 5.2, 0, Math.PI * 2);
             rCtx.fillStyle = '#082f49';
