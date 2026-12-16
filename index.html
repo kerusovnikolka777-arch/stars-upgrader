@@ -229,6 +229,74 @@
         .view-section.active { display: block; animation: fadeIn 0.24s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* ИГРОВОЙ БЕЙДЖ АВАТАРКИ ИГРОКА */
+        .player-game-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            background: rgba(12, 18, 38, 0.78);
+            border: 1px solid rgba(147, 197, 253, 0.22);
+        }
+        .player-game-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+        .mini-avatar-ring {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, #fbbf24, #a855f7, #22d3ee);
+            flex-shrink: 0;
+        }
+        .mini-avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #090e20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            color: #fff;
+            overflow: hidden;
+        }
+        .mini-avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .player-game-name {
+            font-size: 12px;
+            font-weight: 800;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .player-game-tag {
+            font-size: 9px;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+        .player-game-badge {
+            font-size: 10px;
+            font-weight: 800;
+            color: #fef08a;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            padding: 3px 8px;
+            border-radius: 9px;
+            flex-shrink: 0;
+        }
+
         /* LOBBY */
         .hero-banner {
             border-radius: 22px;
@@ -452,6 +520,16 @@
             color: #fff;
             box-shadow: 0 0 14px rgba(34, 211, 238, 0.3);
         }
+        .mult-btn:disabled,
+        .mult-btn.locked-by-magic {
+            opacity: 0.32;
+            cursor: not-allowed;
+            border-color: rgba(148, 163, 184, 0.15);
+            background: rgba(15, 20, 38, 0.55);
+            color: #64748b;
+            box-shadow: none;
+            pointer-events: none;
+        }
 
         .primary-action-btn {
             width: 100%;
@@ -528,6 +606,9 @@
         }
 
         #wheelCanvas { position: relative; z-index: 2; }
+        .upgrade-stage-card.magic-mode #wheelCanvas {
+            display: none;
+        }
 
         .magic-green-circle-overlay {
             display: none;
@@ -601,8 +682,7 @@
             padding: 8px;
         }
         .upgrade-stage-card.magic-mode .wheel-center-core {
-            opacity: 0;
-            pointer-events: none;
+            display: none;
         }
 
         .chance-value {
@@ -1197,6 +1277,17 @@
             </div>
         </div>
 
+        <div class="player-game-strip" data-player-strip>
+            <div class="player-game-left">
+                <div class="mini-avatar-ring"><div class="mini-avatar-inner" data-player-avatar>U</div></div>
+                <div>
+                    <div class="player-game-name" data-player-name>Player</div>
+                    <div class="player-game-tag" data-player-handle>ID: 000000</div>
+                </div>
+            </div>
+            <div class="player-game-badge">⚡ АПГРЕЙД</div>
+        </div>
+
         <div class="upgrade-stage-card glass-panel" id="upgradeStageCard">
             <div class="wheel-stage">
                 <div class="wheel-halo"></div>
@@ -1266,12 +1357,12 @@
                 <button type="button" class="magic-trigger-btn" id="magicToggleBtn" onclick="toggleMagicMode()">
                     ✨ МАГИЯ
                 </button>
-                <div class="mult-buttons">
-                    <button class="mult-btn" onclick="selectMult(1.5, this)">x1.5</button>
-                    <button class="mult-btn active" onclick="selectMult(2, this)">x2</button>
-                    <button class="mult-btn" onclick="selectMult(3, this)">x3</button>
-                    <button class="mult-btn" onclick="selectMult(5, this)">x5</button>
-                    <button class="mult-btn" onclick="selectMult(10, this)">x10</button>
+                <div class="mult-buttons" id="upgradeMultButtons">
+                    <button class="mult-btn" data-mult="1.5" onclick="selectMult(1.5, this)">x1.5</button>
+                    <button class="mult-btn active" data-mult="2" onclick="selectMult(2, this)">x2</button>
+                    <button class="mult-btn" data-mult="3" onclick="selectMult(3, this)">x3</button>
+                    <button class="mult-btn" data-mult="5" onclick="selectMult(5, this)">x5</button>
+                    <button class="mult-btn" data-mult="10" onclick="selectMult(10, this)">x10</button>
                 </div>
             </div>
         </div>
@@ -1442,6 +1533,17 @@
             </div>
         </div>
 
+        <div class="player-game-strip" data-player-strip>
+            <div class="player-game-left">
+                <div class="mini-avatar-ring"><div class="mini-avatar-inner" data-player-avatar>U</div></div>
+                <div>
+                    <div class="player-game-name" data-player-name>Player</div>
+                    <div class="player-game-tag" data-player-handle>ID: 000000</div>
+                </div>
+            </div>
+            <div class="player-game-badge">🚀 РАКЕТКА</div>
+        </div>
+
         <div class="crash-history" id="crashHistory"></div>
 
         <div class="arena-box">
@@ -1564,13 +1666,29 @@
         const displayName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || 'Player';
         const userHandle = tgUser.username ? `@${tgUser.username}` : `ID: ${userId}`;
 
-        document.getElementById('userName').innerText = displayName;
-        document.getElementById('userUsername').innerText = userHandle;
-        if (tgUser.photo_url) {
-            document.getElementById('userAvatar').innerHTML = `<img src="${tgUser.photo_url}">`;
-        } else {
-            document.getElementById('userAvatar').innerText = displayName.charAt(0).toUpperCase();
+        function syncPlayerIdentityUI() {
+            document.getElementById('userName').innerText = displayName;
+            document.getElementById('userUsername').innerText = userHandle;
+            document.querySelectorAll('[data-player-name]').forEach(el => { el.innerText = displayName; });
+            document.querySelectorAll('[data-player-handle]').forEach(el => { el.innerText = userHandle; });
+
+            const initial = displayName.charAt(0).toUpperCase();
+            const profileAvatar = document.getElementById('userAvatar');
+            if (tgUser.photo_url) {
+                profileAvatar.innerHTML = `<img src="${tgUser.photo_url}">`;
+            } else {
+                profileAvatar.innerText = initial;
+            }
+
+            document.querySelectorAll('[data-player-avatar]').forEach(el => {
+                if (tgUser.photo_url) {
+                    el.innerHTML = `<img src="${tgUser.photo_url}">`;
+                } else {
+                    el.innerText = initial;
+                }
+            });
         }
+        syncPlayerIdentityUI();
         document.getElementById('refLinkText').innerText = `https://t.me/${BOT_USERNAME}?start=ref_${userId}`;
 
         setTimeout(() => {
@@ -1903,6 +2021,7 @@
             document.getElementById('view-profile').classList.add('active');
             document.getElementById('nav-profile').classList.add('active');
             document.getElementById('nav-games').classList.remove('active');
+            syncPlayerIdentityUI();
             loadUserFromServer();
         }
         function openGame(name) {
@@ -1912,9 +2031,11 @@
             document.getElementById('nav-games').classList.add('active');
             document.getElementById('nav-profile').classList.remove('active');
             haptic('medium');
+            syncPlayerIdentityUI();
             applyOnlineCounters(liveOnlineCount);
             if (name === 'upgrade') {
                 if (!isSpinning) currentAngle = 0;
+                updateMagicVisualState();
                 drawWheel();
             }
             if (name === 'coinflip') updateCosmicFlipPreview();
@@ -1985,6 +2106,13 @@
         const wCtx = wCanvas.getContext('2d');
         function getChance() { return Math.min(85, +((HOUSE_RTP / currentMult) * 100).toFixed(1)); }
 
+        function setMultiplierButtonsLocked(locked) {
+            document.querySelectorAll('#upgradeMultButtons .mult-btn').forEach(btn => {
+                btn.disabled = locked || isSpinning;
+                btn.classList.toggle('locked-by-magic', locked);
+            });
+        }
+
         function updateMagicVisualState() {
             const stageCard = document.getElementById('upgradeStageCard');
             const magicBtn = document.getElementById('magicToggleBtn');
@@ -1997,11 +2125,14 @@
 
             stageCard.classList.toggle('magic-mode', magicModeEnabled);
             magicBtn.classList.toggle('active', magicModeEnabled);
+            magicBtn.disabled = isSpinning;
             targetCard.classList.toggle('magic-target', magicModeEnabled);
+            setMultiplierButtonsLocked(magicModeEnabled);
 
             if (magicModeEnabled) {
+                wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
                 document.getElementById('upgradeHeaderTitle').innerText = '✨ МАГИЯ';
-                document.getElementById('modeInfo').innerText = '✨ МАГИЯ';
+                document.getElementById('modeInfo').innerText = '✨ МАГИЯ · ИКСЫ ЗАБЛОКИРОВАНЫ';
                 spinBtn.classList.add('magic-btn');
                 spinBtn.disabled = isSpinning;
                 spinBtn.innerText = isSpinning ? 'КРУТИМ...' : '✨ МАГИЯ · КРУТИТЬ';
@@ -2027,6 +2158,7 @@
             magicModeEnabled = !magicModeEnabled;
             lastMagicWonStars = null;
             updateMagicVisualState();
+            if (!magicModeEnabled) drawWheel();
         }
 
         function updateUI(shouldSync = true) {
@@ -2043,7 +2175,7 @@
             localStorage.setItem('stars_deposited', totalDeposited);
             localStorage.setItem('stars_spins', totalSpins);
             updateMagicVisualState();
-            drawWheel();
+            if (!magicModeEnabled) drawWheel();
             updateCosmicFlipPreview();
             updateMinesHud();
             if (shouldSync) syncUserToServer();
@@ -2076,13 +2208,17 @@
             playSfx('click'); currentBet = balance; updateUI(false);
         }
         function selectMult(mult, btn) {
-            if (isSpinning) return;
+            if (isSpinning || magicModeEnabled) return;
             playSfx('click'); currentMult = mult;
             btn.parentElement.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active'); updateUI(false);
         }
 
         function drawWheel() {
+            if (magicModeEnabled) {
+                wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+                return;
+            }
             const cx = wCanvas.width / 2, cy = wCanvas.height / 2, radius = 100, lineWidth = 16;
             wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
             wCtx.beginPath(); wCtx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -2127,9 +2263,11 @@
             const spinBtn = document.getElementById('spinBtn');
             const badge = document.getElementById('statusBadge');
             spinBtn.disabled = true;
+            setMultiplierButtonsLocked(magicModeEnabled);
 
             if (magicModeEnabled) {
                 playSfx('gem');
+                wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
                 const ring = document.getElementById('magicEmeraldRing');
                 const starsOutEl = document.getElementById('magicCircleStarsOut');
                 ring.classList.add('spinning');
@@ -2138,7 +2276,6 @@
                 setTimeout(() => {
                     ring.classList.remove('spinning');
 
-                    // Чистый рандом: может упасть до 1 звезды (если ставка >= 2), либо дать чуть больше
                     let droppedStars;
                     if (betSnapshot >= 2 && Math.random() < 0.5) {
                         droppedStars = 1;
