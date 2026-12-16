@@ -464,8 +464,13 @@
             color: #140e02;
             box-shadow: 0 6px 26px rgba(251, 191, 36, 0.5);
         }
+        .primary-action-btn.magic-btn {
+            background: linear-gradient(90deg, #047857, #10b981, #34d399);
+            color: #031710;
+            box-shadow: 0 6px 26px rgba(16, 185, 129, 0.52);
+        }
 
-        /* UPGRADE + MAGIC DROP */
+        /* UPGRADE + GREEN MAGIC CIRCLE */
         .upgrade-stage-card {
             border-radius: 24px;
             padding: 14px 10px 16px 10px;
@@ -473,11 +478,20 @@
             background:
                 radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.16), transparent 65%),
                 var(--glass-bg);
+            transition: background 0.28s ease, box-shadow 0.28s ease;
         }
+        .upgrade-stage-card.magic-mode {
+            background:
+                radial-gradient(circle at 50% 48%, rgba(16, 185, 129, 0.26), rgba(4, 120, 87, 0.12) 60%, transparent 78%),
+                rgba(7, 22, 20, 0.78);
+            border-color: rgba(52, 211, 153, 0.45);
+            box-shadow: 0 10px 32px rgba(16, 185, 129, 0.22);
+        }
+
         .wheel-stage {
             position: relative;
-            width: 242px;
-            height: 242px;
+            width: 246px;
+            height: 246px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -485,14 +499,106 @@
         }
         .wheel-halo {
             position: absolute;
-            width: 210px;
-            height: 210px;
+            width: 214px;
+            height: 214px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, rgba(34, 211, 238, 0.1) 60%, transparent 72%);
             filter: blur(8px);
             pointer-events: none;
+            transition: background 0.28s ease;
         }
+        .upgrade-stage-card.magic-mode .wheel-halo {
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.36) 0%, rgba(16, 185, 129, 0.16) 62%, transparent 75%);
+        }
+
         #wheelCanvas { position: relative; z-index: 2; }
+
+        /* ЗЕЛЁНЫЙ МАГИЧЕСКИЙ КРУГ (как на 1-м скрине) */
+        .magic-green-circle-overlay {
+            display: none;
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            z-index: 4;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .upgrade-stage-card.magic-mode .magic-green-circle-overlay {
+            display: flex;
+        }
+        .magic-outer-ticks {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(110, 231, 183, 0.55) 0deg 1.2deg,
+                transparent 1.2deg 6deg
+            );
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+            opacity: 0.72;
+        }
+        .magic-emerald-ring {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            padding: 10px;
+            background: linear-gradient(160deg, #6ee7b7 0%, #10b981 48%, #047857 100%);
+            box-shadow: 0 0 28px rgba(16, 185, 129, 0.65), inset 0 0 14px rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease;
+        }
+        .magic-emerald-ring.rolling {
+            animation: greenRingPulse 0.42s linear infinite;
+        }
+        @keyframes greenRingPulse {
+            0% { transform: rotate(0deg) scale(1.03); }
+            50% { transform: rotate(180deg) scale(1.07); }
+            100% { transform: rotate(360deg) scale(1.03); }
+        }
+        .magic-emerald-core {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 38% 32%, rgba(52, 211, 153, 0.55) 0%, rgba(6, 95, 70, 0.72) 45%, rgba(4, 28, 22, 0.96) 85%),
+                radial-gradient(circle at 70% 72%, rgba(16, 185, 129, 0.45), transparent 65%);
+            box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.75);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+        }
+        .magic-circle-q {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: #ecfdf5;
+            text-shadow: 0 0 16px rgba(110, 231, 183, 0.75);
+            line-height: 1.05;
+        }
+        .magic-circle-label {
+            font-size: 10px;
+            font-weight: 900;
+            color: #a7f3d0;
+            letter-spacing: 0.7px;
+            margin-top: 4px;
+            max-width: 138px;
+        }
+        .magic-circle-sub {
+            font-size: 9px;
+            font-weight: 700;
+            color: #6ee7b7;
+            margin-top: 2px;
+        }
+
         .wheel-center-core {
             position: absolute;
             z-index: 3;
@@ -508,6 +614,11 @@
             text-align: center;
             padding: 8px;
         }
+        .upgrade-stage-card.magic-mode .wheel-center-core {
+            opacity: 0;
+            pointer-events: none;
+        }
+
         .chance-value {
             font-family: 'Orbitron', sans-serif;
             font-size: 20px;
@@ -535,20 +646,50 @@
             border-radius: 18px;
             padding: 11px 10px;
             text-align: center;
+            transition: all 0.22s ease;
         }
         .slot-card.target {
             border-color: rgba(251, 191, 36, 0.42);
             background: linear-gradient(180deg, rgba(251, 191, 36, 0.13) 0%, rgba(15, 22, 44, 0.72) 100%);
         }
-        .slot-card.upgraded-glow {
-            transform: scale(1.05);
-            border-color: #34d399 !important;
-            box-shadow: 0 0 28px rgba(16, 185, 129, 0.65);
+        .slot-card.target.magic-target {
+            border-color: rgba(52, 211, 153, 0.65);
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(6, 78, 59, 0.55));
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
         }
         .item-tier-icon { font-size: 24px; margin-bottom: 2px; }
         .slot-tag { font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
         .slot-amount { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 15px; font-weight: 900; }
         .upgrade-arrow { font-size: 18px; color: var(--neon-gold); font-weight: 900; }
+
+        .custom-stars-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(8, 13, 28, 0.75);
+            border: 1px solid rgba(147, 197, 253, 0.2);
+            border-radius: 13px;
+            padding: 6px 10px;
+            margin-bottom: 10px;
+        }
+        .custom-stars-row label {
+            font-size: 11px;
+            font-weight: 800;
+            color: #cbd5e1;
+        }
+        .custom-stars-input {
+            width: 84px;
+            background: rgba(15, 23, 48, 0.92);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 9px;
+            padding: 5px 8px;
+            color: #fef08a;
+            font-size: 13px;
+            font-weight: 900;
+            text-align: right;
+            outline: none;
+        }
 
         .mult-strip-wrap {
             display: grid;
@@ -559,10 +700,10 @@
         .magic-trigger-btn {
             height: 100%;
             min-height: 36px;
-            padding: 0 10px;
+            padding: 0 11px;
             border-radius: 12px;
             border: 1px solid rgba(52, 211, 153, 0.65);
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.38), rgba(5, 150, 105, 0.25));
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(5, 150, 105, 0.22));
             color: #a7f3d0;
             font-size: 10px;
             font-weight: 900;
@@ -571,86 +712,15 @@
             align-items: center;
             justify-content: center;
             gap: 4px;
-            box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.25);
         }
-        .magic-trigger-btn.open {
-            background: linear-gradient(135deg, #10b981, #059669);
+        .magic-trigger-btn.active {
+            background: linear-gradient(135deg, #10b981, #34d399);
             color: #03150e;
-        }
-
-        .inline-magic-panel {
-            display: none;
-            margin-top: 11px;
-            padding: 13px;
-            border-radius: 18px;
-            background: linear-gradient(180deg, rgba(6, 78, 59, 0.42) 0%, rgba(6, 24, 20, 0.88) 100%);
-            border: 1px solid rgba(52, 211, 153, 0.52);
-        }
-        .inline-magic-panel.open { display: block; animation: fadeIn 0.2s ease; }
-
-        .magic-green-arena {
-            position: relative;
-            height: 112px;
-            border-radius: 15px;
-            overflow: hidden;
-            margin: 8px 0 10px 0;
-            background: radial-gradient(circle at 50% 50%, rgba(52, 211, 153, 0.36) 0%, rgba(5, 150, 105, 0.22) 55%, rgba(3, 22, 16, 0.92) 100%);
-            border: 1px solid rgba(52, 211, 153, 0.45);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 8px;
-        }
-        .magic-spinner-ring {
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            border: 3px dashed rgba(167, 243, 208, 0.75);
-            border-top-color: #fef08a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin-bottom: 4px;
-        }
-        .magic-spinner-ring.spinning { animation: magicSpinFast 0.38s linear infinite; border-style: solid; }
-        @keyframes magicSpinFast {
-            from { transform: rotate(0deg) scale(1.06); }
-            to { transform: rotate(360deg) scale(1.06); }
-        }
-        .magic-drop-title { font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 900; color: #ecfdf5; }
-        .magic-drop-sub { font-size: 10px; color: #a7f3d0; font-weight: 700; margin-top: 2px; }
-
-        .skin-pick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
-        .skin-pick-btn {
-            background: rgba(6, 26, 20, 0.78);
-            border: 1px solid rgba(52, 211, 153, 0.25);
-            border-radius: 11px;
-            padding: 7px 4px;
-            color: #d1fae5;
-            font-size: 10px;
-            font-weight: 800;
-            cursor: pointer;
-            text-align: center;
-        }
-        .skin-pick-btn.active { border-color: #6ee7b7; background: rgba(16, 185, 129, 0.34); color: #fff; }
-        .magic-roll-btn {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 13px;
-            background: linear-gradient(90deg, #059669, #10b981, #34d399);
-            color: #03150e;
-            font-size: 12px;
-            font-weight: 900;
-            text-transform: uppercase;
-            cursor: pointer;
+            box-shadow: 0 0 20px rgba(52, 211, 153, 0.6);
         }
 
         .spin-row { display: grid; grid-template-columns: 1fr 78px; gap: 9px; }
-        .spin-row.single { grid-template-columns: 1fr; }
         .turbo-btn {
             border-radius: 16px;
             border: 1px solid rgba(251, 191, 36, 0.35);
@@ -799,11 +869,11 @@
         }
         .cf-result-screen.open { display: block; animation: bamPop 0.32s cubic-bezier(0.22, 1.35, 0.36, 1); }
 
-        /* 2. MINEFIELD — COSMIC MINES */
+        /* 2. MINEFIELD — COSMIC MINES (СНИЗУ ВВЕРХ + КОЭФФИЦИЕНТЫ СПРАВА) */
         .mines-hud-card {
             border-radius: 20px;
-            padding: 12px 14px;
-            margin-bottom: 11px;
+            padding: 11px 13px;
+            margin-bottom: 10px;
             background:
                 linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.14)),
                 var(--glass-bg);
@@ -819,64 +889,124 @@
             background: rgba(7, 12, 28, 0.78);
             border: 1px solid rgba(147, 197, 253, 0.18);
             border-radius: 13px;
-            padding: 8px 6px;
+            padding: 7px 6px;
         }
         .mines-stat-label { font-size: 9px; color: var(--text-muted); font-weight: 800; text-transform: uppercase; }
-        .mines-stat-val { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 900; margin-top: 2px; color: #67e8f9; }
+        .mines-stat-val { font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 900; margin-top: 2px; color: #67e8f9; }
         .mines-stat-val.gold { color: #fde047; }
-        .mines-stat-val.red { color: #f87171; }
 
         .mines-board-wrap {
             border-radius: 22px;
-            padding: 12px;
-            margin-bottom: 12px;
+            padding: 10px 10px;
+            margin-bottom: 11px;
             background:
                 radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.15), rgba(126, 34, 206, 0.12) 65%, transparent),
-                rgba(7, 11, 26, 0.86);
+                rgba(7, 11, 26, 0.88);
             border: 1px solid rgba(56, 189, 248, 0.34);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(34, 211, 238, 0.08);
         }
-        .mines-grid-5x5 {
+        .mines-rows-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .mines-row-line {
+            display: grid;
+            grid-template-columns: 1fr 56px;
+            align-items: center;
+            gap: 7px;
+            padding: 4px;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .mines-row-line.row-active {
+            border-color: rgba(34, 211, 238, 0.65);
+            background: rgba(34, 211, 238, 0.08);
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.16);
+        }
+        .mines-row-line.row-locked {
+            opacity: 0.45;
+        }
+        .mines-row-line.row-cleared {
+            border-color: rgba(52, 211, 153, 0.32);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .mines-row-cells {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 7px;
+            gap: 6px;
         }
         .mine-cell {
-            aspect-ratio: 1 / 1;
-            border-radius: 13px;
+            aspect-ratio: 1 / 1.05;
+            border-radius: 11px;
             border: 1.5px solid rgba(34, 211, 238, 0.45);
             background: linear-gradient(145deg, rgba(14, 34, 72, 0.88), rgba(15, 18, 48, 0.94));
-            box-shadow: 0 0 12px rgba(34, 211, 238, 0.2), inset 0 1px 0 rgba(186, 230, 253, 0.25);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.18), inset 0 1px 0 rgba(186, 230, 253, 0.22);
             color: #67e8f9;
-            font-size: 20px;
+            font-size: 16px;
             font-weight: 900;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
-        .mine-cell:active:not(.revealed) { transform: scale(0.91); }
+        .mine-cell:active:not(.revealed):not(.locked) { transform: scale(0.91); }
+        .mine-cell.locked {
+            cursor: not-allowed;
+            border-color: rgba(148, 163, 184, 0.2);
+            color: rgba(148, 163, 184, 0.55);
+        }
         .mine-cell.revealed {
             cursor: default;
-            animation: bamPop 0.26s cubic-bezier(0.22, 1.35, 0.36, 1);
+            animation: bamPop 0.24s cubic-bezier(0.22, 1.35, 0.36, 1);
         }
         .mine-cell.safe {
-            background: linear-gradient(145deg, rgba(6, 95, 70, 0.88), rgba(4, 47, 46, 0.95));
+            background: linear-gradient(145deg, rgba(6, 95, 70, 0.9), rgba(4, 47, 46, 0.95));
             border-color: #34d399;
             color: #fde047;
-            box-shadow: 0 0 18px rgba(16, 185, 129, 0.55), inset 0 0 12px rgba(52, 211, 153, 0.35);
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.55), inset 0 0 10px rgba(52, 211, 153, 0.35);
         }
         .mine-cell.mine-hit {
-            background: linear-gradient(145deg, rgba(153, 27, 27, 0.94), rgba(69, 10, 10, 0.98));
+            background: linear-gradient(145deg, rgba(153, 27, 27, 0.95), rgba(69, 10, 10, 0.98));
             border-color: #ef4444;
             color: #fecaca;
-            box-shadow: 0 0 22px rgba(239, 68, 68, 0.78), inset 0 0 14px rgba(248, 113, 113, 0.45);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.78), inset 0 0 12px rgba(248, 113, 113, 0.45);
         }
         .mine-cell.mine-dim {
             opacity: 0.55;
             background: rgba(69, 10, 10, 0.55);
             border-color: rgba(239, 68, 68, 0.45);
+        }
+
+        .row-coeff-badge {
+            height: 100%;
+            min-height: 40px;
+            border-radius: 11px;
+            background: rgba(12, 18, 38, 0.92);
+            border: 1px solid rgba(168, 85, 247, 0.38);
+            color: #e9d5ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2px 4px;
+        }
+        .row-coeff-badge.active {
+            border-color: #22d3ee;
+            color: #67e8f9;
+            background: rgba(8, 47, 73, 0.78);
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.32);
+        }
+        .row-coeff-badge.cleared {
+            border-color: #34d399;
+            color: #fef08a;
+            background: rgba(6, 78, 59, 0.65);
         }
 
         .mines-count-pills {
@@ -1038,7 +1168,7 @@
                 <div class="tile-float-icon">⚡</div>
                 <div>
                     <div class="tile-name">Апгрейд</div>
-                    <div class="tile-desc">Колесо прокачки и зелёный магический дроп</div>
+                    <div class="tile-desc">Колесо прокачки и зелёный магический круг</div>
                 </div>
             </div>
 
@@ -1056,7 +1186,7 @@
                 <div class="tile-float-icon">💣</div>
                 <div>
                     <div class="tile-name">Минное поле</div>
-                    <div class="tile-desc">Сетка 5×5, звёзды и красные мины</div>
+                    <div class="tile-desc">Подъём снизу вверх + коэффициенты справа</div>
                 </div>
             </div>
 
@@ -1071,17 +1201,30 @@
         </div>
     </div>
 
-    <!-- АПГРЕЙД + ВСТРОЕННЫЙ МАГИЧЕСКИЙ ДРОП -->
+    <!-- АПГРЕЙД + ЗЕЛЁНЫЙ МАГИЧЕСКИЙ КРУГ -->
     <div id="view-upgrade" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
-            <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#38bdf8;">⚡ АПГРЕЙД</span>
+            <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#38bdf8;" id="upgradeHeaderTitle">⚡ АПГРЕЙД</span>
         </div>
 
-        <div class="upgrade-stage-card glass-panel">
+        <div class="upgrade-stage-card glass-panel" id="upgradeStageCard">
             <div class="wheel-stage">
                 <div class="wheel-halo"></div>
-                <canvas id="wheelCanvas" width="242" height="242"></canvas>
+                <canvas id="wheelCanvas" width="246" height="246"></canvas>
+
+                <!-- Зелёный магический круг (активируется кнопкой «✨ МАГИЯ») -->
+                <div class="magic-green-circle-overlay" id="magicGreenCircleOverlay">
+                    <div class="magic-outer-ticks"></div>
+                    <div class="magic-emerald-ring" id="magicEmeraldRing">
+                        <div class="magic-emerald-core">
+                            <div class="magic-circle-q" id="magicCircleQ">?</div>
+                            <div class="magic-circle-label" id="magicCircleLabel">МАГИЯ · ВИЛКА</div>
+                            <div class="magic-circle-sub" id="magicCircleSub">Слив до 1 или выше</div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="wheel-center-core">
                     <svg class="star-3d-svg hero" style="width:54px; height:54px;"><use href="#icon-star-3d"/></svg>
                     <div class="chance-value" id="chanceText">47.5%</div>
@@ -1092,44 +1235,49 @@
 
         <div class="slots-grid">
             <div class="slot-card glass-panel" id="sourceItemCard">
-                <div class="item-tier-icon" id="sourceItemIcon">💠</div>
-                <div class="slot-tag">Твоя ставка</div>
+                <div class="item-tier-icon" id="sourceItemIcon">⭐</div>
+                <div class="slot-tag">Ставка звёзд</div>
                 <div class="slot-amount">
                     <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg>
-                    <span id="betCardVal">100</span>
+                    <span id="betCardVal">2</span>
                 </div>
             </div>
             <div class="upgrade-arrow">➔</div>
             <div class="slot-card target glass-panel" id="targetItemCard">
                 <div class="item-tier-icon" id="targetItemIcon">👑</div>
-                <div class="slot-tag">Цель (<span id="multTag">x2</span>)</div>
+                <div class="slot-tag" id="targetSlotTag">Цель (<span id="multTag">x2</span>)</div>
                 <div class="slot-amount">
                     <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg>
-                    <span id="winCardVal">200</span>
+                    <span id="winCardVal">4</span>
                 </div>
             </div>
         </div>
 
         <div class="controls-box glass-panel">
             <div class="control-row-header">
-                <span>Сумма ставки</span>
+                <span>Количество звёзд</span>
                 <span style="color: var(--neon-gold); cursor: pointer;" onclick="setAllIn()">ALL-IN</span>
             </div>
             <div class="bet-buttons">
+                <button class="chip-btn active" onclick="selectBet(2, this)">2 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn" onclick="selectBet(5, this)">5 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
                 <button class="chip-btn" onclick="selectBet(10, this)">10 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
-                <button class="chip-btn" onclick="selectBet(25, this)">25 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
                 <button class="chip-btn" onclick="selectBet(50, this)">50 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
-                <button class="chip-btn active" onclick="selectBet(100, this)">100 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
-                <button class="chip-btn" onclick="selectBet(250, this)">250 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn" onclick="selectBet(100, this)">100 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+            </div>
+
+            <div class="custom-stars-row">
+                <label for="customStarsInput">Своё число звёзд:</label>
+                <input type="number" id="customStarsInput" class="custom-stars-input" value="2" min="1" oninput="onCustomStarsInput()">
             </div>
 
             <div class="control-row-header">
-                <span>Множитель</span>
+                <span>Режим / Множитель</span>
                 <span id="modeInfo" style="color: var(--neon-cyan);">ОБЫЧНЫЙ СПИН</span>
             </div>
 
             <div class="mult-strip-wrap">
-                <button type="button" class="magic-trigger-btn" id="magicToggleBtn" onclick="toggleInlineMagic()">
+                <button type="button" class="magic-trigger-btn" id="magicToggleBtn" onclick="toggleMagicMode()">
                     ✨ МАГИЯ
                 </button>
                 <div class="mult-buttons">
@@ -1139,27 +1287,6 @@
                     <button class="mult-btn" onclick="selectMult(5, this)">x5</button>
                     <button class="mult-btn" onclick="selectMult(10, this)">x10</button>
                 </div>
-            </div>
-
-            <div class="inline-magic-panel" id="inlineMagicPanel">
-                <div class="control-row-header" style="margin-bottom:6px;">
-                    <span style="color:#6ee7b7; font-weight:900;">🧪 МАГИЧЕСКИЙ ДРОП</span>
-                    <span style="color:#a7f3d0; font-size:10px;">Хуже или чуть лучше</span>
-                </div>
-                <div class="skin-pick-grid" id="skinPickGrid">
-                    <button type="button" class="skin-pick-btn" onclick="selectMagicSkin('🗡️', 'Клинок', 25, this)">🗡️ Клинок<br>25 ⭐️</button>
-                    <button type="button" class="skin-pick-btn active" onclick="selectMagicSkin('🔮', 'Сфера', 50, this)">🔮 Сфера<br>50 ⭐️</button>
-                    <button type="button" class="skin-pick-btn" onclick="selectMagicSkin('👑', 'Корона', 100, this)">👑 Корона<br>100 ⭐️</button>
-                    <button type="button" class="skin-pick-btn" onclick="selectMagicSkin('💎', 'Кристалл', 200, this)">💎 Кристалл<br>200 ⭐️</button>
-                </div>
-                <div class="magic-green-arena" id="magicGreenArena">
-                    <div class="magic-spinner-ring" id="magicSpinnerRing">🔮</div>
-                    <div class="magic-drop-title" id="magicDropResultTitle">СТАВКА: 🔮 СФЕРА (50 ⭐️)</div>
-                    <div class="magic-drop-sub" id="magicDropResultSub">Нажми «БАМ! ЗАБРАТЬ ДРОП»</div>
-                </div>
-                <button type="button" class="magic-roll-btn" id="magicRollBtn" onclick="rollInlineMagicDrop()">
-                    ⚡ БАМ! ЗАБРАТЬ МАГИЧЕСКИЙ ДРОП
-                </button>
             </div>
         </div>
 
@@ -1204,7 +1331,6 @@
                 Потенциальный выигрыш: <b id="cfWinPreview" style="color:#34d399;">192 ⭐️</b>
             </div>
 
-            <!-- Отдельный экран результата -->
             <div class="cf-result-screen" id="cfResultScreen">
                 <div id="cfResultBadge" style="font-family:'Orbitron',sans-serif; font-size:15px; font-weight:900; color:#fef08a;">
                     ПОБЕДА!
@@ -1253,7 +1379,7 @@
         </div>
     </div>
 
-    <!-- 2. MINEFIELD — COSMIC MINES -->
+    <!-- 2. MINEFIELD — COSMIC MINES (СНИЗУ ВВЕРХ + КОЭФФИЦИЕНТЫ СПРАВА) -->
     <div id="view-mines" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
@@ -1263,11 +1389,11 @@
         <div class="mines-hud-card">
             <div class="mines-top-stats">
                 <div class="mines-stat-pill">
-                    <div class="mines-stat-label">Открыто</div>
-                    <div class="mines-stat-val" id="minesOpenedCount">0 / 25</div>
+                    <div class="mines-stat-label">Ряд (снизу)</div>
+                    <div class="mines-stat-val" id="minesFloorIndicator">0 / 5</div>
                 </div>
                 <div class="mines-stat-pill">
-                    <div class="mines-stat-label">Множитель</div>
+                    <div class="mines-stat-label">Коэфф. ряда</div>
                     <div class="mines-stat-val" id="minesCurrentMult">1.00x</div>
                 </div>
                 <div class="mines-stat-pill">
@@ -1275,24 +1401,24 @@
                     <div class="mines-stat-val gold" id="minesCurrentPayout">0 ⭐️</div>
                 </div>
             </div>
-            <div id="minesStatusBanner" style="text-align:center; font-size:11px; font-weight:800; color:#bae6fd; margin-top:8px;">
-                Выбери ставку и число мин, затем нажми «НОВАЯ ИГРА»
+            <div id="minesStatusBanner" style="text-align:center; font-size:11px; font-weight:800; color:#bae6fd; margin-top:7px;">
+                Начинай с самого нижнего ряда (1-й ряд). Коэффициент справа растёт вверх!
             </div>
         </div>
 
         <div class="mines-board-wrap">
-            <div class="mines-grid-5x5" id="minesGrid5x5"></div>
+            <div class="mines-rows-stack" id="minesRowsStack"></div>
         </div>
 
         <div class="controls-box glass-panel">
             <div class="control-row-header">
                 <span>Ставка</span>
-                <span style="color:var(--neon-gold);">5×5 = 25 ячеек</span>
+                <span style="color:var(--neon-gold);">5 рядов · снизу вверх</span>
             </div>
             <div class="bet-buttons">
-                <button class="chip-btn" onclick="selectMinesBet(10, this)">10 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn active" onclick="selectMinesBet(10, this)">10 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
                 <button class="chip-btn" onclick="selectMinesBet(25, this)">25 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
-                <button class="chip-btn active" onclick="selectMinesBet(50, this)">50 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn" onclick="selectMinesBet(50, this)">50 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
                 <button class="chip-btn" onclick="selectMinesBet(100, this)">100 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
                 <button class="chip-btn" onclick="selectMinesBet(250, this)">250 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
             </div>
@@ -1301,7 +1427,7 @@
                 <span>Количество красных мин</span>
                 <span id="minesCountLabel" style="color:#f87171;">5 мин</span>
             </div>
-            <div class="mines-count-pills" style="margin-bottom:12px;">
+            <div class="mines-count-pills" style="margin-bottom:11px;">
                 <button type="button" class="mines-cnt-btn" onclick="selectMinesCount(3, this)">3 💣</button>
                 <button type="button" class="mines-cnt-btn active" onclick="selectMinesCount(5, this)">5 💣</button>
                 <button type="button" class="mines-cnt-btn" onclick="selectMinesCount(8, this)">8 💣</button>
@@ -1365,7 +1491,7 @@
             </div>
         </div>
 
-        <div class="spin-row single">
+        <div class="spin-row" style="grid-template-columns:1fr;">
             <button class="primary-action-btn" id="rocketBtn" onclick="handleRocketAction()">ПОСТАВИТЬ</button>
         </div>
     </div>
@@ -1454,9 +1580,9 @@
 
         setTimeout(() => {
             document.getElementById('splashScreen').classList.add('fade-out');
-        }, 950);
+        }, 900);
 
-        /* ЗВУКИ ИНТЕРФЕЙСА (WEB AUDIO API) */
+        /* ЗВУКИ ИНТЕРФЕЙСА */
         let soundEnabled = localStorage.getItem('stars_sound_enabled') !== '0';
         let audioCtx = null;
 
@@ -1513,7 +1639,6 @@
                 btn.classList.toggle('off', !soundEnabled);
             }
         }
-
         function toggleSound() {
             soundEnabled = !soundEnabled;
             localStorage.setItem('stars_sound_enabled', soundEnabled ? '1' : '0');
@@ -1845,22 +1970,65 @@
             tg.showAlert(`🎁 Заявка на вывод «${name}» принята!`);
         }
 
-        /* АПГРЕЙД + ВСТРОЕННАЯ МАГИЯ */
-        let currentBet = 100, currentMult = 2, isFastSpin = false;
+        /* АПГРЕЙД + ЗЕЛЁНЫЙ МАГИЧЕСКИЙ КРУГ */
+        let currentBet = 2, currentMult = 2, isFastSpin = false;
+        let magicModeEnabled = false;
         const HOUSE_RTP = 0.95;
         let currentAngle = 0, isSpinning = false;
-        let inlineMagicOpen = false, isMagicRolling = false;
-        let pickedSkin = { icon: '🔮', name: 'Сфера', value: 50 };
 
         const wCanvas = document.getElementById('wheelCanvas');
         const wCtx = wCanvas.getContext('2d');
         function getChance() { return Math.min(85, +((HOUSE_RTP / currentMult) * 100).toFixed(1)); }
 
+        function updateMagicVisualState() {
+            const stageCard = document.getElementById('upgradeStageCard');
+            const magicBtn = document.getElementById('magicToggleBtn');
+            const spinBtn = document.getElementById('spinBtn');
+            const targetCard = document.getElementById('targetItemCard');
+            const targetIcon = document.getElementById('targetItemIcon');
+            const targetTag = document.getElementById('targetSlotTag');
+            const winVal = document.getElementById('winCardVal');
+
+            stageCard.classList.toggle('magic-mode', magicModeEnabled);
+            magicBtn.classList.toggle('active', magicModeEnabled);
+            targetCard.classList.toggle('magic-target', magicModeEnabled);
+
+            if (magicModeEnabled) {
+                document.getElementById('upgradeHeaderTitle').innerText = '✨ МАГИЯ · ЗЕЛЁНЫЙ КРУГ';
+                document.getElementById('modeInfo').innerText = '✨ МАГИЯ ВКЛЮЧЕНА';
+                spinBtn.classList.add('magic-btn');
+                spinBtn.innerText = isSpinning ? 'МАГИЯ КРУТИТ...' : '✨ МАГИЯ · КРУТИТЬ';
+                targetIcon.innerText = '🍀';
+                targetTag.innerHTML = 'Вилка дропа';
+                const minDrop = currentBet >= 2 ? 1 : 0;
+                const maxDrop = Math.max(minDrop + 1, Math.round(currentBet * 1.8));
+                winVal.innerText = `${minDrop}..${maxDrop}`;
+                document.getElementById('magicCircleLabel').innerText = `СТАВКА: ${currentBet} ⭐️`;
+                document.getElementById('magicCircleSub').innerText = `Слив до ${minDrop} или до ${maxDrop} ⭐️`;
+            } else {
+                document.getElementById('upgradeHeaderTitle').innerText = '⚡ АПГРЕЙД';
+                document.getElementById('modeInfo').innerText = isFastSpin ? '⚡ БЫСТРЫЙ СПИН' : 'ОБЫЧНЫЙ СПИН';
+                spinBtn.classList.remove('magic-btn');
+                spinBtn.innerText = isSpinning ? 'УЛУЧШАЕМ...' : 'АПГРЕЙДИТЬ';
+                targetIcon.innerText = '👑';
+                targetTag.innerHTML = `Цель (<span id="multTag">x${currentMult}</span>)`;
+                winVal.innerText = Math.floor(currentBet * currentMult);
+            }
+        }
+
+        function toggleMagicMode() {
+            if (isSpinning) return;
+            playSfx('gem');
+            magicModeEnabled = !magicModeEnabled;
+            document.getElementById('magicCircleQ').innerText = '?';
+            updateMagicVisualState();
+        }
+
         function updateUI(shouldSync = true) {
             document.getElementById('balanceDisplay').innerText = balance;
             document.getElementById('betCardVal').innerText = currentBet;
-            document.getElementById('multTag').innerText = 'x' + currentMult;
-            document.getElementById('winCardVal').innerText = Math.floor(currentBet * currentMult);
+            const inp = document.getElementById('customStarsInput');
+            if (inp && document.activeElement !== inp) inp.value = currentBet;
             document.getElementById('chanceText').innerText = getChance().toFixed(1) + '%';
             document.getElementById('statTurnover').innerText = totalTurnover;
             document.getElementById('statDeposited').innerText = totalDeposited;
@@ -1869,90 +2037,28 @@
             localStorage.setItem('stars_turnover', totalTurnover);
             localStorage.setItem('stars_deposited', totalDeposited);
             localStorage.setItem('stars_spins', totalSpins);
+            updateMagicVisualState();
             drawWheel();
             updateCosmicFlipPreview();
             updateMinesHud();
             if (shouldSync) syncUserToServer();
         }
 
-        function toggleInlineMagic() {
-            if (isMagicRolling) return;
-            playSfx('click');
-            inlineMagicOpen = !inlineMagicOpen;
-            document.getElementById('inlineMagicPanel').classList.toggle('open', inlineMagicOpen);
-            document.getElementById('magicToggleBtn').classList.toggle('open', inlineMagicOpen);
-        }
-
-        function selectMagicSkin(icon, name, value, btn) {
-            if (isMagicRolling) return;
-            playSfx('click');
-            pickedSkin = { icon, name, value };
-            document.querySelectorAll('#skinPickGrid .skin-pick-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById('magicSpinnerRing').innerText = icon;
-            document.getElementById('magicDropResultTitle').innerText = `СТАВКА: ${icon} ${name.toUpperCase()} (${value} ⭐️)`;
-            document.getElementById('magicDropResultSub').innerText = `Множитель x${currentMult} · Предмет всегда остаётся`;
-        }
-
-        function rollInlineMagicDrop() {
-            if (isMagicRolling) return;
-            if (balance < pickedSkin.value) {
-                triggerLoseEffect();
-                document.getElementById('magicDropResultTitle').innerText = 'НЕ ХВАТАЕТ ЗВЁЗД';
-                return;
+        function onCustomStarsInput() {
+            if (isSpinning) return;
+            const val = parseInt(document.getElementById('customStarsInput').value);
+            if (!isNaN(val) && val >= 1) {
+                currentBet = val;
+                document.querySelectorAll('#view-upgrade .bet-buttons .chip-btn').forEach(b => b.classList.remove('active'));
+                updateUI(false);
             }
-            isMagicRolling = true;
-            playSfx('gem');
-            const ring = document.getElementById('magicSpinnerRing');
-            const btn = document.getElementById('magicRollBtn');
-            const arena = document.getElementById('magicGreenArena');
-            btn.disabled = true; ring.classList.add('spinning'); arena.classList.remove('bam-anim');
-
-            const betCost = pickedSkin.value;
-            balance -= betCost; totalTurnover += betCost; totalSpins += 1;
-            updateUI(false);
-
-            const icons = ['🗡️', '🔮', '👑', '💎', '🛡️', '🔥', '⚡', '🌌'];
-            let idx = 0;
-            const timer = setInterval(() => { ring.innerText = icons[idx++ % icons.length]; }, 90);
-
-            setTimeout(() => {
-                clearInterval(timer);
-                ring.classList.remove('spinning');
-                const isBetter = Math.random() < 0.48;
-                const poolBetter = [
-                    { icon: '💎', name: 'Кристалл души', mult: 1.35 },
-                    { icon: '👑', name: 'Корона мастера', mult: 1.55 },
-                    { icon: '🌌', name: 'Астральный клинок', mult: 1.80 }
-                ];
-                const poolWorse = [
-                    { icon: '🛡️', name: 'Потёртый щит', mult: 0.50 },
-                    { icon: '🗡️', name: 'Старый клинок', mult: 0.65 },
-                    { icon: '🔮', name: 'Тусклая сфера', mult: 0.78 }
-                ];
-                const chosen = isBetter ? poolBetter[Math.floor(Math.random() * poolBetter.length)] : poolWorse[Math.floor(Math.random() * poolWorse.length)];
-                const dropStars = Math.max(1, Math.round(betCost * chosen.mult));
-                balance += dropStars;
-                ring.innerText = chosen.icon;
-                void arena.offsetWidth;
-                arena.classList.add('bam-anim');
-                document.getElementById('magicDropResultTitle').innerText = `БАМ! ${chosen.icon} ${chosen.name.toUpperCase()} (${dropStars} ⭐️)`;
-                document.getElementById('magicDropResultSub').innerText = `${isBetter ? 'ЧУТЬ ЛУЧШЕ' : 'ХУЖЕ · СЕЙВ'} (${chosen.mult}x)`;
-                const rect = arena.getBoundingClientRect();
-                if (isBetter) triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
-                else spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16, ['#34d399', '#a7f3d0']);
-                addLiveDrop(displayName, dropStars, chosen.mult.toFixed(2), true);
-                sendRealActivity('magic_drop', betCost, dropStars, chosen.mult.toFixed(2));
-                isMagicRolling = false; btn.disabled = false;
-                updateUI(true);
-            }, 1000);
         }
 
         function toggleTurbo() {
             playSfx('click');
             isFastSpin = !isFastSpin;
             document.getElementById('turboBtn').classList.toggle('active', isFastSpin);
-            document.getElementById('modeInfo').innerText = isFastSpin ? '⚡ БЫСТРЫЙ СПИН' : 'ОБЫЧНЫЙ СПИН';
+            updateMagicVisualState();
         }
         function selectBet(amount, btn) {
             if (isSpinning) return;
@@ -1972,7 +2078,7 @@
         }
 
         function drawWheel() {
-            const cx = wCanvas.width / 2, cy = wCanvas.height / 2, radius = 100, lineWidth = 16;
+            const cx = wCanvas.width / 2, cy = wCanvas.height / 2, radius = 102, lineWidth = 16;
             wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
             wCtx.beginPath(); wCtx.arc(cx, cy, radius, 0, Math.PI * 2);
             wCtx.strokeStyle = 'rgba(22, 30, 56, 0.85)'; wCtx.lineWidth = lineWidth; wCtx.stroke();
@@ -2003,16 +2109,71 @@
 
         function startUpgrade() {
             if (isSpinning) return;
-            currentAngle = 0; drawWheel();
-            if (balance < currentBet) { triggerLoseEffect(); return; }
-            isSpinning = true; playSfx('gem');
-            const betSnapshot = currentBet, multSnapshot = currentMult;
-            balance -= betSnapshot; totalTurnover += betSnapshot; totalSpins += 1; updateUI(false);
+            const betSnapshot = Math.max(1, parseInt(document.getElementById('customStarsInput').value) || currentBet);
+            currentBet = betSnapshot;
+            if (balance < betSnapshot) { triggerLoseEffect(); return; }
+
+            isSpinning = true;
+            balance -= betSnapshot;
+            totalTurnover += betSnapshot;
+            totalSpins += 1;
+            updateUI(false);
 
             const spinBtn = document.getElementById('spinBtn');
             const badge = document.getElementById('statusBadge');
-            spinBtn.disabled = true; badge.innerText = 'УЛУЧШАЕМ...';
+            spinBtn.disabled = true;
 
+            if (magicModeEnabled) {
+                playSfx('gem');
+                const ring = document.getElementById('magicEmeraldRing');
+                const qEl = document.getElementById('magicCircleQ');
+                ring.classList.add('rolling');
+                qEl.innerText = '✦';
+                document.getElementById('magicCircleLabel').innerText = 'МАГИЯ КРУТИТ...';
+
+                const previewVals = [1, 2, 3, 4, 5];
+                let pIdx = 0;
+                const tickTimer = setInterval(() => {
+                    qEl.innerText = previewVals[pIdx++ % previewVals.length] + '⭐';
+                }, 85);
+
+                setTimeout(() => {
+                    clearInterval(tickTimer);
+                    ring.classList.remove('rolling');
+
+                    // Вилка дропа: может слить до 1 звезды (если ставка >= 2), либо дать чуть больше (например +1..+2 звезды)
+                    let droppedStars;
+                    if (betSnapshot >= 2 && Math.random() < 0.52) {
+                        droppedStars = 1;
+                    } else {
+                        const extra = Math.max(1, Math.round(betSnapshot * (0.25 + Math.random() * 0.75)));
+                        droppedStars = betSnapshot + extra;
+                    }
+
+                    balance += droppedStars;
+                    qEl.innerText = `${droppedStars}⭐`;
+                    const isUp = droppedStars > betSnapshot;
+                    document.getElementById('magicCircleLabel').innerText = isUp ? `ПЛЮС! +${droppedStars - betSnapshot} ⭐` : `ДРОП: ${droppedStars} ⭐`;
+                    document.getElementById('magicCircleSub').innerText = `Было ${betSnapshot} → стало ${droppedStars} ⭐️`;
+
+                    const rect = ring.getBoundingClientRect();
+                    if (isUp) triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                    else spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24, ['#34d399', '#a7f3d0', '#fbbf24']);
+
+                    const ratio = (droppedStars / betSnapshot).toFixed(2);
+                    addLiveDrop(displayName, droppedStars, ratio, isUp);
+                    sendRealActivity('magic_circle', betSnapshot, droppedStars, ratio);
+                    isSpinning = false;
+                    updateUI(true);
+                }, isFastSpin ? 520 : 1250);
+                return;
+            }
+
+            playSfx('gem');
+            currentAngle = 0; drawWheel();
+            badge.innerText = 'УЛУЧШАЕМ...';
+
+            const multSnapshot = currentMult;
             const chanceFrac = getChance() / 100;
             const isWin = Math.random() < chanceFrac;
             const winArc = Math.PI * 2 * chanceFrac;
@@ -2158,48 +2319,48 @@
             }, 950);
         }
 
-        /* 2. MINEFIELD — COSMIC MINES (5x5 = 25 ЯЧЕЕК) */
-        const MINES_TOTAL_CELLS = 25;
-        let minesBet = 50;
+        /* 2. MINEFIELD — COSMIC MINES (ПОЭТАЖНЫЙ ПОДЪЁМ СНИЗУ ВВЕРХ + КОЭФФИЦИЕНТЫ СПРАВА) */
+        // row 0 = самый нижний ряд (1-й этаж), row 4 = самый верхний ряд (5-й этаж)
+        const MINES_ROWS = 5;
+        const MINES_COLS = 5;
+        let minesBet = 10;
         let minesCount = 5;
         let minesActive = false;
-        let minesBoard = []; // boolean[] true = mine
-        let minesRevealed = []; // boolean[]
-        let minesOpenedSafe = 0;
+        let minesCurrentRow = 0; // 0..4 (снизу вверх)
+        let minesRowMines = []; // number[][] (индексы мин в каждом ряду)
+        let minesRowPicked = []; // (number|null)[] (открытая ячейка в каждом ряду)
+        let minesExplodedPos = null; // { r, c }
 
-        function calcMinesMultiplier(openedSafe, totalMines) {
-            if (openedSafe <= 0) return 1.0;
-            let mult = 0.96;
-            const safeTotal = MINES_TOTAL_CELLS - totalMines;
-            for (let i = 0; i < openedSafe; i++) {
-                mult *= (MINES_TOTAL_CELLS - i) / Math.max(1, safeTotal - i);
-            }
-            return +mult.toFixed(2);
+        function getRowCoeff(rowIdx1Based, totalMines) {
+            const safePerRow = Math.max(1, MINES_COLS - Math.min(4, Math.ceil(totalMines / MINES_ROWS)));
+            const stepFactor = (MINES_COLS / safePerRow) * 0.96;
+            return +(Math.pow(stepFactor, rowIdx1Based)).toFixed(2);
         }
 
         function getMinesCurrentMult() {
-            return calcMinesMultiplier(minesOpenedSafe, minesCount);
+            if (minesCurrentRow <= 0) return 1.00;
+            return getRowCoeff(minesCurrentRow, minesCount);
         }
 
         function getMinesCurrentPayout() {
-            if (!minesActive || minesOpenedSafe === 0) return 0;
+            if (!minesActive || minesCurrentRow <= 0) return 0;
             return Math.floor(minesBet * getMinesCurrentMult());
         }
 
         function updateMinesHud() {
-            document.getElementById('minesOpenedCount').innerText = `${minesOpenedSafe} / 25`;
+            document.getElementById('minesFloorIndicator').innerText = `${minesCurrentRow} / ${MINES_ROWS}`;
             const mult = getMinesCurrentMult();
             document.getElementById('minesCurrentMult').innerText = mult.toFixed(2) + 'x';
             document.getElementById('minesCurrentPayout').innerText = getMinesCurrentPayout() + ' ⭐️';
             document.getElementById('minesCountLabel').innerText = `${minesCount} мин`;
 
             const btn = document.getElementById('minesPrimaryBtn');
-            if (minesActive && minesOpenedSafe > 0) {
+            if (minesActive && minesCurrentRow > 0) {
                 btn.classList.add('cashout');
                 btn.innerText = `💎 ЗАБРАТЬ ${getMinesCurrentPayout()} ⭐️`;
             } else if (minesActive) {
                 btn.classList.remove('cashout');
-                btn.innerText = `ОТКРЫВАЙ ЯЧЕЙКИ (СТАВКА ${minesBet} ⭐️)`;
+                btn.innerText = `ВЫБЕРИ КЛЕТКУ В НИЖНЕМ РЯДУ`;
             } else {
                 btn.classList.remove('cashout');
                 btn.innerText = '💣 НОВАЯ ИГРА';
@@ -2221,42 +2382,74 @@
             minesCount = cnt;
             document.querySelectorAll('.mines-cnt-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            renderMinesBoard();
             updateMinesHud();
         }
 
         function renderMinesBoard() {
-            const grid = document.getElementById('minesGrid5x5');
-            if (!grid) return;
-            if (minesBoard.length !== MINES_TOTAL_CELLS) {
-                minesBoard = Array(MINES_TOTAL_CELLS).fill(false);
-                minesRevealed = Array(MINES_TOTAL_CELLS).fill(false);
+            const stack = document.getElementById('minesRowsStack');
+            if (!stack) return;
+            if (minesRowMines.length !== MINES_ROWS) {
+                minesRowMines = Array.from({ length: MINES_ROWS }, () => []);
+                minesRowPicked = Array(MINES_ROWS).fill(null);
             }
-            grid.innerHTML = '';
-            for (let i = 0; i < MINES_TOTAL_CELLS; i++) {
-                const cell = document.createElement('button');
-                cell.type = 'button';
-                cell.className = 'mine-cell';
-                const isRev = minesRevealed[i];
-                const isMine = minesBoard[i];
 
-                if (isRev) {
-                    cell.classList.add('revealed');
-                    if (isMine) {
-                        cell.classList.add('mine-hit');
-                        cell.innerHTML = '⚠️';
+            stack.innerHTML = '';
+            // Рендерим сверху вниз: row = 4 (верхний, макс коэфф) -> row = 0 (нижний, старт)
+            for (let r = MINES_ROWS - 1; r >= 0; r--) {
+                const coeff = getRowCoeff(r + 1, minesCount);
+                const rowLine = document.createElement('div');
+                rowLine.className = 'mines-row-line';
+
+                const isCleared = minesRowPicked[r] !== null && !(minesExplodedPos && minesExplodedPos.r === r);
+                const isCurrentActive = minesActive && r === minesCurrentRow;
+                const isLocked = minesActive && r > minesCurrentRow;
+
+                if (isCurrentActive) rowLine.classList.add('row-active');
+                else if (isLocked) rowLine.classList.add('row-locked');
+                else if (isCleared) rowLine.classList.add('row-cleared');
+
+                const cellsWrap = document.createElement('div');
+                cellsWrap.className = 'mines-row-cells';
+
+                for (let c = 0; c < MINES_COLS; c++) {
+                    const cell = document.createElement('button');
+                    cell.type = 'button';
+                    cell.className = 'mine-cell';
+
+                    const pickedCol = minesRowPicked[r];
+                    const hasMineHere = minesRowMines[r].includes(c);
+
+                    if (pickedCol === c) {
+                        cell.classList.add('revealed');
+                        if (hasMineHere) {
+                            cell.classList.add('mine-hit');
+                            cell.innerHTML = '⚠️';
+                        } else {
+                            cell.classList.add('safe');
+                            cell.innerHTML = '⭐';
+                        }
+                    } else if (!minesActive && hasMineHere && minesRowPicked.some(x => x !== null)) {
+                        cell.classList.add('mine-dim');
+                        cell.innerHTML = '💣';
                     } else {
-                        cell.classList.add('safe');
-                        cell.innerHTML = '⭐';
+                        cell.innerHTML = '✦';
+                        if (isLocked || !minesActive) cell.classList.add('locked');
                     }
-                } else if (!minesActive && isMine && minesOpenedSafe > 0) {
-                    cell.classList.add('mine-dim');
-                    cell.innerHTML = '💣';
-                } else {
-                    cell.innerHTML = '✦';
+
+                    cell.onclick = () => onMinesRowCellClick(r, c, cell);
+                    cellsWrap.appendChild(cell);
                 }
 
-                cell.onclick = () => onMineCellClick(i, cell);
-                grid.appendChild(cell);
+                const badge = document.createElement('div');
+                badge.className = 'row-coeff-badge';
+                if (isCurrentActive) badge.classList.add('active');
+                else if (isCleared) badge.classList.add('cleared');
+                badge.innerText = `x${coeff.toFixed(2)}`;
+
+                rowLine.appendChild(cellsWrap);
+                rowLine.appendChild(badge);
+                stack.appendChild(rowLine);
             }
         }
 
@@ -2273,79 +2466,91 @@
             totalSpins += 1;
             updateUI(false);
 
-            minesBoard = Array(MINES_TOTAL_CELLS).fill(false);
-            minesRevealed = Array(MINES_TOTAL_CELLS).fill(false);
-            minesOpenedSafe = 0;
             minesActive = true;
+            minesCurrentRow = 0; // всегда начинаем с самого нижнего ряда (1-й снизу)
+            minesExplodedPos = null;
+            minesRowPicked = Array(MINES_ROWS).fill(null);
 
-            let placed = 0;
-            while (placed < minesCount) {
-                const idx = Math.floor(Math.random() * MINES_TOTAL_CELLS);
-                if (!minesBoard[idx]) {
-                    minesBoard[idx] = true;
-                    placed++;
+            // Распределяем мины по рядам (минимум 1 мина в каждом ряду, чтобы в каждом ряду был риск и рост коэфф.)
+            minesRowMines = Array.from({ length: MINES_ROWS }, () => []);
+            let remainingMines = minesCount;
+            for (let r = 0; r < MINES_ROWS && remainingMines > 0; r++) {
+                const mIdx = Math.floor(Math.random() * MINES_COLS);
+                minesRowMines[r].push(mIdx);
+                remainingMines--;
+            }
+            while (remainingMines > 0) {
+                const r = Math.floor(Math.random() * MINES_ROWS);
+                const c = Math.floor(Math.random() * MINES_COLS);
+                if (!minesRowMines[r].includes(c) && minesRowMines[r].length < MINES_COLS - 1) {
+                    minesRowMines[r].push(c);
+                    remainingMines--;
                 }
             }
 
-            document.getElementById('minesStatusBanner').innerText = `Раунд начат! Осторожно: ${minesCount} красных мин на поле`;
+            document.getElementById('minesStatusBanner').innerText = `Нижний ряд активен (x${getRowCoeff(1, minesCount).toFixed(2)}) — выбери ячейку!`;
             renderMinesBoard();
             updateMinesHud();
             syncUserToServer();
         }
 
         function cashoutMinesGame() {
-            if (!minesActive || minesOpenedSafe === 0) return;
+            if (!minesActive || minesCurrentRow <= 0) return;
             const payout = getMinesCurrentPayout();
             const mult = getMinesCurrentMult();
             balance += payout;
             minesActive = false;
+            renderMinesBoard();
             updateMinesHud();
             updateUI(true);
 
-            const banner = document.getElementById('minesStatusBanner');
-            banner.innerText = `✅ Забрано ${payout} ⭐️ (${mult.toFixed(2)}x) за ${minesOpenedSafe} звёзд!`;
-            const rect = document.getElementById('minesGrid5x5').getBoundingClientRect();
+            document.getElementById('minesStatusBanner').innerText = `✅ Забрано ${payout} ⭐️ (${mult.toFixed(2)}x) на ${minesCurrentRow}-м ряду!`;
+            const rect = document.getElementById('minesRowsStack').getBoundingClientRect();
             triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
             addLiveDrop(displayName, payout, mult.toFixed(2), true);
             sendRealActivity('cosmic_mines', minesBet, payout, mult.toFixed(2));
         }
 
         function handleMinesPrimaryBtn() {
-            if (minesActive && minesOpenedSafe > 0) cashoutMinesGame();
+            if (minesActive && minesCurrentRow > 0) cashoutMinesGame();
             else if (!minesActive) startNewMinesGame();
         }
 
-        function onMineCellClick(idx, cellEl) {
-            if (!minesActive || minesRevealed[idx]) return;
-            minesRevealed[idx] = true;
+        function onMinesRowCellClick(rowIdx, colIdx, cellEl) {
+            if (!minesActive) return;
+            if (rowIdx !== minesCurrentRow) {
+                playSfx('click');
+                document.getElementById('minesStatusBanner').innerText = `Сначала пройди ряд №${minesCurrentRow + 1} (снизу вверх)!`;
+                return;
+            }
+            if (minesRowPicked[rowIdx] !== null) return;
 
-            if (minesBoard[idx]) {
+            minesRowPicked[rowIdx] = colIdx;
+
+            if (minesRowMines[rowIdx].includes(colIdx)) {
                 minesActive = false;
-                for (let i = 0; i < MINES_TOTAL_CELLS; i++) {
-                    if (minesBoard[i]) minesRevealed[i] = true;
-                }
+                minesExplodedPos = { r: rowIdx, c: colIdx };
                 renderMinesBoard();
                 updateMinesHud();
                 updateUI(true);
                 triggerLoseEffect();
-                document.getElementById('minesStatusBanner').innerText = `💥 Взрыв мины! Потеряно ${minesBet} ⭐️`;
+                document.getElementById('minesStatusBanner').innerText = `💥 Мина на ${rowIdx + 1}-м ряду! Потеряно ${minesBet} ⭐️`;
                 addLiveDrop(displayName, minesBet, getMinesCurrentMult().toFixed(2), false);
                 sendRealActivity('cosmic_mines', minesBet, 0, getMinesCurrentMult().toFixed(2));
                 return;
             }
 
             playSfx('gem');
-            minesOpenedSafe++;
-            cellEl.classList.add('revealed', 'safe');
-            cellEl.innerHTML = '⭐';
+            minesCurrentRow++;
             const rect = cellEl.getBoundingClientRect();
             spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, ['#34d399', '#fef08a', '#22d3ee']);
 
-            const safeTotal = MINES_TOTAL_CELLS - minesCount;
-            if (minesOpenedSafe >= safeTotal) {
+            if (minesCurrentRow >= MINES_ROWS) {
                 cashoutMinesGame();
             } else {
-                document.getElementById('minesStatusBanner').innerText = `⭐ Безопасно! Текущий приз: ${getMinesCurrentPayout()} ⭐️`;
+                const nextCoeff = getRowCoeff(minesCurrentRow + 1, minesCount).toFixed(2);
+                document.getElementById('minesStatusBanner').innerText = `⭐ Ряд пройден! Приз: ${getMinesCurrentPayout()} ⭐️ · Следующий ряд: x${nextCoeff}`;
+                renderMinesBoard();
                 updateMinesHud();
             }
         }
