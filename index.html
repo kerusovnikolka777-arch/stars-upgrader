@@ -368,6 +368,18 @@
                 linear-gradient(145deg, #7e22ce 0%, #be185d 100%);
             box-shadow: 0 10px 28px rgba(168, 85, 247, 0.28);
         }
+        .game-tile.tile-coinflip {
+            background:
+                linear-gradient(180deg, rgba(18, 22, 46, 0.25) 0%, rgba(8, 12, 28, 0.9) 100%),
+                linear-gradient(145deg, #0f766e 0%, #1d4ed8 100%);
+            box-shadow: 0 10px 28px rgba(34, 211, 238, 0.22);
+        }
+        .game-tile.tile-magic {
+            background:
+                linear-gradient(180deg, rgba(10, 32, 26, 0.25) 0%, rgba(7, 16, 22, 0.9) 100%),
+                linear-gradient(145deg, #059669 0%, #0d9488 100%);
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.26);
+        }
         .tile-tag {
             align-self: flex-start;
             background: rgba(6, 10, 22, 0.72);
@@ -398,6 +410,7 @@
             align-items: center;
             justify-content: space-between;
             margin-bottom: 10px;
+            gap: 8px;
         }
         .back-lobby-btn {
             background: var(--glass-bg);
@@ -409,6 +422,29 @@
             font-weight: 800;
             cursor: pointer;
         }
+        .mode-switch-pill {
+            display: inline-flex;
+            background: rgba(10, 15, 32, 0.85);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 3px;
+            gap: 3px;
+        }
+        .mode-pill-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 5px 9px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        .mode-pill-btn.active {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(34, 211, 238, 0.22));
+            color: #fff;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
 
         .upgrade-stage-card {
             border-radius: 24px;
@@ -419,6 +455,12 @@
             background:
                 radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.16), transparent 65%),
                 var(--glass-bg);
+        }
+        .upgrade-stage-card.magic-theme {
+            background:
+                radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.22), transparent 65%),
+                var(--glass-bg);
+            border-color: rgba(52, 211, 153, 0.35);
         }
         .wheel-stage {
             position: relative;
@@ -438,7 +480,10 @@
             filter: blur(8px);
             pointer-events: none;
         }
-        #wheelCanvas { position: relative; z-index: 2; }
+        .wheel-halo.green-halo {
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.34) 0%, rgba(52, 211, 153, 0.14) 60%, transparent 72%);
+        }
+        #wheelCanvas, #magicWheelCanvas { position: relative; z-index: 2; }
         .wheel-center-core {
             position: absolute;
             z-index: 3;
@@ -462,6 +507,10 @@
             color: #fff;
             margin-top: 2px;
             text-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
+        }
+        .chance-value.green-txt {
+            color: #6ee7b7;
+            text-shadow: 0 0 14px rgba(16, 185, 129, 0.65);
         }
         .status-badge {
             margin-top: 3px;
@@ -491,13 +540,18 @@
             border-color: rgba(251, 191, 36, 0.42);
             background: linear-gradient(180deg, rgba(251, 191, 36, 0.13) 0%, rgba(15, 22, 44, 0.72) 100%);
         }
+        .slot-card.magic-safe {
+            border-color: rgba(52, 211, 153, 0.45);
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.16) 0%, rgba(10, 26, 24, 0.78) 100%);
+        }
         .slot-card.upgraded-glow {
             transform: scale(1.05);
             border-color: #34d399 !important;
             box-shadow: 0 0 28px rgba(16, 185, 129, 0.65), inset 0 0 16px rgba(251, 191, 36, 0.35);
         }
         .item-tier-icon { font-size: 24px; margin-bottom: 2px; }
-        .slot-tag { font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
+        .item-name-sub { font-size: 10px; color: #cbd5e1; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .slot-tag { font-size: 10px; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
         .slot-amount { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 15px; font-weight: 900; }
         .upgrade-arrow { font-size: 18px; color: var(--neon-gold); font-weight: 900; }
 
@@ -537,6 +591,12 @@
             color: #fff;
             box-shadow: 0 0 14px rgba(34, 211, 238, 0.28);
         }
+        .mult-btn.magic-active {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(52, 211, 153, 0.2));
+            border-color: #34d399;
+            color: #ecfdf5;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+        }
 
         .spin-row { display: grid; grid-template-columns: 1fr 78px; gap: 9px; }
         .spin-row.single { grid-template-columns: 1fr; }
@@ -554,6 +614,11 @@
             box-shadow: 0 6px 24px rgba(59, 130, 246, 0.42);
             cursor: pointer;
             transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .primary-action-btn.magic-btn {
+            background: linear-gradient(90deg, #059669 0%, #10b981 55%, #34d399 100%);
+            color: #03150e;
+            box-shadow: 0 6px 24px rgba(16, 185, 129, 0.45);
         }
         .primary-action-btn:active { transform: scale(0.97); }
         .primary-action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -585,6 +650,117 @@
             box-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
         }
 
+        /* COINFLIP STYLES */
+        .coinflip-stage {
+            border-radius: 22px;
+            padding: 18px 14px;
+            margin-bottom: 12px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(34, 211, 238, 0.16), transparent 65%),
+                var(--glass-bg);
+        }
+        .coin-3d-wrap {
+            width: 112px;
+            height: 112px;
+            margin: 4px auto 12px auto;
+            perspective: 700px;
+        }
+        .coin-3d {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .coin-3d.flipping {
+            animation: coinSpin3D 0.65s linear infinite;
+        }
+        @keyframes coinSpin3D {
+            0% { transform: rotateY(0deg) scale(1.06); }
+            50% { transform: rotateY(540deg) scale(1.16); }
+            100% { transform: rotateY(1080deg) scale(1.06); }
+        }
+        .coin-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(254, 240, 138, 0.75);
+            box-shadow: 0 0 28px rgba(251, 191, 36, 0.4), inset 0 0 18px rgba(0, 0, 0, 0.45);
+        }
+        .coin-face.heads {
+            background: radial-gradient(circle at 30% 25%, #fef08a, #f59e0b 65%, #b45309);
+            color: #1e1b4b;
+        }
+        .coin-face.tails {
+            background: radial-gradient(circle at 30% 25%, #bae6fd, #0284c7 65%, #1e3a8a);
+            color: #f8fafc;
+            transform: rotateY(180deg);
+        }
+        .coin-face-icon { font-size: 30px; line-height: 1; }
+        .coin-face-label { font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 900; margin-top: 4px; }
+
+        .side-choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .side-btn {
+            padding: 11px 8px;
+            border-radius: 13px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(10, 15, 32, 0.78);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .side-btn.active {
+            border-color: var(--neon-gold);
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(34, 211, 238, 0.14));
+            color: #fef08a;
+            box-shadow: 0 0 16px rgba(251, 191, 36, 0.25);
+        }
+
+        .pvp-duel-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 10px;
+            max-height: 170px;
+            overflow-y: auto;
+        }
+        .pvp-duel-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(12, 18, 38, 0.82);
+            border: 1px solid var(--glass-border);
+            border-radius: 13px;
+            padding: 8px 10px;
+            font-size: 11px;
+        }
+        .pvp-join-btn {
+            background: linear-gradient(90deg, #10b981, #059669);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* CRASH / ROCKET */
         .crash-history {
             display: flex;
             gap: 6px;
@@ -970,7 +1146,7 @@
 
         <div class="section-caption">
             <span>🚀 Выбери режим</span>
-            <span style="color:var(--neon-cyan); font-size:10px;">2 РЕЖИМА</span>
+            <span style="color:var(--neon-cyan); font-size:10px;">4 РЕЖИМА</span>
         </div>
 
         <div class="games-grid">
@@ -980,6 +1156,24 @@
                 <div>
                     <div class="tile-name">Апгрейд</div>
                     <div class="tile-desc">Улучшение звёзд и предметов</div>
+                </div>
+            </div>
+
+            <div class="game-tile tile-magic" onclick="openGame('magic')">
+                <div class="tile-tag">ГАРАНТ ДРОП</div>
+                <div class="tile-float-icon">🧪</div>
+                <div>
+                    <div class="tile-name">Магический дроп</div>
+                    <div class="tile-desc">Зелёное кольцо + предмет всегда остаётся</div>
+                </div>
+            </div>
+
+            <div class="game-tile tile-coinflip" onclick="openGame('coinflip')">
+                <div class="tile-tag">1 НА 1 / БОТ</div>
+                <div class="tile-float-icon">🪙</div>
+                <div>
+                    <div class="tile-name">Coinflip</div>
+                    <div class="tile-desc">Орёл/решка против бота или PvP</div>
                 </div>
             </div>
 
@@ -1062,6 +1256,140 @@
         <div class="spin-row">
             <button class="primary-action-btn" id="spinBtn" onclick="startUpgrade()">АПГРЕЙДИТЬ</button>
             <button class="turbo-btn" id="turboBtn" onclick="toggleTurbo()">⚡<span>FAST</span></button>
+        </div>
+    </div>
+
+    <!-- ИГРА «МАГИЧЕСКИЙ ДРОП» (ЗЕЛЁНОЕ КОЛЬЦО + ГАРАНТИРОВАННЫЙ ДРОП) -->
+    <div id="view-magic" class="view-section">
+        <div class="game-topbar">
+            <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
+            <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#34d399;">🧪 МАГИЧЕСКИЙ ДРОП</span>
+        </div>
+
+        <div class="upgrade-stage-card magic-theme glass-panel">
+            <div class="wheel-stage">
+                <div class="wheel-halo green-halo"></div>
+                <canvas id="magicWheelCanvas" width="246" height="246"></canvas>
+                <div class="wheel-center-core">
+                    <div style="font-size:28px; line-height:1;" id="magicCenterIcon">🧪</div>
+                    <div class="chance-value green-txt" id="magicChanceText">52.0%</div>
+                    <div class="status-badge" id="magicStatusBadge" style="color:#6ee7b7;">ДРОП ОСТАЁТСЯ ВСЕГДА</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slots-grid">
+            <div class="slot-card glass-panel" id="magicInputCard">
+                <div class="item-tier-icon" id="magicInputIcon">🗡️</div>
+                <div class="item-name-sub" id="magicInputName">Стальной клинок</div>
+                <div class="slot-tag">Твой предмет</div>
+                <div class="slot-amount">
+                    <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg>
+                    <span id="magicBetVal">100</span>
+                </div>
+            </div>
+            <div class="upgrade-arrow" style="color:#34d399;">➔</div>
+            <div class="slot-card magic-safe glass-panel" id="magicOutputCard">
+                <div class="item-tier-icon" id="magicOutputIcon">✨</div>
+                <div class="item-name-sub" id="magicOutputName">Топ: 150 ⭐️ / Мин: 50 ⭐️</div>
+                <div class="slot-tag">Выход (<span id="magicTierTag">x1.5</span>)</div>
+                <div class="slot-amount">
+                    <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg>
+                    <span id="magicTopVal">150</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-box glass-panel">
+            <div class="control-row-header">
+                <span>Стоимость предмета (ставка)</span>
+                <span style="color:#34d399;">Без слива в 0</span>
+            </div>
+            <div class="bet-buttons">
+                <button class="chip-btn" onclick="selectMagicBet(10, this)">10 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn" onclick="selectMagicBet(25, this)">25 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn" onclick="selectMagicBet(50, this)">50 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn active" onclick="selectMagicBet(100, this)">100 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn" onclick="selectMagicBet(250, this)">250 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+            </div>
+
+            <div class="control-row-header">
+                <span>Риск / Порог зелени</span>
+                <span id="magicRangeInfo" style="color:#6ee7b7;">Ап 1.5x · Сейв ~0.50x</span>
+            </div>
+            <div class="mult-buttons">
+                <button class="mult-btn" onclick="selectMagicTier(1.3, this)">1.3x</button>
+                <button class="mult-btn magic-active" onclick="selectMagicTier(1.5, this)">1.5x</button>
+                <button class="mult-btn" onclick="selectMagicTier(1.8, this)">1.8x</button>
+                <button class="mult-btn" onclick="selectMagicTier(2.2, this)">2.2x</button>
+                <button class="mult-btn" onclick="selectMagicTier(3.0, this)">3.0x</button>
+            </div>
+        </div>
+
+        <div class="spin-row single">
+            <button class="primary-action-btn magic-btn" id="magicSpinBtn" onclick="startMagicDrop()">КРУТИТЬ МАГИЧЕСКИЙ ДРОП</button>
+        </div>
+    </div>
+
+    <!-- ИГРА «COINFLIP» (ПРОТИВ БОТА И PVP 1 НА 1) -->
+    <div id="view-coinflip" class="view-section">
+        <div class="game-topbar">
+            <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
+            <div class="mode-switch-pill">
+                <button type="button" class="mode-pill-btn active" id="cfBotModeBtn" onclick="setCoinflipMode('bot')">🤖 ПРОТИВ БОТА</button>
+                <button type="button" class="mode-pill-btn" id="cfPvpModeBtn" onclick="setCoinflipMode('pvp')">⚔️ PVP 1 НА 1</button>
+            </div>
+        </div>
+
+        <div class="coinflip-stage glass-panel">
+            <div style="font-size:11px; color:var(--text-muted); font-weight:800;" id="cfModeSub">БЫСТРЫЙ БРОСОК · ВЫПЛАТА 1.92x</div>
+            <div class="coin-3d-wrap">
+                <div class="coin-3d" id="coin3dEl">
+                    <div class="coin-face heads">
+                        <div class="coin-face-icon">🦅</div>
+                        <div class="coin-face-label">ОРЁЛ</div>
+                    </div>
+                    <div class="coin-face tails">
+                        <div class="coin-face-icon">🌕</div>
+                        <div class="coin-face-label">РЕШКА</div>
+                    </div>
+                </div>
+            </div>
+            <div id="cfResultText" style="font-family:'Orbitron',sans-serif; font-size:15px; font-weight:900; color:#fef08a;">ВЫБЕРИ СТОРОНУ И СТАВКУ</div>
+            <div id="cfDetailText" style="font-size:11px; color:var(--text-muted); margin-top:4px; font-weight:700;">Комиссия платформы: 4%</div>
+        </div>
+
+        <div class="controls-box glass-panel">
+            <div class="control-row-header">
+                <span>Твоя сторона</span>
+                <span id="cfChosenSideLabel" style="color:#fef08a;">ОРЁЛ</span>
+            </div>
+            <div class="side-choice-grid">
+                <button type="button" class="side-btn active" id="sideHeadsBtn" onclick="selectCoinSide('heads', this)">🦅 ОРЁЛ</button>
+                <button type="button" class="side-btn" id="sideTailsBtn" onclick="selectCoinSide('tails', this)">🌕 РЕШКА</button>
+            </div>
+
+            <div class="control-row-header">
+                <span>Сумма ставки</span>
+                <span id="cfPayoutHint" style="color:#34d399;">Приз: 192 ⭐️</span>
+            </div>
+            <div class="bet-buttons">
+                <button class="chip-btn" onclick="selectCfBet(10, this)">10 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn" onclick="selectCfBet(25, this)">25 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn" onclick="selectCfBet(50, this)">50 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn active" onclick="selectCfBet(100, this)">100 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+                <button class="chip-btn" onclick="selectCfBet(250, this)">250 <svg class="star-3d-svg sm"><use href="#icon-star-3d"/></svg></button>
+            </div>
+
+            <button class="primary-action-btn" id="cfActionBtn" onclick="runCoinflipAction()">БРОСИТЬ МОНЕТУ</button>
+
+            <div id="pvpDuelsSection" style="display:none; margin-top:12px;">
+                <div class="control-row-header">
+                    <span>Открытые PvP-дуэли</span>
+                    <span style="color:#38bdf8;">Банк победителю</span>
+                </div>
+                <div class="pvp-duel-list" id="pvpDuelsList"></div>
+            </div>
         </div>
     </div>
 
@@ -1635,7 +1963,23 @@
             document.getElementById('nav-games').classList.add('active');
             document.getElementById('nav-profile').classList.remove('active');
             haptic('medium');
-            if (name === 'upgrade') drawWheel();
+            if (name === 'upgrade') {
+                if (!isSpinning) {
+                    currentAngle = 0;
+                    lastTickSector = -1;
+                }
+                drawWheel();
+            }
+            if (name === 'magic') {
+                if (!isMagicSpinning) {
+                    magicAngle = 0;
+                }
+                updateMagicUI(false);
+            }
+            if (name === 'coinflip') {
+                updateCoinflipUI();
+                renderPvpDuels();
+            }
             if (name === 'rocket') ensureRocketLoopStarted();
         }
 
@@ -1689,14 +2033,12 @@
         async function confirmWithdrawSelectedGift() {
             const { name, price } = selectedGift;
             if (balance < price) {
-                haptic('error');
                 triggerLoseEffect();
                 tg.showAlert(`Не хватает звёзд для вывода «${name}» (нужно ${price} ⭐️)`);
                 return;
             }
             balance -= price;
             updateUI(true);
-            haptic('success');
             triggerWinEffect();
             if (API_URL) {
                 await fetch(`${API_URL}/api/withdraw`, {
@@ -1707,6 +2049,7 @@
             tg.showAlert(`🎁 Заявка на вывод «${name}» принята! Подарок скоро придёт в Telegram.`);
         }
 
+        /* ================= АПГРЕЙД ================= */
         let currentBet = 100;
         let currentMult = 2;
         let isFastSpin = false;
@@ -1747,6 +2090,8 @@
 
             updateItemTiers();
             drawWheel();
+            updateMagicUI(false);
+            updateCoinflipUI();
             if (shouldSync) syncUserToServer();
         }
 
@@ -1845,8 +2190,11 @@
 
         function startUpgrade() {
             if (isSpinning) return;
+            currentAngle = 0;
+            lastTickSector = -1;
+            drawWheel();
+
             if (balance < currentBet) {
-                haptic('error');
                 triggerLoseEffect();
                 document.getElementById('statusBadge').innerText = 'НЕ ХВАТАЕТ ЗВЁЗД';
                 document.getElementById('statusBadge').style.color = '#ef4444';
@@ -1877,7 +2225,7 @@
 
             const fullSpins = isFastSpin ? (2 * Math.PI * 2) : (6 * Math.PI * 2);
             const duration = isFastSpin ? 460 : 3100;
-            const startRot = currentAngle % (Math.PI * 2);
+            const startRot = 0;
             const finalRot = fullSpins + targetSectorAngle;
             const startTime = performance.now();
 
@@ -1887,10 +2235,6 @@
                 currentAngle = startRot + (finalRot - startRot) * ease;
                 drawWheel();
 
-                if (!isFastSpin) {
-                    const tick = Math.floor((currentAngle / (Math.PI * 2)) * 24);
-                    if (tick !== lastTickSector) { lastTickSector = tick; haptic('light'); }
-                }
                 if (progress < 1) {
                     requestAnimationFrame(animate);
                 } else {
@@ -1903,7 +2247,6 @@
                         badge.style.color = '#34d399';
                         targetCard.classList.add('upgraded-glow');
                         setTimeout(() => targetCard.classList.remove('upgraded-glow'), 1400);
-                        haptic('success');
                         const rect = wCanvas.getBoundingClientRect();
                         triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
                         addLiveDrop(displayName, winPrize, multSnapshot, true);
@@ -1911,7 +2254,6 @@
                     } else {
                         badge.innerText = 'СБОЙ АПГРЕЙДА';
                         badge.style.color = '#f87171';
-                        haptic('error');
                         triggerLoseEffect();
                         addLiveDrop(displayName, betSnapshot, multSnapshot, false);
                         sendRealActivity('upgrade', betSnapshot, 0, multSnapshot);
@@ -1922,6 +2264,409 @@
             requestAnimationFrame(animate);
         }
 
+        /* ================= МАГИЧЕСКИЙ ДРОП (ЗЕЛЁНЫЙ КОНТУР + ГАРАНТИРОВАННЫЙ ОСТАТОК) ================= */
+        let magicBet = 100;
+        let magicUpMult = 1.5;
+        let magicAngle = 0;
+        let isMagicSpinning = false;
+
+        const mCanvas = document.getElementById('magicWheelCanvas');
+        const mCtx = mCanvas.getContext('2d');
+
+        function getMagicConfig(upMult = magicUpMult) {
+            // Сохранённый предмет/звёзды остаются в любом случае:
+            // зелёная зона даёт апгрейд до upMult, серая/изумрудная зона даёт утешительный дроп (~0.42x - 0.72x)
+            const table = {
+                1.3: { upChance: 0.62, saveMin: 0.60, saveMax: 0.80, itemUp: '🔥 Огненный клинок', itemSave: '🛡️ Щит новичка' },
+                1.5: { upChance: 0.52, saveMin: 0.45, saveMax: 0.70, itemUp: '⚡ Грозовой меч', itemSave: '🔮 Осколок сферы' },
+                1.8: { upChance: 0.42, saveMin: 0.40, saveMax: 0.65, itemUp: '💎 Кристалл пустоты', itemSave: '⚙️ Механизм' },
+                2.2: { upChance: 0.34, saveMin: 0.35, saveMax: 0.60, itemUp: '👑 Корона эфира', itemSave: '🔩 Сплав' },
+                3.0: { upChance: 0.25, saveMin: 0.30, saveMax: 0.55, itemUp: '🌌 Звёздный реликт', itemSave: '🪶 Перо тени' }
+            };
+            return table[upMult] || table[1.5];
+        }
+
+        function updateMagicUI(shouldSync = false) {
+            const cfg = getMagicConfig(magicUpMult);
+            const topPrize = Math.floor(magicBet * magicUpMult);
+            const saveMinVal = Math.max(1, Math.floor(magicBet * cfg.saveMin));
+            const saveMaxVal = Math.max(saveMinVal, Math.floor(magicBet * cfg.saveMax));
+
+            document.getElementById('magicBetVal').innerText = magicBet;
+            document.getElementById('magicTopVal').innerText = topPrize;
+            document.getElementById('magicTierTag').innerText = 'x' + magicUpMult;
+            document.getElementById('magicChanceText').innerText = (cfg.upChance * 100).toFixed(1) + '%';
+            document.getElementById('magicInputIcon').innerText = magicBet >= 100 ? '⚔️' : '🗡️';
+            document.getElementById('magicInputName').innerText = magicBet >= 100 ? 'Элитный дроп' : 'Базовый дроп';
+            document.getElementById('magicOutputName').innerText = `Ап: ${topPrize} ⭐️ · Сейв: ${saveMinVal}–${saveMaxVal} ⭐️`;
+            document.getElementById('magicRangeInfo').innerText = `Ап ${magicUpMult}x · Сейв ${saveMinVal}–${saveMaxVal} ⭐️`;
+            drawMagicWheel();
+            if (shouldSync) syncUserToServer();
+        }
+
+        function selectMagicBet(amount, btn) {
+            if (isMagicSpinning) return;
+            magicBet = amount;
+            btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            haptic('light');
+            updateMagicUI(false);
+        }
+
+        function selectMagicTier(mult, btn) {
+            if (isMagicSpinning) return;
+            magicUpMult = mult;
+            btn.parentElement.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('magic-active'));
+            btn.classList.add('magic-active');
+            haptic('light');
+            updateMagicUI(false);
+        }
+
+        function drawMagicWheel() {
+            const cx = mCanvas.width / 2, cy = mCanvas.height / 2, radius = 102, lineWidth = 16;
+            mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
+
+            // Тёмно-изумрудное кольцо безопасного дропа
+            mCtx.beginPath();
+            mCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+            mCtx.strokeStyle = 'rgba(16, 185, 129, 0.18)';
+            mCtx.lineWidth = lineWidth;
+            mCtx.stroke();
+
+            const cfg = getMagicConfig(magicUpMult);
+            const greenArc = Math.PI * 2 * cfg.upChance;
+            const bottomCenter = Math.PI / 2;
+            const startAngle = bottomCenter - (greenArc / 2);
+
+            const greenGrad = mCtx.createLinearGradient(0, 0, mCanvas.width, mCanvas.height);
+            greenGrad.addColorStop(0, '#10b981');
+            greenGrad.addColorStop(0.5, '#34d399');
+            greenGrad.addColorStop(1, '#a7f3d0');
+
+            mCtx.save();
+            mCtx.shadowColor = '#10b981';
+            mCtx.shadowBlur = 18;
+            mCtx.beginPath();
+            mCtx.arc(cx, cy, radius, startAngle, startAngle + greenArc);
+            mCtx.strokeStyle = greenGrad;
+            mCtx.lineWidth = lineWidth;
+            mCtx.lineCap = 'round';
+            mCtx.stroke();
+            mCtx.restore();
+
+            mCtx.beginPath();
+            mCtx.arc(cx, cy, radius - 14, 0, Math.PI * 2);
+            mCtx.fillStyle = 'rgba(7, 17, 19, 0.92)';
+            mCtx.fill();
+
+            const pointerAngle = startAngle + magicAngle;
+            const px = cx + Math.cos(pointerAngle) * (radius + 2);
+            const py = cy + Math.sin(pointerAngle) * (radius + 2);
+
+            mCtx.save();
+            mCtx.translate(px, py);
+            mCtx.rotate(pointerAngle + Math.PI / 2);
+            mCtx.shadowColor = '#34d399';
+            mCtx.shadowBlur = 14;
+            mCtx.beginPath();
+            mCtx.moveTo(0, 11);
+            mCtx.lineTo(-8, -9);
+            mCtx.lineTo(8, -9);
+            mCtx.closePath();
+            mCtx.fillStyle = '#6ee7b7';
+            mCtx.fill();
+            mCtx.restore();
+        }
+
+        function startMagicDrop() {
+            if (isMagicSpinning) return;
+            magicAngle = 0;
+            drawMagicWheel();
+
+            if (balance < magicBet) {
+                triggerLoseEffect();
+                document.getElementById('magicStatusBadge').innerText = 'НЕ ХВАТАЕТ ЗВЁЗД';
+                document.getElementById('magicStatusBadge').style.color = '#ef4444';
+                return;
+            }
+
+            isMagicSpinning = true;
+            const betSnap = magicBet;
+            const multSnap = magicUpMult;
+            const cfg = getMagicConfig(multSnap);
+
+            balance -= betSnap;
+            totalTurnover += betSnap;
+            totalSpins += 1;
+            updateUI(false);
+
+            const btn = document.getElementById('magicSpinBtn');
+            const badge = document.getElementById('magicStatusBadge');
+            const outCard = document.getElementById('magicOutputCard');
+            outCard.classList.remove('upgraded-glow');
+            btn.disabled = true;
+            badge.innerText = 'МАГИЯ КРУТИТ...';
+            badge.style.color = '#6ee7b7';
+
+            const hitGreen = Math.random() < cfg.upChance;
+            const greenArc = Math.PI * 2 * cfg.upChance;
+            const targetOffset = hitGreen
+                ? (0.08 + Math.random() * 0.84) * greenArc
+                : greenArc + (0.08 + Math.random() * 0.84) * ((Math.PI * 2) - greenArc);
+
+            const finalAngle = (5 * Math.PI * 2) + targetOffset;
+            const duration = 2600;
+            const startTime = performance.now();
+
+            function animMagic(now) {
+                const p = Math.min(1, (now - startTime) / duration);
+                const ease = 1 - Math.pow(1 - p, 4);
+                magicAngle = finalAngle * ease;
+                drawMagicWheel();
+
+                if (p < 1) {
+                    requestAnimationFrame(animMagic);
+                } else {
+                    isMagicSpinning = false;
+                    btn.disabled = false;
+
+                    if (hitGreen) {
+                        const prize = Math.floor(betSnap * multSnap);
+                        balance += prize;
+                        badge.innerText = `АП +${prize} ⭐️`;
+                        badge.style.color = '#34d399';
+                        document.getElementById('magicCenterIcon').innerText = '💎';
+                        outCard.classList.add('upgraded-glow');
+                        setTimeout(() => outCard.classList.remove('upgraded-glow'), 1400);
+                        const rect = mCanvas.getBoundingClientRect();
+                        triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                        addLiveDrop(displayName, prize, multSnap, true);
+                        sendRealActivity('magic_drop', betSnap, prize, multSnap);
+                    } else {
+                        const factor = cfg.saveMin + Math.random() * (cfg.saveMax - cfg.saveMin);
+                        const saveDrop = Math.max(1, Math.floor(betSnap * factor));
+                        balance += saveDrop;
+                        const actualMult = (saveDrop / betSnap).toFixed(2);
+                        badge.innerText = `СЕЙВ +${saveDrop} ⭐️`;
+                        badge.style.color = '#67e8f9';
+                        document.getElementById('magicCenterIcon').innerText = '🛡️';
+                        const rect = mCanvas.getBoundingClientRect();
+                        spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+                        addLiveDrop(displayName, saveDrop, actualMult, true);
+                        sendRealActivity('magic_drop', betSnap, saveDrop, actualMult);
+                    }
+                    updateUI(true);
+                }
+            }
+            requestAnimationFrame(animMagic);
+        }
+
+        /* ================= COINFLIP (БОТ И PVP 1 НА 1) ================= */
+        let cfMode = 'bot';
+        let cfSide = 'heads';
+        let cfBet = 100;
+        let isCoinFlipping = false;
+        let coinRotY = 0;
+
+        let pvpDuels = [
+            { id: 'd1', creator: 'MaxStar', side: 'heads', bet: 50 },
+            { id: 'd2', creator: 'NovaX', side: 'tails', bet: 100 },
+            { id: 'd3', creator: 'Lina_77', side: 'heads', bet: 25 }
+        ];
+
+        function updateCoinflipUI() {
+            document.getElementById('cfChosenSideLabel').innerText = cfSide === 'heads' ? 'ОРЁЛ' : 'РЕШКА';
+            if (cfMode === 'bot') {
+                document.getElementById('cfModeSub').innerText = 'БЫСТРЫЙ БРОСОК · ВЫПЛАТА 1.92x';
+                document.getElementById('cfPayoutHint').innerText = `Приз: ${Math.floor(cfBet * 1.92)} ⭐️`;
+                document.getElementById('cfActionBtn').innerText = 'БРОСИТЬ МОНЕТУ';
+                document.getElementById('pvpDuelsSection').style.display = 'none';
+            } else {
+                document.getElementById('cfModeSub').innerText = 'PVP ДУЭЛЬ 1 НА 1 · БАНК 2x (-4% КОМ.)';
+                const pvpNet = Math.floor(cfBet * 2 * 0.96);
+                document.getElementById('cfPayoutHint').innerText = `Банк победителю: ${pvpNet} ⭐️`;
+                document.getElementById('cfActionBtn').innerText = `СОЗДАТЬ ДУЭЛЬ (${cfBet} ⭐️)`;
+                document.getElementById('pvpDuelsSection').style.display = 'block';
+                renderPvpDuels();
+            }
+        }
+
+        function setCoinflipMode(mode) {
+            if (isCoinFlipping) return;
+            cfMode = mode;
+            document.getElementById('cfBotModeBtn').classList.toggle('active', mode === 'bot');
+            document.getElementById('cfPvpModeBtn').classList.toggle('active', mode === 'pvp');
+            haptic('light');
+            updateCoinflipUI();
+        }
+
+        function selectCoinSide(side, btn) {
+            if (isCoinFlipping) return;
+            cfSide = side;
+            document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            haptic('light');
+            updateCoinflipUI();
+        }
+
+        function selectCfBet(amount, btn) {
+            if (isCoinFlipping) return;
+            cfBet = amount;
+            btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            haptic('light');
+            updateCoinflipUI();
+        }
+
+        function animateCoinToSide(outcomeSide, onDone) {
+            const coinEl = document.getElementById('coin3dEl');
+            isCoinFlipping = true;
+            document.getElementById('cfActionBtn').disabled = true;
+            coinEl.classList.add('flipping');
+
+            setTimeout(() => {
+                coinEl.classList.remove('flipping');
+                coinRotY += 1080;
+                const baseTarget = outcomeSide === 'tails' ? 180 : 0;
+                const currentMod = ((coinRotY % 360) + 360) % 360;
+                const delta = (baseTarget - currentMod + 360) % 360;
+                coinRotY += delta;
+                coinEl.style.transform = `rotateY(${coinRotY}deg)`;
+
+                setTimeout(() => {
+                    isCoinFlipping = false;
+                    document.getElementById('cfActionBtn').disabled = false;
+                    if (onDone) onDone();
+                }, 850);
+            }, 950);
+        }
+
+        function runCoinflipAction() {
+            if (isCoinFlipping) return;
+            if (balance < cfBet) {
+                triggerLoseEffect();
+                document.getElementById('cfResultText').innerText = 'НЕ ХВАТАЕТ ЗВЁЗД';
+                return;
+            }
+
+            if (cfMode === 'bot') {
+                balance -= cfBet;
+                totalTurnover += cfBet;
+                totalSpins += 1;
+                updateUI(false);
+
+                document.getElementById('cfResultText').innerText = 'МОНЕТА В ВОЗДУХЕ...';
+                const outcome = Math.random() < 0.48 ? cfSide : (cfSide === 'heads' ? 'tails' : 'heads');
+                const isWin = outcome === cfSide;
+
+                animateCoinToSide(outcome, () => {
+                    const outLabel = outcome === 'heads' ? 'ОРЁЛ' : 'РЕШКА';
+                    if (isWin) {
+                        const winAmt = Math.floor(cfBet * 1.92);
+                        balance += winAmt;
+                        document.getElementById('cfResultText').innerText = `ВЫПАЛ ${outLabel}! +${winAmt} ⭐️`;
+                        document.getElementById('cfDetailText').innerText = 'Победа против бота (1.92x)';
+                        const rect = document.getElementById('coin3dEl').getBoundingClientRect();
+                        triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                        addLiveDrop(displayName, winAmt, '1.92', true);
+                        sendRealActivity('coinflip_bot', cfBet, winAmt, '1.92');
+                    } else {
+                        document.getElementById('cfResultText').innerText = `ВЫПАЛ ${outLabel} — МИМО`;
+                        document.getElementById('cfDetailText').innerText = `Потеряно ${cfBet} ⭐️`;
+                        triggerLoseEffect();
+                        addLiveDrop(displayName, cfBet, '1.92', false);
+                        sendRealActivity('coinflip_bot', cfBet, 0, '1.92');
+                    }
+                    updateUI(true);
+                });
+            } else {
+                balance -= cfBet;
+                totalTurnover += cfBet;
+                totalSpins += 1;
+                updateUI(false);
+
+                const newDuel = {
+                    id: 'duel_' + Date.now(),
+                    creator: displayName,
+                    side: cfSide,
+                    bet: cfBet,
+                    isUser: true
+                };
+                pvpDuels.unshift(newDuel);
+                renderPvpDuels();
+                document.getElementById('cfResultText').innerText = `ДУЭЛЬ СОЗДАНА (${cfBet} ⭐️)`;
+                document.getElementById('cfDetailText').innerText = 'Ждём соперника или прими любую дуэль ниже';
+                updateUI(true);
+            }
+        }
+
+        function joinPvpDuel(duelId) {
+            if (isCoinFlipping) return;
+            const idx = pvpDuels.findIndex(d => d.id === duelId);
+            if (idx === -1) return;
+            const duel = pvpDuels[idx];
+
+            if (balance < duel.bet) {
+                triggerLoseEffect();
+                tg.showAlert(`Нужно ${duel.bet} ⭐️ для входа в дуэль`);
+                return;
+            }
+
+            balance -= duel.bet;
+            totalTurnover += duel.bet;
+            totalSpins += 1;
+            pvpDuels.splice(idx, 1);
+            renderPvpDuels();
+            updateUI(false);
+
+            const mySide = duel.side === 'heads' ? 'tails' : 'heads';
+            const outcome = Math.random() < 0.5 ? 'heads' : 'tails';
+            const userWon = outcome === mySide;
+            const totalBank = duel.bet * 2;
+            const netPrize = Math.floor(totalBank * 0.96);
+
+            document.getElementById('cfResultText').innerText = `PVP ПРОТИВ ${duel.creator}...`;
+            animateCoinToSide(outcome, () => {
+                const outLabel = outcome === 'heads' ? 'ОРЁЛ' : 'РЕШКА';
+                if (userWon) {
+                    balance += netPrize;
+                    document.getElementById('cfResultText').innerText = `${outLabel}! ПОБЕДА +${netPrize} ⭐️`;
+                    document.getElementById('cfDetailText').innerText = `Банк ${totalBank} ⭐️ за вычетом 4% комиссии`;
+                    const rect = document.getElementById('coin3dEl').getBoundingClientRect();
+                    triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                    addLiveDrop(displayName, netPrize, '1.92', true);
+                    sendRealActivity('coinflip_pvp', duel.bet, netPrize, '1.92');
+                } else {
+                    document.getElementById('cfResultText').innerText = `${outLabel}! ПОБЕДИЛ ${duel.creator}`;
+                    document.getElementById('cfDetailText').innerText = `Соперник забрал банк ${netPrize} ⭐️`;
+                    triggerLoseEffect();
+                    addLiveDrop(duel.creator, netPrize, '1.92', true);
+                    sendRealActivity('coinflip_pvp', duel.bet, 0, '1.92');
+                }
+                updateUI(true);
+            });
+        }
+
+        function renderPvpDuels() {
+            const list = document.getElementById('pvpDuelsList');
+            if (!list) return;
+            if (pvpDuels.length === 0) {
+                list.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:11px; padding:10px;">Нет открытых дуэлей — создай свою выше</div>`;
+                return;
+            }
+            list.innerHTML = pvpDuels.map(d => {
+                const sideText = d.side === 'heads' ? '🦅 Орёл' : '🌕 Решка';
+                return `<div class="pvp-duel-row">
+                    <div>
+                        <div style="font-weight:800;">${d.creator} · <span style="color:#fef08a;">${d.bet} ⭐️</span></div>
+                        <div style="font-size:10px; color:#94a3b8;">Выбрал: ${sideText}</div>
+                    </div>
+                    <button type="button" class="pvp-join-btn" onclick="joinPvpDuel('${d.id}')">ПРИНЯТЬ</button>
+                </div>`;
+            }).join('');
+        }
+
+        /* ================= РАКЕТКА ================= */
         const rCanvas = document.getElementById('rocketCanvas');
         const rCtx = rCanvas.getContext('2d');
 
@@ -2370,6 +3115,7 @@
         setInterval(fetchLiveState, 5000);
         loadUserFromServer();
         updateUI(false);
+        renderPvpDuels();
     </script>
 </body>
 </html>
