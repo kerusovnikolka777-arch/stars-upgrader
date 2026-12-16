@@ -1210,7 +1210,7 @@
 
         <div class="ideas-chips-strip">
             <span class="idea-chip">⚡ Апгрейдер (слив по шансу)</span>
-            <span class="idea-chip">🍀 Магия (минимум 1 ⭐)</span>
+            <span class="idea-chip">🍀 Магия (мин. 1 ⭐ · ±)</span>
             <span class="idea-chip">📦 Кейсы / Колесо</span>
             <span class="idea-chip">🔐 Сейф-код</span>
             <span class="idea-chip">📜 Контракт обмена</span>
@@ -2213,7 +2213,7 @@
             if (magicModeEnabled) {
                 wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
                 document.getElementById('upgradeHeaderTitle').innerText = '✨ МАГИЯ';
-                document.getElementById('modeInfo').innerText = '✨ МАГИЯ · МИН. 1 ⭐';
+                document.getElementById('modeInfo').innerText = '✨ МАГИЯ · МИН. 1 ⭐ · ±';
                 spinBtn.classList.add('magic-btn');
                 spinBtn.disabled = isSpinning;
                 spinBtn.innerText = isSpinning ? 'ДЫМ КРУЖИТСЯ...' : '✨ МАГИЯ · КРУТИТЬ';
@@ -2243,25 +2243,27 @@
             if (!magicModeEnabled) drawWheel();
         }
 
-        // МАГИЯ НИКОГДА НЕ СЛИВАЕТ В 0 — ВСЕГДА МИНИМУМ 1 ЗВЕЗДА
+        // МАГИЯ: НЕ СЛИВАЕТ В 0 (МИНИМУМ 1 ЗВЕЗДА) + ЖИВОЕ «ПЛЮС-МИНУС»
         function rollMagicDropStars(bet) {
+            const safeBet = Math.max(1, Number(bet) || 1);
             const r = Math.random();
-            // ~62% — минимальный возврат: 1 звезда (если bet > 1, это слив/просадка с остатком 1 монеты)
-            if (r < 0.62) {
+
+            if (r < 0.38) {
                 return 1;
             }
-            // ~23% — частичный возврат: от 1 до max(1, bet - 1)
-            if (r < 0.85) {
-                if (bet <= 1) return 1;
-                const partial = Math.floor(bet * (0.2 + Math.random() * 0.45));
-                return Math.min(bet - 1, Math.max(1, partial));
+            if (r < 0.60) {
+                if (safeBet <= 2) return 1;
+                const minPart = 1;
+                const maxPart = Math.max(1, safeBet - 1);
+                return minPart + Math.floor(Math.random() * (maxPart - minPart + 1));
             }
-            // ~10% — возврат около ставки или лёгкий плюс
-            if (r < 0.95) {
-                return Math.max(1, Math.round(bet * (0.85 + Math.random() * 0.5)));
+            if (r < 0.84) {
+                const mult = 0.95 + Math.random() * 0.55;
+                const val = Math.round(safeBet * mult);
+                return Math.max(safeBet === 2 ? 2 : 1, val);
             }
-            // ~5% — редкий магический занос
-            return Math.max(bet + 1, Math.round(bet * (2.0 + Math.random() * 2.5)));
+            const boostMult = 1.8 + Math.random() * 2.4;
+            return Math.max(safeBet + 1, Math.round(safeBet * boostMult));
         }
 
         function updateUI(shouldSync = true) {
