@@ -232,8 +232,8 @@
         /* LOBBY */
         .hero-banner {
             border-radius: 22px;
-            padding: 16px;
-            margin-bottom: 13px;
+            padding: 15px 14px;
+            margin-bottom: 12px;
             text-align: center;
             background:
                 radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.34), transparent 55%),
@@ -251,6 +251,26 @@
             margin-bottom: 4px;
         }
         .hero-logo-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+        .ideas-chips-strip {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+        .ideas-chips-strip::-webkit-scrollbar { display: none; }
+        .idea-chip {
+            flex-shrink: 0;
+            font-size: 10px;
+            font-weight: 800;
+            color: #e2e8f0;
+            background: rgba(15, 23, 48, 0.78);
+            border: 1px solid rgba(147, 197, 253, 0.24);
+            padding: 5px 9px;
+            border-radius: 10px;
+        }
 
         .section-caption {
             display: flex;
@@ -308,8 +328,8 @@
         .game-tile {
             position: relative;
             border-radius: 22px;
-            padding: 14px 12px;
-            min-height: 162px;
+            padding: 13px 12px;
+            min-height: 168px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -321,13 +341,13 @@
         .game-tile:active { transform: scale(0.95); }
         .game-tile.tile-upgrade {
             background:
-                linear-gradient(180deg, rgba(10, 16, 36, 0.22) 0%, rgba(8, 12, 28, 0.9) 100%),
-                linear-gradient(145deg, #1d4ed8 0%, #0e7490 100%);
-            box-shadow: 0 10px 26px rgba(14, 165, 233, 0.24);
+                linear-gradient(180deg, rgba(10, 16, 36, 0.22) 0%, rgba(8, 12, 28, 0.92) 100%),
+                linear-gradient(145deg, #1d4ed8 0%, #059669 100%);
+            box-shadow: 0 10px 26px rgba(16, 185, 129, 0.22);
         }
         .game-tile.tile-coinflip {
             background:
-                linear-gradient(180deg, rgba(24, 18, 48, 0.2) 0%, rgba(10, 12, 28, 0.9) 100%),
+                linear-gradient(180deg, rgba(24, 18, 48, 0.2) 0%, rgba(10, 12, 28, 0.92) 100%),
                 linear-gradient(145deg, #7e22ce 0%, #b45309 100%);
             box-shadow: 0 10px 26px rgba(251, 191, 36, 0.22);
         }
@@ -339,7 +359,7 @@
         }
         .game-tile.tile-rocket {
             background:
-                linear-gradient(180deg, rgba(20, 10, 42, 0.24) 0%, rgba(10, 8, 24, 0.9) 100%),
+                linear-gradient(180deg, rgba(20, 10, 42, 0.24) 0%, rgba(10, 8, 24, 0.92) 100%),
                 linear-gradient(145deg, #6b21a8 0%, #be185d 100%);
             box-shadow: 0 10px 26px rgba(168, 85, 247, 0.26);
         }
@@ -347,40 +367,35 @@
             position: relative;
             z-index: 2;
             align-self: flex-start;
-            background: rgba(6, 10, 22, 0.78);
+            background: rgba(6, 10, 22, 0.82);
             border: 1px solid rgba(255, 255, 255, 0.22);
             padding: 4px 8px;
             border-radius: 9px;
             font-size: 9px;
             font-weight: 900;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             color: #fef08a;
         }
         .tile-media-slot {
             position: relative;
             z-index: 2;
             align-self: flex-end;
-            width: 54px;
-            height: 54px;
-            border-radius: 16px;
+            width: 62px;
+            height: 62px;
+            border-radius: 17px;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(8, 12, 28, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            background: rgba(8, 12, 28, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
             animation: tileBob 2.8s ease-in-out infinite;
         }
-        .tile-media-slot img {
+        .tile-media-slot svg {
             width: 100%;
             height: 100%;
-            object-fit: cover;
             display: block;
-        }
-        .tile-fallback-icon {
-            font-size: 30px;
-            line-height: 1;
         }
         @keyframes tileBob {
             0%, 100% { transform: translateY(0px) rotate(-2deg); }
@@ -390,7 +405,7 @@
             position: relative;
             z-index: 2;
         }
-        .tile-name { font-size: 15px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
+        .tile-name { font-size: 14px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.75); }
         .tile-desc { font-size: 10px; color: #cbd5e1; font-weight: 600; margin-top: 2px; line-height: 1.25; }
 
         /* GAME TOPBAR & ONLINE BADGE ABOVE GAME */
@@ -480,7 +495,7 @@
         }
         .mult-btn:disabled,
         .mult-btn.locked-by-magic {
-            opacity: 0.28;
+            opacity: 0.26;
             cursor: not-allowed;
             border-color: rgba(148, 163, 184, 0.14);
             background: rgba(15, 20, 38, 0.55);
@@ -522,7 +537,7 @@
             box-shadow: 0 6px 26px rgba(16, 185, 129, 0.52);
         }
 
-        /* UPGRADE + CLEAN GREEN MAGIC CIRCLE */
+        /* UPGRADE + MAGIC SMOKE CIRCLE */
         .upgrade-stage-card {
             border-radius: 24px;
             padding: 14px 10px 16px 10px;
@@ -534,16 +549,16 @@
         }
         .upgrade-stage-card.magic-mode {
             background:
-                radial-gradient(circle at 50% 48%, rgba(16, 185, 129, 0.24), rgba(4, 120, 87, 0.1) 62%, transparent 78%),
-                rgba(7, 22, 20, 0.78);
-            border-color: rgba(52, 211, 153, 0.45);
-            box-shadow: 0 10px 32px rgba(16, 185, 129, 0.22);
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.18), rgba(5, 46, 36, 0.12) 65%, transparent 82%),
+                rgba(10, 14, 28, 0.86);
+            border-color: rgba(52, 211, 153, 0.42);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
         }
 
         .wheel-stage {
             position: relative;
-            width: 242px;
-            height: 242px;
+            width: 248px;
+            height: 248px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -560,7 +575,7 @@
             transition: background 0.28s ease;
         }
         .upgrade-stage-card.magic-mode .wheel-halo {
-            background: radial-gradient(circle, rgba(52, 211, 153, 0.34) 0%, rgba(16, 185, 129, 0.14) 62%, transparent 75%);
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(6, 95, 70, 0.12) 65%, transparent 78%);
         }
 
         #wheelCanvas { position: relative; z-index: 2; }
@@ -568,59 +583,79 @@
             display: none;
         }
 
-        .magic-green-circle-overlay {
+        .magic-smoke-overlay {
             display: none;
-            position: absolute;
-            inset: 14px;
+            position: relative;
+            width: 238px;
+            height: 238px;
             border-radius: 50%;
             z-index: 4;
             align-items: center;
             justify-content: center;
             pointer-events: none;
         }
-        .upgrade-stage-card.magic-mode .magic-green-circle-overlay {
+        .upgrade-stage-card.magic-mode .magic-smoke-overlay {
             display: flex;
         }
-        .magic-emerald-ring {
+
+        .magic-outer-dial {
             position: relative;
+            width: 232px;
+            height: 232px;
+            border-radius: 50%;
+            background:
+                repeating-conic-gradient(
+                    from 0deg,
+                    rgba(148, 163, 184, 0.42) 0deg 1.5deg,
+                    transparent 1.5deg 6deg
+                );
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+            opacity: 0.72;
+        }
+
+        .magic-green-rim {
+            position: absolute;
             width: 204px;
             height: 204px;
             border-radius: 50%;
-            padding: 10px;
-            background: linear-gradient(155deg, #6ee7b7 0%, #10b981 50%, #047857 100%);
-            box-shadow: 0 0 28px rgba(16, 185, 129, 0.62), inset 0 0 12px rgba(255, 255, 255, 0.35);
+            padding: 8px;
+            background: linear-gradient(160deg, #6ee7b7 0%, #10b981 48%, #047857 100%);
+            box-shadow: 0 0 26px rgba(16, 185, 129, 0.52), inset 0 0 8px rgba(255, 255, 255, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.35s cubic-bezier(0.22, 1.15, 0.36, 1);
         }
-        .magic-emerald-ring.spinning {
-            animation: greenCircleRotate 0.48s linear infinite;
-        }
-        @keyframes greenCircleRotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .magic-emerald-core {
+
+        .magic-smoke-core {
+            position: relative;
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background:
-                radial-gradient(circle at 36% 30%, rgba(52, 211, 153, 0.52) 0%, rgba(6, 95, 70, 0.72) 48%, rgba(4, 28, 22, 0.96) 86%);
-            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.75);
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #09261b 0%, #04120d 85%);
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.88);
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            padding: 10px;
         }
+
+        #magicSmokeCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
         .magic-circle-stars-out {
+            position: relative;
+            z-index: 2;
             font-family: 'Orbitron', sans-serif;
             font-size: 28px;
             font-weight: 900;
             color: #fef08a;
-            text-shadow: 0 0 16px rgba(250, 204, 21, 0.7);
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92), 0 0 18px rgba(52, 211, 153, 0.65);
             line-height: 1.1;
         }
 
@@ -761,7 +796,7 @@
         }
         .turbo-btn.active { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; border-color: transparent; }
 
-        /* 1. COIN FLIP — COSMIC FLIP */
+        /* COIN FLIP — COSMIC FLIP */
         .cosmic-flip-stage {
             border-radius: 24px;
             padding: 20px 14px 18px 14px;
@@ -893,7 +928,7 @@
         }
         .cf-result-screen.open { display: block; animation: bamPop 0.32s cubic-bezier(0.22, 1.35, 0.36, 1); }
 
-        /* 2. MINEFIELD — COSMIC MINES */
+        /* MINEFIELD — COSMIC MINES */
         .mines-hud-card {
             border-radius: 20px;
             padding: 11px 13px;
@@ -1173,6 +1208,15 @@
             <div class="hero-logo-sub">Премиальная космическая платформа для Telegram Stars</div>
         </div>
 
+        <div class="ideas-chips-strip">
+            <span class="idea-chip">⚡ Апгрейдер (слив по шансу)</span>
+            <span class="idea-chip">🍀 Магия (минимум 1 ⭐)</span>
+            <span class="idea-chip">📦 Кейсы / Колесо</span>
+            <span class="idea-chip">🔐 Сейф-код</span>
+            <span class="idea-chip">📜 Контракт обмена</span>
+            <span class="idea-chip">📦 Чёрный ящик дилера</span>
+        </div>
+
         <div class="section-caption">
             <span>🏆 Последние ставки и выигрыши</span>
             <span class="live-dot" id="onlineBadge">ONLINE: 1</span>
@@ -1188,74 +1232,117 @@
 
         <div class="games-grid">
             <div class="game-tile tile-upgrade" onclick="openGame('upgrade')">
-                <div class="tile-tag">ДО x10 · МАГИЯ</div>
-                <div class="tile-media-slot" id="tileMediaUpgrade">
-                    <img src="./upgrade.png" alt="Апгрейд" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
-                    <span class="tile-fallback-icon">⚡</span>
+                <div class="tile-tag">АПГРЕЙДЕР · МАГИЯ</div>
+                <div class="tile-media-slot">
+                    <svg viewBox="0 0 64 64">
+                        <defs>
+                            <radialGradient id="mgGrad" cx="50%" cy="50%" r="55%">
+                                <stop offset="0%" stop-color="#34d399"/>
+                                <stop offset="65%" stop-color="#059669"/>
+                                <stop offset="100%" stop-color="#064e3b"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="64" height="64" rx="16" fill="#07131a"/>
+                        <circle cx="32" cy="32" r="22" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="58 24"/>
+                        <circle cx="32" cy="32" r="15" fill="url(#mgGrad)" stroke="#6ee7b7" stroke-width="2"/>
+                        <text x="32" y="37" text-anchor="middle" font-size="15" font-weight="900" fill="#fef08a">⚡</text>
+                    </svg>
                 </div>
                 <div class="tile-footer">
-                    <div class="tile-name">Апгрейд</div>
-                    <div class="tile-desc">Колесо прокачки и зелёный магический круг</div>
+                    <div class="tile-name">Апгрейдер</div>
+                    <div class="tile-desc">Колесо прокачки и зелёный круг «Магия»</div>
                 </div>
             </div>
 
             <div class="game-tile tile-coinflip" onclick="openGame('coinflip')">
-                <div class="tile-tag">COSMIC FLIP</div>
+                <div class="tile-tag">COINFLIP · КОЛЕСО</div>
                 <div class="tile-media-slot">
-                    <img src="./coinflip.png" alt="Coin Flip" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
-                    <span class="tile-fallback-icon">🪙</span>
+                    <svg viewBox="0 0 64 64">
+                        <defs>
+                            <linearGradient id="cfCoinG" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fef08a"/>
+                                <stop offset="55%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#b45309"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="64" height="64" rx="16" fill="#130d29"/>
+                        <ellipse cx="32" cy="48" rx="18" ry="6" fill="rgba(34,211,238,0.35)" stroke="#22d3ee" stroke-width="1.5"/>
+                        <circle cx="32" cy="29" r="17" fill="url(#cfCoinG)" stroke="#fef9c3" stroke-width="2.2"/>
+                        <text x="32" y="35" text-anchor="middle" font-size="16" font-weight="900" fill="#1e1b4b">★</text>
+                    </svg>
                 </div>
                 <div class="tile-footer">
-                    <div class="tile-name">Coin Flip</div>
-                    <div class="tile-desc">Золотая монета: Орёл или Решка в космосе</div>
+                    <div class="tile-name">Coinflip / Колесо</div>
+                    <div class="tile-desc">Золотая монета 1.92x · Орёл или Решка</div>
                 </div>
             </div>
 
             <div class="game-tile tile-mines" onclick="openGame('mines')">
-                <div class="tile-tag">COSMIC MINES</div>
+                <div class="tile-tag">MINES · КЕЙСЫ</div>
                 <div class="tile-media-slot">
-                    <img src="./mines.png" alt="Минное поле" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
-                    <span class="tile-fallback-icon">💣</span>
+                    <svg viewBox="0 0 64 64">
+                        <rect width="64" height="64" rx="16" fill="#09152c"/>
+                        <rect x="12" y="12" width="17" height="17" rx="5" fill="#0e2c5c" stroke="#22d3ee" stroke-width="1.6"/>
+                        <rect x="35" y="12" width="17" height="17" rx="5" fill="#065f46" stroke="#34d399" stroke-width="1.8"/>
+                        <rect x="12" y="35" width="17" height="17" rx="5" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.8"/>
+                        <rect x="35" y="35" width="17" height="17" rx="5" fill="#0e2c5c" stroke="#a855f7" stroke-width="1.6"/>
+                        <text x="43.5" y="25" text-anchor="middle" font-size="11" fill="#fde047">★</text>
+                        <text x="20.5" y="48" text-anchor="middle" font-size="11" fill="#fca5a5">💣</text>
+                    </svg>
                 </div>
                 <div class="tile-footer">
                     <div class="tile-name">Минное поле</div>
-                    <div class="tile-desc">Подъём снизу вверх + коэффициенты справа</div>
+                    <div class="tile-desc">5 рядов снизу вверх + кейс-дроп звёзд</div>
                 </div>
             </div>
 
             <div class="game-tile tile-rocket" onclick="openGame('rocket')">
-                <div class="tile-tag">COSMIC CRASH</div>
-                <div class="tile-media-slot" id="tileMediaRocket">
-                    <img src="./rocket.png" alt="Ракетка" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
-                    <span class="tile-fallback-icon">🚀</span>
+                <div class="tile-tag">РАКЕТА · CRASH</div>
+                <div class="tile-media-slot">
+                    <svg viewBox="0 0 64 64">
+                        <defs>
+                            <linearGradient id="rkBodyG" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#c084fc"/>
+                                <stop offset="55%" stop-color="#ec4899"/>
+                                <stop offset="100%" stop-color="#fef08a"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="64" height="64" rx="16" fill="#170b29"/>
+                        <path d="M16 48 Q28 44 36 32" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/>
+                        <path d="M34 34 L48 16 L46 30 L39 38 Z" fill="url(#rkBodyG)" stroke="#fff" stroke-width="1.4"/>
+                        <circle cx="42" cy="24" r="3" fill="#0f172a"/>
+                        <text x="20" y="54" font-size="12" fill="#fb923c">🔥</text>
+                    </svg>
                 </div>
                 <div class="tile-footer">
-                    <div class="tile-name">Ракетка</div>
-                    <div class="tile-desc">Орбитальный взлёт и кэшаут</div>
+                    <div class="tile-name">Ракета</div>
+                    <div class="tile-desc">Орбитальный взлёт и быстрый кэшаут</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- АПГРЕЙД + ЗЕЛЁНЫЙ МАГИЧЕСКИЙ КРУГ -->
+    <!-- АПГРЕЙДЕР + ЗЕЛЁНЫЙ ДЫМОВЫЙ МАГИЧЕСКИЙ КРУГ -->
     <div id="view-upgrade" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
             <div class="game-top-right">
                 <span class="game-online-mini" data-game-online>ONLINE: 1</span>
-                <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#38bdf8;" id="upgradeHeaderTitle">⚡ АПГРЕЙД</span>
+                <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#38bdf8;" id="upgradeHeaderTitle">⚡ АПГРЕЙДЕР</span>
             </div>
         </div>
 
         <div class="upgrade-stage-card glass-panel" id="upgradeStageCard">
             <div class="wheel-stage">
                 <div class="wheel-halo"></div>
-                <canvas id="wheelCanvas" width="242" height="242"></canvas>
+                <canvas id="wheelCanvas" width="248" height="248"></canvas>
 
-                <!-- Чистый зелёный магический круг без стрелочки и дуги -->
-                <div class="magic-green-circle-overlay" id="magicGreenCircleOverlay">
-                    <div class="magic-emerald-ring" id="magicEmeraldRing">
-                        <div class="magic-emerald-core">
+                <!-- Магический круг со шкалой делений, зелёным ободом и живым дымом внутри -->
+                <div class="magic-smoke-overlay" id="magicSmokeOverlay">
+                    <div class="magic-outer-dial"></div>
+                    <div class="magic-green-rim">
+                        <div class="magic-smoke-core">
+                            <canvas id="magicSmokeCanvas" width="188" height="188"></canvas>
                             <div class="magic-circle-stars-out" id="magicCircleStarsOut">?</div>
                         </div>
                     </div>
@@ -1482,13 +1569,13 @@
         </div>
     </div>
 
-    <!-- РАКЕТКА -->
+    <!-- РАКЕТА -->
     <div id="view-rocket" class="view-section">
         <div class="game-topbar">
             <button class="back-lobby-btn" onclick="openLobby()">← Назад</button>
             <div class="game-top-right">
                 <span class="game-online-mini" data-game-online>ONLINE: 1</span>
-                <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#c084fc;">🚀 РАКЕТКА</span>
+                <span style="font-family:'Orbitron',sans-serif; font-size:12px; font-weight:900; color:#c084fc;">🚀 РАКЕТА</span>
             </div>
         </div>
 
@@ -2027,7 +2114,69 @@
             tg.showAlert(`🎁 Заявка на вывод «${name}» принята!`);
         }
 
-        /* АПГРЕЙД + ЗЕЛЁНЫЙ МАГИЧЕСКИЙ КРУГ */
+        /* ЖИВАЯ АНИМАЦИЯ ЗЕЛЁНОГО ДЫМА ВНУТРИ МАГИЧЕСКОГО КРУГА */
+        const smokeCanvas = document.getElementById('magicSmokeCanvas');
+        const smCtx = smokeCanvas.getContext('2d');
+        let magicSmokeSwirlSpeed = 1.0;
+
+        const smokePuffs = Array.from({ length: 14 }, (_, idx) => ({
+            angle: (idx / 14) * Math.PI * 2,
+            dist: 14 + (idx % 4) * 16,
+            radius: 34 + (idx % 3) * 16,
+            speed: (idx % 2 === 0 ? 1 : -1) * (0.008 + (idx % 5) * 0.0025),
+            pulse: idx * 0.7,
+            tone: idx % 3 === 0 ? 'bright' : (idx % 3 === 1 ? 'mid' : 'dark')
+        }));
+
+        function renderMagicSmokeLoop() {
+            const w = smokeCanvas.width;
+            const h = smokeCanvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+
+            smCtx.clearRect(0, 0, w, h);
+
+            const baseGrad = smCtx.createRadialGradient(cx, cy, 8, cx, cy, w * 0.52);
+            baseGrad.addColorStop(0, '#072e1f');
+            baseGrad.addColorStop(0.55, '#041a12');
+            baseGrad.addColorStop(1, '#020c08');
+            smCtx.fillStyle = baseGrad;
+            smCtx.fillRect(0, 0, w, h);
+
+            for (let p of smokePuffs) {
+                p.angle += p.speed * magicSmokeSwirlSpeed;
+                p.pulse += 0.03 * magicSmokeSwirlSpeed;
+
+                const rNow = p.radius + Math.sin(p.pulse) * 7;
+                const px = cx + Math.cos(p.angle) * p.dist;
+                const py = cy + Math.sin(p.angle) * p.dist;
+
+                const grad = smCtx.createRadialGradient(px, py, 2, px, py, rNow);
+                if (p.tone === 'bright') {
+                    grad.addColorStop(0, 'rgba(52, 211, 153, 0.42)');
+                    grad.addColorStop(0.55, 'rgba(16, 185, 129, 0.22)');
+                    grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+                } else if (p.tone === 'mid') {
+                    grad.addColorStop(0, 'rgba(5, 150, 105, 0.48)');
+                    grad.addColorStop(0.6, 'rgba(6, 95, 70, 0.22)');
+                    grad.addColorStop(1, 'rgba(6, 95, 70, 0)');
+                } else {
+                    grad.addColorStop(0, 'rgba(2, 24, 16, 0.72)');
+                    grad.addColorStop(0.65, 'rgba(3, 15, 10, 0.35)');
+                    grad.addColorStop(1, 'rgba(3, 15, 10, 0)');
+                }
+
+                smCtx.fillStyle = grad;
+                smCtx.beginPath();
+                smCtx.arc(px, py, rNow, 0, Math.PI * 2);
+                smCtx.fill();
+            }
+
+            requestAnimationFrame(renderMagicSmokeLoop);
+        }
+        requestAnimationFrame(renderMagicSmokeLoop);
+
+        /* АПГРЕЙДЕР + ЗЕЛЁНЫЙ ДЫМОВЫЙ МАГИЧЕСКИЙ КРУГ */
         let currentBet = 2, currentMult = 2, isFastSpin = false;
         let magicModeEnabled = false;
         let lastMagicWonStars = null;
@@ -2064,16 +2213,16 @@
             if (magicModeEnabled) {
                 wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
                 document.getElementById('upgradeHeaderTitle').innerText = '✨ МАГИЯ';
-                document.getElementById('modeInfo').innerText = '✨ МАГИЯ · ИКСЫ ЗАБЛОКИРОВАНЫ';
+                document.getElementById('modeInfo').innerText = '✨ МАГИЯ · МИН. 1 ⭐';
                 spinBtn.classList.add('magic-btn');
                 spinBtn.disabled = isSpinning;
-                spinBtn.innerText = isSpinning ? 'КРУТИМ...' : '✨ МАГИЯ · КРУТИТЬ';
+                spinBtn.innerText = isSpinning ? 'ДЫМ КРУЖИТСЯ...' : '✨ МАГИЯ · КРУТИТЬ';
                 targetIcon.innerText = '🍀';
-                targetTag.innerHTML = 'Дроп';
+                targetTag.innerHTML = 'Дроп (мин. 1)';
                 winVal.innerText = lastMagicWonStars !== null ? `${lastMagicWonStars} ⭐️` : '?';
                 starsOutEl.innerText = lastMagicWonStars !== null ? `${lastMagicWonStars} ⭐` : '?';
             } else {
-                document.getElementById('upgradeHeaderTitle').innerText = '⚡ АПГРЕЙД';
+                document.getElementById('upgradeHeaderTitle').innerText = '⚡ АПГРЕЙДЕР';
                 document.getElementById('modeInfo').innerText = isFastSpin ? '⚡ БЫСТРЫЙ СПИН' : 'ОБЫЧНЫЙ СПИН';
                 spinBtn.classList.remove('magic-btn');
                 spinBtn.disabled = isSpinning;
@@ -2089,8 +2238,30 @@
             playSfx('gem');
             magicModeEnabled = !magicModeEnabled;
             lastMagicWonStars = null;
+            magicSmokeSwirlSpeed = 1.0;
             updateMagicVisualState();
             if (!magicModeEnabled) drawWheel();
+        }
+
+        // МАГИЯ НИКОГДА НЕ СЛИВАЕТ В 0 — ВСЕГДА МИНИМУМ 1 ЗВЕЗДА
+        function rollMagicDropStars(bet) {
+            const r = Math.random();
+            // ~62% — минимальный возврат: 1 звезда (если bet > 1, это слив/просадка с остатком 1 монеты)
+            if (r < 0.62) {
+                return 1;
+            }
+            // ~23% — частичный возврат: от 1 до max(1, bet - 1)
+            if (r < 0.85) {
+                if (bet <= 1) return 1;
+                const partial = Math.floor(bet * (0.2 + Math.random() * 0.45));
+                return Math.min(bet - 1, Math.max(1, partial));
+            }
+            // ~10% — возврат около ставки или лёгкий плюс
+            if (r < 0.95) {
+                return Math.max(1, Math.round(bet * (0.85 + Math.random() * 0.5)));
+            }
+            // ~5% — редкий магический занос
+            return Math.max(bet + 1, Math.round(bet * (2.0 + Math.random() * 2.5)));
         }
 
         function updateUI(shouldSync = true) {
@@ -2200,31 +2371,23 @@
             if (magicModeEnabled) {
                 playSfx('gem');
                 wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
-                const ring = document.getElementById('magicEmeraldRing');
+                magicSmokeSwirlSpeed = 4.2;
                 const starsOutEl = document.getElementById('magicCircleStarsOut');
-                ring.classList.add('spinning');
-                starsOutEl.innerText = '✦';
+                starsOutEl.innerText = '?';
 
                 setTimeout(() => {
-                    ring.classList.remove('spinning');
-
-                    let droppedStars;
-                    if (betSnapshot >= 2 && Math.random() < 0.5) {
-                        droppedStars = 1;
-                    } else {
-                        const bonus = Math.max(1, Math.round(betSnapshot * (0.25 + Math.random() * 0.8)));
-                        droppedStars = betSnapshot + bonus;
-                    }
-
+                    magicSmokeSwirlSpeed = 1.0;
+                    const droppedStars = Math.max(1, rollMagicDropStars(betSnapshot));
                     balance += droppedStars;
                     lastMagicWonStars = droppedStars;
                     starsOutEl.innerText = `${droppedStars} ⭐`;
 
-                    const rect = ring.getBoundingClientRect();
+                    const rect = document.getElementById('magicSmokeOverlay').getBoundingClientRect();
                     if (droppedStars > betSnapshot) {
                         triggerWinEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
                     } else {
-                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, ['#34d399', '#a7f3d0']);
+                        playSfx('click');
+                        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16, ['#34d399', '#a7f3d0']);
                     }
 
                     const ratio = (droppedStars / betSnapshot).toFixed(2);
@@ -2234,7 +2397,7 @@
                     isSpinning = false;
                     spinBtn.disabled = false;
                     updateUI(true);
-                }, isFastSpin ? 480 : 1150);
+                }, isFastSpin ? 520 : 1250);
                 return;
             }
 
@@ -2621,7 +2784,7 @@
             }
         }
 
-        /* РАКЕТКА */
+        /* РАКЕТА */
         const rCanvas = document.getElementById('rocketCanvas');
         const rCtx = rCanvas.getContext('2d');
         let rocketBet = 10, autoCashEnabled = true, autoCashTarget = 2.00;
