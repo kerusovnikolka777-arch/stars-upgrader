@@ -6,7 +6,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Stars Upgrader</title>
+    <title>STARS UPGRADE</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <style>
@@ -1145,7 +1145,7 @@
         .nav-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 10px; border-radius: 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
         .nav-btn.active { background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(34, 211, 238, 0.18)); border-color: rgba(192, 132, 252, 0.4); color: #fff; }
 
-/* ===== STARS UPGRADER · HUD SKIN =====
+/* ===== STARS UPGRADE · HUD SKIN =====
    Угловые срезы, уголки-скобки, сетка на фоне, одна подсветка там, где нужно пополнить баланс. */
 :root{--hud-line:rgba(103,232,249,.4);--hud-hi:rgba(103,232,249,.9);--cut:12px}
 *{font-family:'Exo 2','Montserrat',sans-serif}
@@ -1254,6 +1254,88 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 @keyframes depGlow{50%{filter:brightness(1.4)}}
 .balance-box.low .topup-glow-btn,.nav-deposit.low{animation:depGlow 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.balance-box.low .topup-glow-btn,.nav-deposit.low{animation:none}}
+    
+/* ===================== STARS UPGRADE · COSMOS SKIN ===================== */
+:root{
+  --bg-deep:#02030a; --bg-space:#060820;
+  --neon-purple:#b266ff; --neon-cyan:#2ee6ff; --neon-blue:#4f7cff; --neon-gold:#ffc83d;
+  --nova:#ff4fd8; --glass-border:rgba(140,170,255,.22);
+  --glass-bg:rgba(14,16,46,.55);
+}
+body{background:radial-gradient(ellipse at 50% -10%,#1d1458 0%,#0a0b2e 38%,#02030a 100%)!important}
+#cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.neb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+.n1{width:420px;height:420px;left:-140px;top:8%;background:radial-gradient(circle,#5b2cff 0%,transparent 70%);animation:nebA 26s ease-in-out infinite alternate}
+.n2{width:380px;height:380px;right:-130px;top:38%;background:radial-gradient(circle,#ff2fb8 0%,transparent 70%);opacity:.38;animation:nebA 32s ease-in-out infinite alternate-reverse}
+.n3{width:340px;height:340px;left:20%;bottom:-120px;background:radial-gradient(circle,#00c8ff 0%,transparent 70%);opacity:.32;animation:nebA 38s ease-in-out infinite alternate}
+@keyframes nebA{to{transform:translate3d(40px,-60px,0) scale(1.15)}}
+.planet{position:absolute;right:-70px;top:96px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle at 30% 28%,#ffe9a8 0,#ff9a3d 28%,#a1307a 62%,#2a0f4d 100%);
+  box-shadow:inset -22px -14px 36px rgba(0,0,20,.75),0 0 60px rgba(255,140,60,.25);opacity:.8;animation:float 14s ease-in-out infinite}
+.planet::after{content:"";position:absolute;left:-30%;top:42%;width:160%;height:22%;border-radius:50%;
+  border:3px solid rgba(255,220,160,.55);border-left-color:transparent;border-right-color:transparent;transform:rotate(-18deg);box-shadow:0 0 18px rgba(255,200,120,.35)}
+.planet2{position:absolute;left:-26px;bottom:150px;width:78px;height:78px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#c9f7ff,#2ee6ff 40%,#12408f 80%,#05102e 100%);
+  box-shadow:inset -10px -8px 16px rgba(0,0,25,.7),0 0 26px rgba(46,230,255,.35);opacity:.75;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translateY(-14px)}}
+.shooters i{position:absolute;height:2px;width:120px;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,transparent,#fff 70%,#bfe9ff);filter:drop-shadow(0 0 6px #7fd8ff);
+  transform:rotate(-28deg);animation:shoot 1.5s ease-out forwards}
+@keyframes shoot{0%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}12%{opacity:1}100%{opacity:0;transform:translate3d(-460px,250px,0) rotate(-28deg)}}
+
+/* splash */
+#splashScreen{background:radial-gradient(circle at 50% 38%,#2a1b78 0%,#0a0b2e 55%,#02030a 100%)!important}
+.orbit-wrap{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
+.orbit-wrap::before,.orbit-wrap::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(46,230,255,.35)}
+.orbit-wrap::before{inset:6px}.orbit-wrap::after{inset:-10px;border-color:rgba(178,102,255,.3)}
+.orb{position:absolute;width:10px;height:10px;border-radius:50%;left:50%;top:50%;margin:-5px}
+.orb.o1{background:#2ee6ff;box-shadow:0 0 14px #2ee6ff;animation:orbit 2.4s linear infinite}
+.orb.o2{background:#ff4fd8;box-shadow:0 0 14px #ff4fd8;animation:orbit2 3.6s linear infinite}
+@keyframes orbit{from{transform:rotate(0) translateX(69px)}to{transform:rotate(360deg) translateX(69px)}}
+@keyframes orbit2{from{transform:rotate(180deg) translateX(85px)}to{transform:rotate(-180deg) translateX(85px)}}
+.splash-title{font-size:28px!important;letter-spacing:3px!important;background:linear-gradient(90deg,#fff,#ffd75e,#ff7be5,#7fe7ff,#fff)!important;background-size:250% 100%!important;
+  -webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+
+/* typography */
+.mini-brand-name,.hero-logo-title,.balance-amount,.tile-name,.section-caption span:first-child{font-family:'Orbitron','Exo 2',sans-serif!important}
+.hero-logo-title{font-size:30px!important;letter-spacing:3px;background:linear-gradient(90deg,#fff 0%,#ffd75e 35%,#ff7be5 65%,#7fe7ff 100%);background-size:220% 100%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 0 14px rgba(178,102,255,.55))}
+.hero-logo-sub{color:#b9c6ff!important;letter-spacing:.6px}
+.mini-brand-tag{color:#ff7be5!important}
+
+/* HUD: stronger cosmic glow on glass */
+:root{--hud-line:rgba(127,231,255,.5);--hud-hi:#7fe7ff}
+.glass-panel{box-shadow:0 10px 40px rgba(2,3,20,.7),0 0 28px rgba(120,90,255,.12),inset 0 1px 0 rgba(255,255,255,.1)!important}
+.hero-banner{background:linear-gradient(135deg,rgba(91,44,255,.38),rgba(255,79,216,.16) 55%,rgba(46,230,255,.2))!important}
+
+/* game tiles */
+.game-tile{transition:transform .2s,box-shadow .25s}
+.game-tile::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);
+  transform:translateX(-120%);animation:sweep 6s ease-in-out infinite}
+.game-tile:nth-child(2)::before{animation-delay:1.5s}.game-tile:nth-child(3)::before{animation-delay:3s}.game-tile:nth-child(4)::before{animation-delay:4.5s}
+@keyframes sweep{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.game-tile{box-shadow:0 8px 26px rgba(0,0,0,.5),0 0 22px rgba(130,90,255,.18)}
+.tile-tag{color:#7fe7ff!important}
+
+/* buttons */
+.primary-action-btn{background:linear-gradient(135deg,#6a35ff 0%,#b266ff 45%,#ff4fd8 100%)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;
+  font-family:'Orbitron','Exo 2',sans-serif!important;letter-spacing:1.5px;text-shadow:0 0 10px rgba(255,255,255,.55);
+  box-shadow:0 0 22px rgba(178,102,255,.55),0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4)!important;animation:btnPulse 2.6s ease-in-out infinite}
+@keyframes btnPulse{50%{box-shadow:0 0 36px rgba(255,79,216,.75),0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}}
+.primary-action-btn.gold-btn{background:linear-gradient(135deg,#ff9a1f,#ffd75e 55%,#ff9a1f)!important;color:#2a1500!important;text-shadow:none;box-shadow:0 0 24px rgba(255,200,61,.6),0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)!important}
+.primary-action-btn.cashout{background:linear-gradient(135deg,#00b86b,#2ee6a0)!important;color:#021a10!important;text-shadow:none}
+.primary-action-btn:disabled{animation:none;filter:saturate(.5)}
+.balance-box{border-color:rgba(255,200,61,.55)!important;box-shadow:0 0 18px rgba(255,200,61,.25)}
+.balance-amount{color:#ffe08a;text-shadow:0 0 12px rgba(255,200,61,.6)}
+.nav-btn.active{background:linear-gradient(135deg,rgba(178,102,255,.35),rgba(46,230,255,.22))!important;box-shadow:0 0 18px rgba(178,102,255,.35)}
+.win-vignette{box-shadow:inset 0 0 95px rgba(255,200,61,.6),inset 0 0 40px rgba(255,79,216,.45)!important}
+
+@media (prefers-reduced-motion:reduce){
+  .neb,.planet,.planet2,.game-tile::before,.primary-action-btn,.orb,.hero-logo-title,.splash-title{animation:none!important}
+  .shooters{display:none}
+}
+
     </style>
 </head>
 <body>
@@ -1278,6 +1360,12 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
         </defs>
     </svg>
 
+    
+    <div id="cosmos" aria-hidden="true">
+        <div class="neb n1"></div><div class="neb n2"></div><div class="neb n3"></div>
+        <div class="planet"></div><div class="planet2"></div>
+        <div class="shooters" id="shooters"></div>
+    </div>
     <canvas id="spaceBgCanvas"></canvas>
     <canvas id="snowCanvas"></canvas>
     <canvas id="fxParticleCanvas"></canvas>
@@ -1285,9 +1373,9 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     <div class="win-vignette" id="winVignette"></div>
 
     <div id="splashScreen">
-        <svg class="star-3d-svg hero"><use href="#icon-star-3d"/></svg>
-        <div class="splash-title">STARS UPGRADER</div>
-        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Космическая арена Telegram Stars...</div>
+        <div class="orbit-wrap"><i class="orb o1"></i><i class="orb o2"></i><svg class="star-3d-svg hero"><use href="#icon-star-3d"/></svg></div>
+        <div class="splash-title">STARS UPGRADE</div>
+        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Заправляем двигатели...</div>
         <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
     </div>
 
@@ -1297,13 +1385,13 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
                 <svg class="star-3d-svg"><use href="#icon-star-3d"/></svg>
             </div>
             <div>
-                <div class="mini-brand-name">STARS UPGRADER</div>
-                <div class="mini-brand-tag">COSMIC EDITION</div>
+                <div class="mini-brand-name">STARS UPGRADE</div>
+                <div class="mini-brand-tag">ПРОКАЧАЙ ВСЕЛЕННУЮ</div>
             </div>
         </div>
         <div class="hud-right-group">
             <button type="button" class="hud-icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="Звуки интерфейса">🔊</button>
-            <button type="button" class="hud-icon-btn" id="snowToggleBtn" onclick="toggleSnow()" title="Снег">❄️</button>
+            <button type="button" class="hud-icon-btn" id="snowToggleBtn" onclick="toggleSnow()" title="Звёздная пыль">✨</button>
             <div class="balance-box" onclick="openTopupModal()">
                 <svg class="star-3d-svg"><use href="#icon-star-3d"/></svg>
                 <span class="balance-amount" id="balanceDisplay">100</span>
@@ -1315,8 +1403,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     <!-- ГЛАВНОЕ МЕНЮ -->
     <div id="view-lobby" class="view-section active">
         <div class="hero-banner glass-panel">
-            <div class="hero-logo-title">STARS UPGRADER</div>
-            <div class="hero-logo-sub">Премиальная космическая платформа для Telegram Stars</div>
+            <div class="hero-logo-title">STARS UPGRADE</div>
+            <div class="hero-logo-sub">Прокачай свои звёзды до сверхновой</div>
         </div>
 
         <div class="ideas-chips-strip">
@@ -2045,7 +2133,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
                     if (f.x < -8) f.x = snowCanvas.width + 8;
                     snowCtx.beginPath();
                     snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    snowCtx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`;
+                    snowCtx.shadowColor = `hsla(${190 + (f.drift % 6.283) / 6.283 * 130},95%,70%,.9)`; snowCtx.shadowBlur = 8; snowCtx.fillStyle = `hsla(${190 + (f.drift % 6.283) / 6.283 * 130},95%,82%,${f.alpha})`;
                     snowCtx.fill();
                 }
             }
@@ -3364,8 +3452,21 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
             syncLowBalanceGlow();
         };
         syncLowBalanceGlow();
+    
+        (function(){
+            const box = document.getElementById('shooters');
+            if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            function shoot(){
+                const i = document.createElement('i');
+                i.style.left = (45 + Math.random() * 55) + '%';
+                i.style.top = (Math.random() * 45) + '%';
+                i.style.animationDuration = (1.1 + Math.random() * 0.9) + 's';
+                box.appendChild(i);
+                setTimeout(() => i.remove(), 2200);
+                setTimeout(shoot, 2500 + Math.random() * 5500);
+            }
+            setTimeout(shoot, 1800);
+        })();
     </script>
 </body>
 </html>
-index-hud-v2.html
-Показан объект "index-hud-v2.html".
