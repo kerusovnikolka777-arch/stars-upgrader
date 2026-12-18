@@ -2212,19 +2212,54 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
             balance += 100; totalDeposited += 100;
             updateUI(true); forceCloseTopup(); triggerWinEffect(window.innerWidth * 0.75, 50);
         }
+        function setDepStatus(text, cls = '') {
+            const el = document.getElementById('depStatus');
+            if (!el) return;
+            el.className = 'dep-status' + (cls ? ' ' + cls : '');
+            el.innerText = text;
+        }
+
         async function buyRealStars(amount) {
-            if (!API_URL) { tg.showAlert("Запусти бот и туннель для оплаты Stars."); return; }
+            if (!API_URL) {
+                setDepStatus('Не указан API_URL сервера.', 'err');
+                return;
+            }
+            setDepStatus(`Создаём счёт на ${amount} ⭐️...`, 'busy');
             try {
                 const res = await fetch(`${API_URL}/api/invoice`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount })
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount })
                 });
-                const data = await res.json();
-                if (data.invoice_link) {
-                    tg.openInvoice(data.invoice_link, (status) => {
-                        if (status === 'paid') { forceCloseTopup(); setTimeout(loadUserFromServer, 800); triggerWinEffect(); }
-                    });
+                if (!res.ok) {
+                    setDepStatus(`Ошибка сервера: HTTP ${res.status}`, 'err');
+                    return;
                 }
-            } catch (e) {}
+                const data = await res.json();
+                if (!data.invoice_link) {
+                    setDepStatus('Сервер не вернул invoice_link.', 'err');
+                    return;
+                }
+                if (typeof tg.openInvoice !== 'function') {
+                    setDepStatus('Открой игру внутри Telegram для оплаты.', 'warn');
+                    return;
+                }
+                setDepStatus('Открываем оплату Telegram Stars...', 'busy');
+                tg.openInvoice(data.invoice_link, (status) => {
+                    if (status === 'paid') {
+                        setDepStatus(`Оплачено +${amount} ⭐️!`, 'ok');
+                        forceCloseTopup();
+                        setTimeout(loadUserFromServer, 800);
+                        triggerWinEffect();
+                    } else if (status === 'cancelled') {
+                        setDepStatus('Оплата отменена.', 'warn');
+                    } else if (status === 'failed') {
+                        setDepStatus('Оплата не прошла.', 'err');
+                    }
+                });
+            } catch (e) {
+                setDepStatus('Нет связи с сервером (проверь туннель / API_URL).', 'err');
+            }
         }
 
         function copyRefLink() {
@@ -3332,5 +3367,5 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     </script>
 </body>
 </html>
-index-hud.html
-Показан объект "index-hud.html".
+index-hud-v2.html
+Показан объект "index-hud-v2.html".
