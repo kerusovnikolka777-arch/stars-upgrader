@@ -1336,6 +1336,112 @@ body{background:radial-gradient(ellipse at 50% -10%,#1d1458 0%,#0a0b2e 38%,#0203
   .shooters{display:none}
 }
 
+    
+/* ===================== GAMES · COCKPIT HUD ===================== */
+:root{--cut2:10px}
+/* top bar -> консоль */
+.game-topbar{position:relative;z-index:10;padding:7px 10px!important;margin-bottom:8px!important;
+  background:linear-gradient(90deg,rgba(91,44,255,.28),rgba(10,12,40,.7) 60%,rgba(46,230,255,.18));
+  border:1px solid rgba(127,231,255,.28);border-radius:2px;
+  clip-path:polygon(var(--cut2) 0,100% 0,100% calc(100% - var(--cut2)),calc(100% - var(--cut2)) 100%,0 100%,0 var(--cut2))}
+.game-topbar [id=upgradeHeaderTitle],.game-topbar span[style*="Orbitron"]{text-shadow:0 0 12px currentColor;letter-spacing:1.4px}
+/* телеметрия */
+.tele-strip{position:relative;z-index:10;display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:5px 10px;
+  font:800 9.5px/1 'Orbitron',sans-serif;letter-spacing:1px;color:#8fd8ff;
+  border-top:1px solid rgba(127,231,255,.35);border-bottom:1px solid rgba(127,231,255,.12);
+  background:repeating-linear-gradient(90deg,rgba(127,231,255,.07) 0 1px,transparent 1px 8px)}
+.tele-sp{flex:1}.tele-b{color:#ffe08a;text-shadow:0 0 8px rgba(255,200,61,.6)}
+.led{width:7px;height:7px;border-radius:50%;background:#35f0a0;box-shadow:0 0 8px #35f0a0;animation:ledb 1.6s ease-in-out infinite}
+@keyframes ledb{50%{opacity:.3}}
+.sig{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.sig i{width:3px;background:#2ee6ff;border-radius:1px;box-shadow:0 0 5px #2ee6ff;animation:sigb 2.2s ease-in-out infinite}
+.sig i:nth-child(1){height:30%}.sig i:nth-child(2){height:55%;animation-delay:.2s}.sig i:nth-child(3){height:80%;animation-delay:.4s}.sig i:nth-child(4){height:100%;animation-delay:.6s}
+@keyframes sigb{50%{opacity:.35}}
+/* панели управления */
+.controls-box{background:linear-gradient(180deg,rgba(24,20,72,.7),rgba(8,10,32,.82))!important;border:1px solid rgba(127,231,255,.24)!important}
+.control-row-header{position:relative;padding-left:10px;font-family:'Orbitron',sans-serif;letter-spacing:.8px}
+.control-row-header::before{content:"";position:absolute;left:0;top:50%;width:3px;height:70%;transform:translateY(-50%);background:linear-gradient(#2ee6ff,#b266ff);box-shadow:0 0 8px #2ee6ff}
+.chip-btn,.mult-btn,.mod-mini-btn,.mines-cnt-btn{font-family:'Orbitron',sans-serif!important;font-weight:800;
+  background:linear-gradient(180deg,rgba(40,34,104,.75),rgba(12,14,44,.9))!important;border:1px solid rgba(127,231,255,.3)!important;
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);border-radius:0!important;transition:transform .12s,box-shadow .2s}
+.chip-btn.active,.mult-btn.active,.mines-cnt-btn.active{background:linear-gradient(180deg,rgba(255,200,61,.3),rgba(255,120,40,.18))!important;border-color:#ffc83d!important;color:#fff!important;box-shadow:0 0 16px rgba(255,200,61,.45),inset 0 -2px 0 #ffc83d!important}
+.mult-btn.active{background:linear-gradient(180deg,rgba(46,230,255,.32),rgba(91,44,255,.2))!important;border-color:#2ee6ff!important;box-shadow:0 0 16px rgba(46,230,255,.5),inset 0 -2px 0 #2ee6ff!important}
+.custom-stars-row,.runup-bet-bar{background:rgba(5,8,28,.8)!important;border:1px solid rgba(127,231,255,.28)!important;box-shadow:inset 0 0 14px rgba(46,230,255,.08)}
+input[type=number]{font-family:'Orbitron',sans-serif!important;color:#ffe08a}
+
+/* ---------- АПГРЕЙДЕР ---------- */
+.upgrade-stage-card{background:radial-gradient(circle at 50% 46%,rgba(91,44,255,.35),rgba(10,12,40,.9) 70%)!important}
+.ring-dial,.ring-sweep{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none}
+.ring-dial{width:272px;height:272px;margin:-136px 0 0 -136px;
+  background:repeating-conic-gradient(from 0deg,rgba(127,231,255,.75) 0 .7deg,transparent .7deg 6deg);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 67%,transparent 68%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 67%,transparent 68%);
+  opacity:.7;animation:spinr 40s linear infinite}
+.ring-sweep{width:236px;height:236px;margin:-118px 0 0 -118px;
+  background:conic-gradient(from 0deg,rgba(46,230,255,0) 0deg,rgba(46,230,255,.0) 270deg,rgba(46,230,255,.28) 350deg,rgba(46,230,255,.0) 360deg);
+  animation:spinr 4s linear infinite;mix-blend-mode:screen}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.chance-value{font-family:'Orbitron',sans-serif!important;text-shadow:0 0 16px rgba(255,200,61,.7)}
+.status-badge{background:rgba(46,230,255,.12)!important;border:1px solid rgba(46,230,255,.5)!important;color:#aef4ff!important;letter-spacing:1px;font-family:'Orbitron',sans-serif}
+.slot-card{clip-path:polygon(var(--cut2) 0,100% 0,100% calc(100% - var(--cut2)),calc(100% - var(--cut2)) 100%,0 100%,0 var(--cut2));border-radius:2px!important}
+.slot-card.target{border-color:rgba(255,200,61,.6)!important;box-shadow:0 0 20px rgba(255,200,61,.25)!important}
+.slot-amount{font-family:'Orbitron',sans-serif;text-shadow:0 0 10px rgba(255,200,61,.5)}
+.upgrade-arrow{color:#2ee6ff!important;text-shadow:0 0 12px #2ee6ff;animation:flow 1.2s ease-in-out infinite}
+@keyframes flow{50%{transform:translateX(5px);opacity:.55}}
+
+/* ---------- КОИНФЛИП ---------- */
+.cosmic-flip-stage{background:radial-gradient(circle at 50% 46%,rgba(255,200,61,.25),rgba(91,44,255,.22) 50%,rgba(6,8,28,.92) 78%)!important;border:1px solid rgba(255,200,61,.4)!important}
+.cosmic-flip-stage::before{content:"";position:absolute;left:50%;top:52%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;pointer-events:none;
+  border:1px dashed rgba(255,215,94,.4);box-shadow:0 0 0 22px rgba(46,230,255,.05),0 0 0 23px rgba(46,230,255,.22);animation:spinr 30s linear infinite}
+.cosmic-flip-stage>*{position:relative;z-index:2}
+#cosmicFlipStatus{text-shadow:0 0 14px rgba(255,215,94,.7);letter-spacing:1px}
+.flip-side-btn{font-family:'Orbitron',sans-serif!important;letter-spacing:1.4px;border-radius:0!important;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  background:linear-gradient(180deg,rgba(40,34,104,.8),rgba(12,14,44,.92))!important;border:1px solid rgba(127,231,255,.3)!important}
+.flip-side-btn.active{background:linear-gradient(180deg,rgba(255,200,61,.35),rgba(255,120,40,.2))!important;border-color:#ffc83d!important;box-shadow:0 0 22px rgba(255,200,61,.5)!important;color:#fff!important}
+
+/* ---------- МИННОЕ ПОЛЕ ---------- */
+.mines-hud-card{background:linear-gradient(135deg,rgba(46,230,255,.16),rgba(91,44,255,.22))!important}
+.mines-stat-pill{position:relative;border-radius:2px!important;background:rgba(4,7,26,.88)!important;overflow:hidden;border:1px solid rgba(127,231,255,.3)!important}
+.mines-stat-pill::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#2ee6ff,transparent)}
+.mines-stat-val{text-shadow:0 0 10px currentColor;font-size:14px!important}
+#minesStatusBanner{font-family:'Orbitron',sans-serif;font-size:10px!important;letter-spacing:.6px;color:#8fd8ff!important;text-align:left!important;padding:6px 8px;border-left:2px solid #2ee6ff;background:rgba(46,230,255,.06)}
+#minesStatusBanner::after{content:"▌";margin-left:3px;animation:ledb 1s steps(2) infinite;color:#2ee6ff}
+.mines-board-wrap{background:radial-gradient(circle at 50% 50%,rgba(91,44,255,.22),rgba(5,7,24,.94) 72%)!important;border:1px solid rgba(127,231,255,.32)!important}
+.mines-board-wrap{background-image:linear-gradient(rgba(127,231,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(127,231,255,.06) 1px,transparent 1px);background-size:100% 100%,100% 100%}
+.mines-row-line{border-radius:2px!important}
+.mines-row-line.row-active{border-color:#2ee6ff!important;background:linear-gradient(90deg,rgba(46,230,255,.16),rgba(46,230,255,.04))!important;box-shadow:0 0 20px rgba(46,230,255,.3),inset 3px 0 0 #2ee6ff!important;animation:rowp 1.8s ease-in-out infinite}
+@keyframes rowp{50%{box-shadow:0 0 30px rgba(46,230,255,.5),inset 3px 0 0 #2ee6ff}}
+.mines-row-line.row-cleared{border-color:rgba(53,240,160,.5)!important;background:rgba(53,240,160,.07)!important}
+.mine-cell{border-radius:4px!important;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);border:none!important;
+  background:radial-gradient(circle at 35% 30%,rgba(127,231,255,.35),rgba(20,26,78,.95) 70%)!important;box-shadow:inset 0 0 0 1.5px rgba(46,230,255,.65)!important;transition:transform .12s,filter .15s}
+.mines-row-line.row-active .mine-cell:active{transform:scale(.88);filter:brightness(1.6)}
+.row-coeff-badge{font-family:'Orbitron',sans-serif!important;text-shadow:0 0 8px currentColor}
+
+/* ---------- РАКЕТА ---------- */
+.arena-box{border:1px solid rgba(127,231,255,.45)!important;background:radial-gradient(circle at 50% 30%,#241a6e 0%,#0a0b2e 58%,#02030a 100%)!important;box-shadow:0 0 28px rgba(91,44,255,.35),inset 0 0 40px rgba(46,230,255,.12)!important}
+.arena-box::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.alt-ruler{position:absolute;left:8px;top:14px;bottom:14px;width:14px;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(127,231,255,.85) 0 1px,transparent 1px 12px);
+  -webkit-mask:linear-gradient(90deg,#000 0 55%,transparent 55%);mask:linear-gradient(90deg,#000 0 55%,transparent 55%);opacity:.75}
+.alt-ruler::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(127,231,255,.7)}
+.cockpit-frame{position:absolute;inset:6px;z-index:3;pointer-events:none;
+  background:
+   linear-gradient(#7fe7ff,#7fe7ff) top left/16px 2px,linear-gradient(#7fe7ff,#7fe7ff) top left/2px 16px,
+   linear-gradient(#7fe7ff,#7fe7ff) top right/16px 2px,linear-gradient(#7fe7ff,#7fe7ff) top right/2px 16px,
+   linear-gradient(#7fe7ff,#7fe7ff) bottom left/16px 2px,linear-gradient(#7fe7ff,#7fe7ff) bottom left/2px 16px,
+   linear-gradient(#7fe7ff,#7fe7ff) bottom right/16px 2px,linear-gradient(#7fe7ff,#7fe7ff) bottom right/2px 16px;background-repeat:no-repeat}
+.reticle{position:absolute;left:50%;top:44%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;z-index:2;pointer-events:none;
+  border:1px solid rgba(127,231,255,.22);box-shadow:inset 0 0 0 26px rgba(46,230,255,.03);animation:spinr 24s linear infinite}
+.reticle::before,.reticle::after{content:"";position:absolute;background:rgba(127,231,255,.35)}
+.reticle::before{left:50%;top:-8px;width:1px;height:16px}.reticle::after{top:50%;left:-8px;height:1px;width:16px}
+.hud-tag{position:absolute;z-index:4;pointer-events:none;font:800 8.5px/1 'Orbitron',sans-serif;letter-spacing:1px;color:#8fd8ff;opacity:.85}
+.hud-tag.tl{left:30px;top:12px}.hud-tag.tr{right:14px;top:12px}
+.rocket-mult-overlay{font-size:38px!important;text-shadow:0 0 24px rgba(127,231,255,.8),0 0 50px rgba(178,102,255,.5),0 2px 10px rgba(0,0,0,.9)!important}
+.rocket-status-sub{font-family:'Orbitron',sans-serif;letter-spacing:.8px;border-radius:2px!important;border-color:rgba(127,231,255,.5)!important}
+.crash-pill{font-family:'Orbitron',sans-serif;border-radius:2px!important}
+@media (prefers-reduced-motion:reduce){.ring-dial,.ring-sweep,.reticle,.cosmic-flip-stage::before,.mines-row-line.row-active,.upgrade-arrow,.led,.sig i{animation:none!important}}
+
     </style>
 </head>
 <body>
@@ -1542,9 +1648,10 @@ body{background:radial-gradient(ellipse at 50% -10%,#1d1458 0%,#0a0b2e 38%,#0203
             </div>
         </div>
 
+        <div class="tele-strip"><span class="led"></span><span class="tele-t">ЯДРО АПГРЕЙДА</span><span class="tele-sp"></span><span class="tele-b">⭐ <b data-hud-balance>0</b></span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
         <div class="upgrade-stage-card glass-panel" id="upgradeStageCard">
             <div class="wheel-stage">
-                <div class="wheel-halo"></div>
+                <div class="ring-dial"></div><div class="ring-sweep"></div><div class="wheel-halo"></div>
                 <canvas id="wheelCanvas" width="248" height="248"></canvas>
 
                 <!-- Магический круг со шкалой делений, зелёным ободом и живым дымом внутри -->
@@ -1639,6 +1746,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#1d1458 0%,#0a0b2e 38%,#0203
             </div>
         </div>
 
+        <div class="tele-strip"><span class="led"></span><span class="tele-t">ЗОЛОТАЯ ОРБИТА</span><span class="tele-sp"></span><span class="tele-b">⭐ <b data-hud-balance>0</b></span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
         <div class="cosmic-flip-stage" id="cosmicFlipStage">
             <div style="font-size:10px; font-weight:800; letter-spacing:0.8px; color:#c084fc;">
                 ЗОЛОТАЯ ОРБИТА · ВЫПЛАТА 1.92x
@@ -1725,6 +1833,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#1d1458 0%,#0a0b2e 38%,#0203
             </div>
         </div>
 
+        <div class="tele-strip"><span class="led"></span><span class="tele-t">СКАНЕР СЕКТОРОВ</span><span class="tele-sp"></span><span class="tele-b">⭐ <b data-hud-balance>0</b></span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
         <div class="mines-hud-card">
             <div class="mines-top-stats">
                 <div class="mines-stat-pill">
@@ -1789,11 +1898,13 @@ body{background:radial-gradient(ellipse at 50% -10%,#1d1458 0%,#0a0b2e 38%,#0203
             </div>
         </div>
 
+        <div class="tele-strip"><span class="led"></span><span class="tele-t">ПУСКОВАЯ ШАХТА</span><span class="tele-sp"></span><span class="tele-b">⭐ <b data-hud-balance>0</b></span><span class="sig"><i></i><i></i><i></i><i></i></span></div>
         <div class="crash-history" id="crashHistory"></div>
 
         <div class="arena-box">
             <div class="rocket-mult-overlay" id="rocketMultText">5</div>
             <div class="rocket-status-sub" id="rocketStatusText">ЗАПУСК ЧЕРЕЗ 5 СЕК.</div>
+            <div class="alt-ruler"></div><div class="cockpit-frame"></div><div class="reticle"></div><div class="hud-tag tl">ТЯГА 100%</div><div class="hud-tag tr">КУРС 000°</div>
             <canvas id="rocketCanvas" width="360" height="232"></canvas>
         </div>
 
@@ -3466,6 +3577,13 @@ body{background:radial-gradient(ellipse at 50% -10%,#1d1458 0%,#0a0b2e 38%,#0203
                 setTimeout(shoot, 2500 + Math.random() * 5500);
             }
             setTimeout(shoot, 1800);
+        })();
+    
+        (function(){
+            const prev = updateUI;
+            function paint(){ document.querySelectorAll('[data-hud-balance]').forEach(e => e.textContent = balance); }
+            updateUI = function(shouldSync = true){ prev(shouldSync); paint(); };
+            paint();
         })();
     </script>
 </body>
